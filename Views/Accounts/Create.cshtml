@@ -1,0 +1,158 @@
+﻿@model Zenith.Models.Dto.CreateAccountDto
+@using Zenith.Enums
+
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<div class="row">
+    <div class="col-lg-6 mx-auto rounded border p-4">
+
+        <h2 class="text-center mb-3">Create New Account</h2>
+        <hr />
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label">Account Name*</label>
+                <div class="col-sm-8">
+                    <input asp-for="AccountName" class="form-control" />
+                    <span asp-validation-for="AccountName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label">Account Type*</label>
+                <div class="col-sm-8">
+                    <select id="accountTypeSelect" asp-for="AccountType"
+                            class="form-control"
+                            asp-items="Html.GetEnumSelectList<AccountType>()">
+                        <option value="">-- Select Account Type --</option>
+                    </select>
+                    <span asp-validation-for="AccountType" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <label class="col-sm-4 col-form-label">Category*</label>
+                <div class="col-sm-8">
+                    
+                    <select id="categorySelect"
+                            asp-for="Category"
+                            class="form-control"
+                            disabled>
+                        <option value="">-- Select Category --</option>
+                    </select>
+
+                    <span id="categoryWarning" asp-validation-for="Category" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="offset-sm-4 col-sm-4 d-grid">
+                    <button type="submit" class="btn btn-primary">
+                        Create Account
+                    </button>
+                </div>
+
+                <div class="col-sm-4 d-grid">
+                    <a asp-action="Index"
+                           class="btn btn-outline-primary"
+                           role="button">
+                        Cancel
+                    </a>
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+    ```
+
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script> 
+        
+        // Load categories Dictionary
+        const categories = JSON.parse('@Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.Categories))');
+
+        // Geting All elements needed for dynamic changes
+        const accountTypeSelect = document.getElementById("accountTypeSelect");
+        const categorySelect = document.getElementById("categorySelect");
+        categorySelect.disabled = true;
+        const warning = document.getElementById("categoryWarning");
+
+        // Enable Category select based on if account type is selected
+        accountTypeSelect.addEventListener("change", () => {
+            // Clean up category choice first if there is a new choice for account type
+            categorySelect.innerHTML = '<option value="">-- Select Category --</option>';
+            const accountTypeChoice = accountTypeSelect.value;
+
+            
+            console.log("Selected:", accountTypeChoice);
+            console.log("Categories:", categories);
+
+            if(!accountTypeChoice){
+                categorySelect.disabled = true;
+                warning.textContent = "Please select an Account Type first";
+                return;
+
+            } 
+            // When there is a value
+            warning.textContent = "";
+            categorySelect.disabled = false;
+
+            //Generating and setting categories based on category type
+            const categoryItems = categories[accountTypeChoice] || [];
+        
+            categoryItems.forEach(item => {
+            const option = document.createElement("option");
+            option.value = item.name;
+            option.text = item.name;
+            option.title = item.description;
+
+            categorySelect.appendChild(option);
+        });
+        });
+
+        //Another actionlistener to check for chnages for catgory select
+        
+        // When user tries clicking Category before selecting AccountType
+        categorySelect.addEventListener("click", () => {
+
+            if (accountTypeSelect.value === "") {
+                warning.textContent = "Please choose an Account Type first";
+            }
+        });
+
+        //Tooltip for description
+        categorySelect.addEventListener("mouseover", () => {
+
+            const selectedType = accountTypeSelect.value;
+            const selectedValue = categorySelect.value;
+
+            const selectedItem = categories[selectedType]
+                ?.find(x => x.name === selectedValue);
+
+            if (selectedItem) {
+                categorySelect.title = selectedItem.description;
+            }
+        });
+
+        //Remove persistent warnings
+        categorySelect.addEventListener("focus", () => {
+            if (accountTypeSelect.value !== "") {
+                warning.textContent = "";
+            }
+        });
+        
+       
+    </script>
+}

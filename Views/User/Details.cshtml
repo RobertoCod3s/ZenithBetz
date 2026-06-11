@@ -1,0 +1,419 @@
+﻿@model UserAccountsView
+@using Zenith.Enums
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <strong>@TempData["ErrorMessage"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+else if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <strong>@TempData["SuccessMessage"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (Model.User != null)
+{
+    <div class="row">
+        <div class = "col-lg-12 rounded border p-3">
+            <!--Return Back To Users Page-->
+            <a class="btn btn-close btn-sm"
+                   asp-controller="User" asp-action="Index">
+                
+            </a>
+            <h4 class="text-center">User Details</h4>
+            <hr />
+
+            <!-- FULL NAME -->
+            <div class="row mb-1">
+                <div class="col-sm-4">Name</div>
+                <div class="col-sm-8">
+                    <strong>
+                        @(Model.User.Title == TitleType.None
+                            ? Model.User.FirstName + " " + Model.User.Surname
+                            : Model.User.Title + " " + Model.User.FirstName + " " + Model.User.Surname)
+                    </strong>
+                </div>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="row mb-1">
+                <div class="col-sm-4">Email</div>
+                <div class="col-sm-8">@Model.User.Email</div>
+            </div>
+
+            <!-- PHONE -->
+            @if (!string.IsNullOrEmpty(Model.User.PhoneNumber))
+            {
+                <div class="row mb-1">
+                    <div class="col-sm-4">Phone</div>
+                    <div class="col-sm-8">@Model.User.PhoneNumber</div>
+                </div>
+            }
+
+            <!-- ADDRESS -->
+            <div class="row mb-1">
+                <div class="col-sm-4">Address</div>
+                <div class="col-sm-8">@Model.User.Address</div>
+            </div>
+
+            <!-- ID NUMBER -->
+            <div class="row mb-1">
+                <div class="col-sm-4">ID Number</div>
+                <div class="col-sm-8">
+                    @(Model.User.IDNumber.Length >= 4
+                        ? "****" + Model.User.IDNumber.Substring(Model.User.IDNumber.Length - 4)
+                        : "Not available")
+                </div>
+            </div>
+
+            <!-- ROLE -->
+            <div class="row mb-1">
+                <div class="col-sm-4">Role</div>
+                <div class="col-sm-8">
+
+                    @{
+                        string color = Model.User.Role == "admin"
+                            ? "bg-danger"
+                            : "bg-primary";
+                    }
+
+                    <span class="badge rounded-pill @color">
+                        @Model.User.Role
+                    </span>
+                </div>
+            </div>
+
+            <div class="row mb-1">
+                <div class="col-sm-4">Created At</div>
+                <div class="col-sm-8">
+                    @Model.User.DateCreated.ToString("dd MMM yyyy")
+                </div>
+            </div>
+
+            <hr />
+
+            <!-- Action Buttons -->
+            <div class="d-flex gap-2">
+                @if (Model.User.Role != "admin")
+                {
+                    <a href="#"
+                       class="btn btn-warning btn-sm"
+                       data-bs-toggle="modal"
+                       data-bs-target="#editModal">
+                    Edit
+                </a>
+                <a href="#"
+                       class="btn btn-danger btn-sm"
+                       data-bs-toggle="modal"
+                       data-bs-target="#deleteModal">
+                    Delete
+                </a>
+                }
+
+            </div>
+
+        </div>
+    </div>
+}
+
+
+
+<!--Edit Pop Up Modal-->
+<div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Edit User</h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form asp-controller="User"
+                      asp-action="Edit"
+                      asp-route-email="@Model.User!.Email"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <!-- Title -->
+                    <div class="mb-3">
+                        <label class="form-label">Title</label>
+                        <select class="form-control" asp-for="User.Title"
+                                asp-items="Html.GetEnumSelectList<TitleType>()">
+                        </select>
+                    </div>
+                    <!-- First Name -->
+                    <div class="mb-3">
+                        <label class="form-label">First Name</label>
+
+                        <input asp-for="User.FirstName"
+                               class="form-control" />
+                    </div>
+
+                    <!-- Surname -->
+                    <div class="mb-3">
+                        <label class="form-label">Surname</label>
+
+                        <input asp-for="User.Surname"
+                               class="form-control" />
+                    </div>
+
+                     <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+
+                        <input asp-for="User.Email"
+                               class="form-control" readonly/>
+                    </div>
+
+                    <!--ID Number[Hidden]-->
+                    <input type="hidden" asp-for="User.IDNumber" />
+
+                    <!-- PhoneNumber -->
+                    <div class="mb-3">
+                        <label class="form-label">PhoneNumber</label>
+
+                        <input asp-for="User.PhoneNumber"
+                               class="form-control" />
+                    </div>
+
+                    <!-- Address -->
+                    <div class="mb-3">
+                        <label class="form-label">Address</label>
+
+                        <input asp-for="User.Address"
+                               class="form-control" />
+                    </div>
+
+                    <!-- FOOTER -->
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!--Delete Pop Up Modal-->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Confirm Delete
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p>
+                    Are you sure you want to delete:
+                </p>
+
+                <strong>
+                    @(Model.User.Title == TitleType.None
+                        ? $"{Model.User.FirstName} {Model.User.Surname}"
+                        : $"{Model.User.Title} {Model.User.FirstName} {Model.User.Surname}")
+                </strong>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <form asp-controller="User"
+                      asp-action="Delete"
+                      asp-route-emailToDel="@Model.User.Email"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="btn btn-danger">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<hr/>
+<!--##################-->
+<!--LIST OF ACCOUNTS-->
+<!--##################-->
+
+<div class="row mb-5">
+    <div class="col">
+        <a class="btn btn-primary" asp-controller="Accounts" asp-action="Create">New Account</a>
+    </div>
+</div>
+@if(Model.User.Role == "admin")
+{
+    <p>No Accounts For Admin User</p>
+} else
+{
+<div>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Account Name</th>
+                <th>Account Number</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th>Date Created</th>
+                <th>Date Updated</th>
+                <th>Date Closed</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @{
+                var index = 1;
+            }
+
+            @if (Model.Accounts != null && Model.Accounts.Any())
+            {
+                foreach (var account in Model.Accounts)
+                {
+                    <tr>
+                        <!-- INDEX -->
+                        <td>@index</td>
+
+                        <!-- ACCOUNT NAME -->
+                        <td>
+                            <strong>@account.AccountName</strong>
+                        </td>
+
+                        <!-- ACCOUNT NUMBER -->
+                        <td>
+                            <strong>@account.AccountNumber</strong>
+                        </td>
+
+                        <!-- TYPE -->
+                        <td>
+                            <span class="badge bg-primary">
+                                @account.AccountType
+                            </span>
+                        </td>
+
+                        <!-- CATEGORY -->
+                        <td>
+                            <small class="text-muted">
+                                @account.Category
+                            </small>
+                        </td>
+
+                        <!-- BALANCE -->
+                        <td>
+                            <strong>R @account.Balance.ToString("N2")ls
+                            </strong>
+                        </td>
+
+                        <!-- STATUS -->
+                        <td>
+                            @if (account.IsClosed)
+                            {
+                                <span class="badge bg-secondary">Closed</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                        </td>
+
+                        <!-- DATE CREATED -->
+                        <td>
+                            @account.DateCreated.ToString("dd MMM yyyy")
+                        </td>
+
+                        <!-- DATE UPDATED -->
+                        <td>
+                            @(account.DateUpdated != null
+                                ? account.DateUpdated.Value.ToString("dd MMM yyyy")
+                                : "-")
+                        </td>
+
+                        <!-- DATE CLOSED -->
+                        <td>
+                            @(account.DateClosed != null
+                                ? account.DateClosed.Value.ToString("dd MMM yyyy")
+                                : "-")
+                        </td>
+
+                        <!-- ACTION -->
+                        <td>
+                            <a asp-route-id="@account.AccountId"
+                               class="btn btn-sm btn-info">
+                                Details
+                            </a>
+
+                            <a asp-route-id="@account.AccountId"
+                               class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+
+                    index++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="10" class="text-center text-muted">
+                        No accounts found for this user.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+}

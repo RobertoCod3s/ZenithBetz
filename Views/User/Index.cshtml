@@ -1,0 +1,198 @@
+﻿@using Zenith.Enums
+@model List<UserDto>
+@{
+    int pageIndex = (int)ViewData["PageIndex"]!; //The ! means we are sure we have an integer for this variable
+    int totalPages = (int)ViewData["TotalPages"]!;
+    string search = (string)ViewData["Search"]!;
+    int numSearchResults = ViewData["Search Results Length"] != null ? (int)ViewData["Search Results Length"]: 1;
+}
+
+<h2 class="text-center mb-5">Users</h2>
+
+<div class="row mb-5">
+    <div class="col">
+        <a class="btn btn-primary" asp-controller="User" asp-action="Create">New User</a>
+    </div>
+    <div class="col">
+        <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" name="search" value="@search" placeholder="Search by ID Number | Surname | Account Number" aria-label="Search" />
+            <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+    </div>
+</div>
+
+@if(numSearchResults == 0)
+{
+    <p>Nothing found</p>
+} else{
+
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Details</th>
+                <th>Contact</th>
+                <th>Role</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @{
+                var index = 1;
+            }
+
+            <!-- USERS -->
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@index</td>
+
+                    <!-- DETAILS -->
+                    <td>
+                        <a class="text-decoration-none">
+                            <strong>
+                                @(user.Title == 0
+                                    ? user.FirstName + " " + user.Surname
+                                    : user.Title.ToString() + " " + user.FirstName + " " + user.Surname)
+                            </strong>
+                      
+                        </a>
+                        <br />
+                    
+                        @if (!string.IsNullOrEmpty(user.IDNumber) && user.IDNumber.Length >= 4)
+                        {
+                            <small class="text-muted">
+                                ****@user.IDNumber.Substring(user.IDNumber.Length - 4)
+                            </small>
+                        }
+
+                    </td>
+
+                    <!-- CONTACT -->
+                    <td>
+                        <div>@user.Email</div>
+
+                        @if (!string.IsNullOrEmpty(user.PhoneNumber))
+                        {
+                            <small class="text-muted">@user.PhoneNumber</small>
+                        }
+                    </td>
+
+                    <!-- ROLE -->
+                    @if(user.Role == "admin")
+                    {
+                        <td>
+                            <span class="badge bg-secondary">@user.Role</span>
+                        </td>
+                    }else 
+                    {
+                    <td>
+                        <span class="badge bg-primary">@user.Role</span>
+                    </td>
+                    }
+
+                    <!-- ACTION -->
+                    <td style="white-space:nowrap">
+                        <a class="btn btn-warning btn-sm" asp-controller="User" asp-action="Details" asp-route-email="@user.Email">
+                            Details
+                        </a>
+                        <a 
+                               class="btn btn-danger btn-sm"
+                               data-bs-toggle="modal"
+                               data-bs-target="#deleteModal-@user.Email">
+                            Delete
+                        </a>
+                        <!--Delete Pop Up Modal-->
+                        <div class="modal fade" id="deleteModal-@user.Email" tabindex="-1" aria-hidden="true">
+
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+
+                                    <div class="modal-header">
+
+                                        <h5 class="modal-title">
+                                            Confirm Delete
+                                        </h5>
+
+                                        <button type="button"
+                                                class="btn-close"
+                                                data-bs-dismiss="modal">
+                                        </button>
+
+                                    </div>
+
+                                    <div class="modal-body">
+
+                                        <p>
+                                            Are you sure you want to delete:
+                                        </p>
+
+                                        <strong>
+                                            @(user.Title == TitleType.None
+                                                ? $"{user.FirstName} {user.Surname}"
+                                                : $"{user.Title} {user.FirstName} {user.Surname}")
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="modal-footer">
+
+                                        <button type="button"
+                                                class="btn btn-secondary"
+                                                data-bs-dismiss="modal">
+                                            Cancel
+                                        </button>
+
+                                        <form asp-controller="User"
+                                              asp-action="Delete"
+                                              asp-route-emailToDel="@user.Email"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="btn btn-danger">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                   
+                    </td>
+                </tr>
+
+                index++;
+
+            
+            }
+
+
+        </tbody>
+    </table>
+
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                string active = "";
+                if (i == pageIndex) active = "active";
+                <li class="page-item @active">
+                    <a class="page-link" asp-route-pageIndex="@i" asp-route-search="@search">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
+
+
+
+
