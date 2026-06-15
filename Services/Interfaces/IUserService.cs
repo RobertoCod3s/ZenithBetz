@@ -13,7 +13,9 @@ namespace Zenith.Services.Interfaces
         Task<SignInResult> LoginAsync(LoginDto loginDto);
         Task<UserInfoDto?> GetSignedInUserInfoAsync(ClaimsPrincipal userPrincipal);
         Task<IList<string>> GetUserRolesAsync(ApplicationUser user);
-        Task<UserDto?> GetUserByEmailAsync(string email);
+        Task<ApplicationUser?> GetUserByEmailAsync(string email);
+        Task<ApplicationUser?> GetUserByIdAsync(string id);
+        Task<UserDto?> GetFullUserByEmailAsync(string email);
         Task LogoutAsync();
         Task<IdentityResult> AdminUpdateUserAsync(UserDto editedUser);
         Task<IdentityResult> UpdateUserAsync(ClaimsPrincipal User, UserDto editedUser);

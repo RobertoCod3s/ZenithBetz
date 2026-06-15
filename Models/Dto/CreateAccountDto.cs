@@ -4,10 +4,11 @@ namespace Zenith.Models.Dto
 {
     public class CreateAccountDto
     {
-        public required string AccountName { get; set; }
+        public required string UserId { get; set; }
+        public string AccountName { get; set; } = string.Empty;
 
-        public required AccountType AccountType { get; set; }
+        public AccountType? AccountType { get; set; }
 
-        public required string Category { get; set; }
+        public string Category { get; set; } = string.Empty;
     }
 }

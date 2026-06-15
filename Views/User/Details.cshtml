@@ -288,7 +288,7 @@ else if (TempData["SuccessMessage"] != null)
 
 <div class="row mb-5">
     <div class="col">
-        <a class="btn btn-primary" asp-controller="Accounts" asp-action="Create">New Account</a>
+        <a class="btn btn-primary" asp-controller="Accounts" asp-action="Create" asp-route-email = "@Model.User.Email" >New Account</a>
     </div>
 </div>
 @if(Model.User.Role == "admin")
@@ -334,7 +334,7 @@ else if (TempData["SuccessMessage"] != null)
 
                         <!-- ACCOUNT NUMBER -->
                         <td>
-                            <strong>@account.AccountNumber</strong>
+                            <strong>@account.AccountNumber.ToString()</strong>
                         </td>
 
                         <!-- TYPE -->
@@ -353,7 +353,7 @@ else if (TempData["SuccessMessage"] != null)
 
                         <!-- BALANCE -->
                         <td>
-                            <strong>R @account.Balance.ToString("N2")ls
+                            <strong>R @account.Balance.ToString("N2")
                             </strong>
                         </td>
 
@@ -398,6 +398,11 @@ else if (TempData["SuccessMessage"] != null)
                             <a asp-route-id="@account.AccountId"
                                class="btn btn-sm btn-warning">
                                 Edit
+                            </a>
+
+                            <a asp-route-id="@account.AccountId"
+                                class="btn btn-sm btn-danger">
+                                Delete
                             </a>
                         </td>
                     </tr>

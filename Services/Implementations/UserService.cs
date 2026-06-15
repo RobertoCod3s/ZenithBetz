@@ -1,7 +1,5 @@
-﻿using Microsoft.AspNetCore.Components.Forms;
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using System.Diagnostics;
 using System.Security.Claims;
 using Zenith.Enums;
 using Zenith.Models;
@@ -132,8 +130,16 @@ namespace Zenith.Services.Implementations
         {
             return await _userManager.GetRolesAsync(user);
         }
+        public async Task<ApplicationUser?> GetUserByEmailAsync(string email)
+        {
+            return await _userManager.FindByEmailAsync(email);
+        }
+        public async Task<ApplicationUser?> GetUserByIdAsync(string id)
+        {
+            return await _userManager.FindByIdAsync(id);
+        }
 
-        public async Task<UserDto?> GetUserByEmailAsync(string email)
+        public async Task<UserDto?> GetFullUserByEmailAsync(string email)
         {
             var user = await _userManager.FindByEmailAsync(email);
 
@@ -157,7 +163,7 @@ namespace Zenith.Services.Implementations
 
         public async Task<IdentityResult> AdminUpdateUserAsync(UserDto editedUser)
         {
-            var appUser = _userManager.Users.First(u => u.Id == editedUser.UserId);
+            var appUser = _userManager.Users.First(u => u.Email == editedUser.Email);
 
             // Changing user
             appUser.Title = editedUser.Title;

@@ -120,7 +120,7 @@ namespace Zenith.Controllers
                 return RedirectToAction("Index");
             }
 
-            var user = await _userService.GetUserByEmailAsync(email);
+            var user = await _userService.GetFullUserByEmailAsync(email);
 
             if (user == null)
             {
@@ -140,30 +140,22 @@ namespace Zenith.Controllers
         }
         public async Task<IActionResult> Edit(string email)
         {
-            var user = await _userService.GetUserByEmailAsync(email);
+            var user = await _userService.GetFullUserByEmailAsync(email);
 
             if (user == null)
             {
                 return RedirectToAction("Index", "Users");
             }
 
-            UserDto userDto = new()
-            {
-                FirstName = user.FirstName,
-                Surname = user.Surname,
-                IDNumber = user.IDNumber,
-                Email = user.Email,
-                PhoneNumber = user.PhoneNumber,
-                Address = user.Address
-            };
+            
 
-            return View(userDto);
+            return View(user);
         }
 
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(UserAccountsView userAccounts)
         {
-            var editedUser = userAccounts.User;
+            UserDto? editedUser = userAccounts.User;
             if (!ModelState.IsValid)
             {
                 TempData["ErrorMessage"] = "Invalid input";

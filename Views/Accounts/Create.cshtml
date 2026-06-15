@@ -5,6 +5,21 @@
     ViewData["Title"] = "Create Account";
 }
 
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <strong>@TempData["ErrorMessage"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+else if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <strong>@TempData["SuccessMessage"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
 <div class="row">
     <div class="col-lg-6 mx-auto rounded border p-4">
 
@@ -14,6 +29,8 @@
         <form asp-action="Create" method="post">
 
             <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <input type="hidden" asp-for="UserId" />
 
             <div class="row mb-3">
                 <label class="col-sm-4 col-form-label">Account Name*</label>
@@ -69,7 +86,6 @@
         </form>
 
     </div>
-    ```
 
 </div>
 
@@ -89,15 +105,13 @@
         categorySelect.disabled = true;
         const warning = document.getElementById("categoryWarning");
 
+
+
         // Enable Category select based on if account type is selected
         accountTypeSelect.addEventListener("change", () => {
             // Clean up category choice first if there is a new choice for account type
             categorySelect.innerHTML = '<option value="">-- Select Category --</option>';
             const accountTypeChoice = accountTypeSelect.value;
-
-            
-            console.log("Selected:", accountTypeChoice);
-            console.log("Categories:", categories);
 
             if(!accountTypeChoice){
                 categorySelect.disabled = true;
@@ -114,9 +128,9 @@
         
             categoryItems.forEach(item => {
             const option = document.createElement("option");
-            option.value = item.name;
-            option.text = item.name;
-            option.title = item.description;
+            option.value = item.Name;
+            option.text = item.Name;
+            option.title = item.Description;
 
             categorySelect.appendChild(option);
         });
@@ -125,7 +139,7 @@
         //Another actionlistener to check for chnages for catgory select
         
         // When user tries clicking Category before selecting AccountType
-        categorySelect.addEventListener("click", () => {
+        categorySelect.addEventListener("click", function () {
 
             if (accountTypeSelect.value === "") {
                 warning.textContent = "Please choose an Account Type first";
@@ -133,7 +147,7 @@
         });
 
         //Tooltip for description
-        categorySelect.addEventListener("mouseover", () => {
+        categorySelect.addEventListener("pointer", () => {
 
             const selectedType = accountTypeSelect.value;
             const selectedValue = categorySelect.value;

@@ -38,6 +38,6 @@ namespace Zenith.Models
         [Required]
         public required string UserId { get; set; }
 
-        public required ApplicationUser User { get; set; }
+        public ApplicationUser? User { get; set; }
     }
 }
