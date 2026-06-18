@@ -32,5 +32,8 @@ namespace Zenith.Models.Dto
         public DateTime? DateUpdated { get; set; }
 
         public DateTime? DateClosed { get; set; }
+
+        //Field Used To Pass 
+        public string UserEmail { get; set; }
     }
 }

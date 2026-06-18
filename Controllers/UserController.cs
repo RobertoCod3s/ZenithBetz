@@ -115,6 +115,7 @@ namespace Zenith.Controllers
 
         public async Task<IActionResult> Details(string email)
         {
+            ViewBag.Categories = CategoryProvider.Categories;
             if (string.IsNullOrEmpty(email))
             {
                 return RedirectToAction("Index");

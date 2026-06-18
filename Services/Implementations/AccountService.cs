@@ -76,5 +76,77 @@ namespace Zenith.Services.Implementations
             }
 
         }
+
+        public async Task<IdentityResult> UpdateAccountAsync(AccountDto editAcc)
+        {
+            try
+            {
+                var acc = await _context.Accounts
+                    .FirstOrDefaultAsync(a => a.AccountId == editAcc.AccountId);
+
+                if (acc == null)
+                {
+                    return IdentityResult.Failed(
+                            new IdentityError { Description = "Account Not Found" }
+                        );
+                }
+
+                acc.AccountName = editAcc.AccountName;
+                acc.AccountType = editAcc.AccountType;
+                acc.Category = editAcc.Category;
+                //acc.Balance = editAcc.Balance;
+                acc.IsClosed = editAcc.IsClosed;
+                if (acc.IsClosed == true)
+                {
+                    acc.DateClosed = DateTime.UtcNow;
+                }
+                acc.DateUpdated = DateTime.UtcNow;
+
+                await _context.SaveChangesAsync();
+                return IdentityResult.Success;
+            }
+            catch (Exception ex)
+            {
+                return IdentityResult.Failed(new IdentityError { Description = ex.Message });
+            }
+        }
+
+        public async Task<IdentityResult> DeleteAccountAsync(int id)
+        {
+            try
+            {
+                var acc = await _context.Accounts
+                    .FirstOrDefaultAsync(a => a.AccountId == id);
+
+                if (acc == null)
+                {
+                    return IdentityResult.Failed(
+                            new IdentityError { Description = "Account Not Found" }
+                        );
+                } else if(acc.IsClosed == false)
+                {
+                    return IdentityResult.Failed(
+                            new IdentityError { Description = "Account Still Active, Failed To Delete" }
+                        );
+                }
+                else if (!(acc.Balance == 0m))
+                {
+                    return IdentityResult.Failed(
+                            new IdentityError { Description = "Account Still Has Money, Failed To Delete" }
+                        );
+                }
+                acc.DateUpdated = DateTime.UtcNow;
+                _context.Accounts.Remove(acc);
+                await _context.SaveChangesAsync();
+
+                return IdentityResult.Success;
+
+            }
+
+            catch (Exception ex)
+            {
+                return IdentityResult.Failed(new IdentityError { Description = ex.Message });
+            }
+        }
     }
 }

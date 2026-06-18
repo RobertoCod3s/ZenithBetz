@@ -1,14 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Zenith.Enums;
-using Zenith.Models;
 using Zenith.Models.Dto;
-using Zenith.Services;
 using Zenith.Services.Interfaces;
 
 namespace Zenith.Controllers
@@ -76,6 +68,72 @@ namespace Zenith.Controllers
             return RedirectToAction("Details", "User", new { Email = user.Email });
             
         }
+
+        public async Task<IActionResult> Edit(int id)
+        {
+            ViewBag.Categories = CategoryProvider.Categories
+               .ToDictionary(
+                   k => ((int)k.Key).ToString(),
+                   v => v.Value
+               );
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, AccountDto editAcc)
+        {
+            ViewBag.Categories = CategoryProvider.Categories
+               .ToDictionary(
+                   k => ((int)k.Key).ToString(),
+                   v => v.Value
+               );
+            editAcc.AccountId = id;
+
+            if (!ModelState.IsValid)
+            {
+                TempData["ErrorMessage"] = "Something Went Wrong With Edited Details";
+               
+                //return View(editAcc);
+            }
+
+            var res = await _accountService.UpdateAccountAsync(editAcc);
+
+            if(!res.Succeeded)
+            {
+
+                TempData["ErrorMessage"] = string.Join(", ", res.Errors.Select(e => e.Description));
+            }
+            else
+            {
+                TempData["SuccessMessage"] = "Account updated successfully";
+            }
+
+            return RedirectToAction("Details", "User", new { email = editAcc.UserEmail });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Delete(int id, string email)
+        {
+            //delAcc.AccountId = id;
+
+            if(!ModelState.IsValid)
+            {
+                TempData["ErrorMessage"] = "Something Went Wrong With Details To Delete";
+                return RedirectToAction("Details", "User", new { email = email });
+            }
+
+            var res = await _accountService.DeleteAccountAsync(id);
+
+            if (!res.Succeeded)
+            {
+                TempData["ErrorMessage"] = string.Join(", ", res.Errors.Select(e => e.Description));
+            }
+            
+            TempData["SuccessMessage"] = "Account deleted successfully";
+            return RedirectToAction("Details", "User", new { email = email});
+
+        }
+
 
     }
 }

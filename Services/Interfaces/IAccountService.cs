@@ -8,5 +8,9 @@ namespace Zenith.Services.Interfaces
     {
         Task<List<AccountDto>> GetUserAccountsListAsync(UserDto? user);
         Task<IdentityResult> CreateAccountAsync(CreateAccountDto newAcc);
+
+        Task<IdentityResult> UpdateAccountAsync(AccountDto editAcc);
+
+        Task<IdentityResult> DeleteAccountAsync(int id);
     }
 }
