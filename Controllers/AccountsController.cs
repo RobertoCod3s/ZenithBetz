@@ -1,14 +1,17 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Zenith.Enums;
 using Zenith.Models.Dto;
+using Zenith.Models.View;
 using Zenith.Services.Interfaces;
 
 namespace Zenith.Controllers
 {
-    public class AccountsController(IAccountService accountService, IUserService userService) : Controller
+    public class AccountsController(IAccountService accountService, IUserService userService, ITransactionService txnService, IBetService betService) : Controller
     {
         private readonly IAccountService _accountService = accountService;
         private readonly IUserService _userService = userService;
+        private readonly ITransactionService _txnService = txnService;
+        private readonly IBetService _betService = betService;
 
         public async Task<IActionResult> Create(string email) 
         {
@@ -17,7 +20,8 @@ namespace Zenith.Controllers
 
             var dto = new CreateAccountDto
             {
-                UserId = user.Id  
+                UserId = user.Id,
+                UserEmail = email
             };
 
 
@@ -69,14 +73,50 @@ namespace Zenith.Controllers
             
         }
 
-        public async Task<IActionResult> Edit(int id)
+        public async Task<IActionResult> Details(string email, int accountId) 
+        {
+            if(accountId < 0 ) 
+            {
+                return RedirectToAction("Details", "User", new { Email = email });
+            }
+            var account = await _accountService.GetUserAccountAsync(accountId);
+            var accountBalanceDetails = await _accountService.GetAccountBalance(accountId);
+            var txnList = await _txnService.GetAccountTransactionsAsync(accountId);
+            var betList = await _betService.GetAccountBetsListAync(accountId);
+
+            AccountDetailsView model = new AccountDetailsView 
+            { 
+                Account = account, 
+                Balance = accountBalanceDetails,
+                Transactions = txnList,
+                Bets = betList
+            };
+            return View(model);
+        }
+
+        public async Task<IActionResult> Edit(int AccountId)
         {
             ViewBag.Categories = CategoryProvider.Categories
                .ToDictionary(
                    k => ((int)k.Key).ToString(),
                    v => v.Value
                );
-            return View();
+            var account = await _accountService.GetUserAccountAsync(AccountId);
+            AccountDto model = new AccountDto
+            {
+                UserId = account?.UserId,
+                AccountId = account.AccountId,
+                AccountName = account.AccountName,
+                AccountNumber = account.AccountNumber,
+                AccountType = account.AccountType,
+                Category = account.Category,
+                Balance = account.Balance,
+                IsClosed = account.IsClosed,
+                DateCreated = account.DateCreated,
+                DateUpdated = account.DateUpdated,
+                DateClosed = account.DateClosed
+            };
+            return View(model);
         }
 
         [HttpPost]

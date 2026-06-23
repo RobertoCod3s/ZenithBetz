@@ -31,6 +31,7 @@ else if (TempData["SuccessMessage"] != null)
             <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
             <input type="hidden" asp-for="UserId" />
+            <input type="hidden" asp-for="UserEmail" />
 
             <div class="row mb-3">
                 <label class="col-sm-4 col-form-label">Account Name*</label>
@@ -75,7 +76,9 @@ else if (TempData["SuccessMessage"] != null)
                 </div>
 
                 <div class="col-sm-4 d-grid">
-                    <a asp-action="Index"
+                    <a asp-controller="User"
+                       asp-action="Details"
+                       asp-route-email="@Model.UserEmail"
                            class="btn btn-outline-primary"
                            role="button">
                         Cancel

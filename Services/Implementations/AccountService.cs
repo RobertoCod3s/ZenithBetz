@@ -1,7 +1,10 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.ComponentModel.DataAnnotations;
+using Zenith.Enums;
 using Zenith.Models;
 using Zenith.Models.Dto;
+using Zenith.Models.View;
 using Zenith.Services.Interfaces;
 
 namespace Zenith.Services.Implementations
@@ -10,6 +13,14 @@ namespace Zenith.Services.Implementations
     {
         private readonly IUserService _userService = userService;
         private readonly ApplicationDbContext _context = context;
+
+        public async Task<AccountBalanceView?> GetAccountBalance(int accountId)
+        {
+            return await _context.AccountBalances
+                .Where(x => x.AccountId == accountId)
+                .FirstOrDefaultAsync();
+        }
+
         public async Task<List<AccountDto>> GetUserAccountsListAsync(UserDto? user)
         {
             var appUser = await _userService.GetUserByEmailAsync(user.Email);
@@ -34,13 +45,38 @@ namespace Zenith.Services.Implementations
             return accounts;
         }
 
-        public async Task<string> GenerateAccountNumberAsync()
+        public async Task<AccountDto?> GetUserAccountAsync(int accountId)
+        {
+            var accountQuery = _context.Accounts
+                .Where(a => a.AccountId == accountId)
+                .Select(acc => new AccountDto
+                {
+                    UserId = acc.UserId,
+                    AccountId = acc.AccountId,
+                    AccountNumber = acc.AccountNumber,
+                    AccountName = acc.AccountName,
+                    AccountType = acc.AccountType,
+                    Category = acc.Category,
+                    Balance = acc.Balance,
+                    IsClosed = acc.IsClosed,
+                    DateCreated = acc.DateCreated,
+                    DateUpdated = acc.DateUpdated,
+                    DateClosed = acc.DateClosed,
+                    UserEmail = acc.User.Email 
+                });
+            var account = await accountQuery.FirstOrDefaultAsync();
+                
+            return account;
+        }
+
+        private async Task<string> GenerateAccountNumberAsync()
         {
             string accountNumber;
 
             do
             {
-                accountNumber = "ACC-" + Guid.NewGuid().ToString("N").Substring(0, 10).ToUpper();
+                accountNumber = $"ACC-{Guid.NewGuid():N}".Substring(0, 14).ToUpper();
+
 
             } while (await _context.Accounts
                 .AnyAsync(a => a.AccountNumber == accountNumber));
@@ -62,6 +98,7 @@ namespace Zenith.Services.Implementations
                    IsClosed = false,
                    DateCreated = DateTime.UtcNow,
                    UserId = newAcc.UserId,
+                   // User = await _userService.GetUserByIdAsync(newAcc.UserId),
                };
 
             

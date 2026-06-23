@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using Zenith.Enums;
+using Zenith.Models.Dto;
 
 
 namespace Zenith.Models
@@ -39,5 +40,9 @@ namespace Zenith.Models
         public required string UserId { get; set; }
 
         public ApplicationUser? User { get; set; }
+
+        public ICollection<Transaction>? Transactions { get; set; } 
+
+        public ICollection<Bet>? Bets { get; set; }
     }
-}
+} 

@@ -1,74 +1,104 @@
-﻿@model Zenith.Models.Account
-
+﻿@model Zenith.Models.Dto.AccountDto
+@using Zenith.Enums
 @{
-    ViewData["Title"] = "Edit";
+
 }
 
-<h1>Edit</h1>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
 
-<h4>Account</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="AccountId" />
-            <div class="form-group">
-                <label asp-for="AccountName" class="control-label"></label>
-                <input asp-for="AccountName" class="form-control" />
-                <span asp-validation-for="AccountName" class="text-danger"></span>
+            <!-- FORM CARD CONTAINER (Replaces Modal Box Layout) -->
+            <div class="card shadow-sm border-0">
+
+                <!-- Header Styling -->
+                <div class="card-header bg-light border-bottom py-3">
+                    <h5 class="card-title mb-0 fw-bold text-dark">Edit Account</h5>
+                </div>
+
+                <!-- Form Content Area -->
+                <div class="card-body p-4 account-form">
+                    <form asp-controller="Accounts" asp-action="Edit" method="post">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- Hidden Fields -->
+                        <input type="hidden" asp-for="AccountId" />
+                        <input type="hidden" asp-for="UserId" />
+                        <input type="hidden" asp-for="AccountNumber" />
+
+                        <!-- Account Name -->
+                        <div class="mb-3">
+                            <label asp-for="AccountName" class="form-label fw-semibold">Account Name</label>
+                            <input asp-for="AccountName" class="form-control" />
+                            <span asp-validation-for="AccountName" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Account Type -->
+                        <div class="mb-3">
+                            <label asp-for="AccountType" class="form-label fw-semibold">Account Type</label>
+                            <select asp-for="AccountType" class="form-select account-type">
+                                @foreach (var type in Enum.GetValues(typeof(AccountType)))
+                                {
+                                    <option value="@type">@type</option>
+                                }
+                            </select>
+                            <span asp-validation-for="AccountType" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="mb-3">
+                            <label asp-for="Category" class="form-label fw-semibold">Category</label>
+                            <select asp-for="Category" class="form-control category-select">
+                                <option value="@Model.Category">@Model.Category</option>
+                            </select>
+                            <span class="text-danger category-warning small"></span>
+                            <span asp-validation-for="Category" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Balance (Read-Only) -->
+                        <div class="mb-3">
+                            <label asp-for="Balance" class="form-label fw-semibold">Balance</label>
+                            <input asp-for="Balance"
+                                   type="number"
+                                   step="0.01"
+                                   class="form-control"
+                                   disabled
+                                   readonly />
+                            <span asp-validation-for="Balance" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Status -->
+                        <div class="mb-4">
+                            <label asp-for="IsClosed" class="form-label fw-semibold">Status</label>
+                            <select asp-for="IsClosed" class="form-select">
+                                <option value="false">Active</option>
+                                <option value="true">Closed</option>
+                            </select>
+                            <span asp-validation-for="IsClosed" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Footer Action Buttons -->
+                        <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                            <a asp-action="Index" class="btn btn-secondary px-4">
+                                Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary px-4">
+                                Save Changes
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
             </div>
-            <div class="form-group">
-                <label asp-for="AccountType" class="control-label"></label>
-                <select asp-for="AccountType" class="form-control"></select>
-                <span asp-validation-for="AccountType" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Category" class="control-label"></label>
-                <input asp-for="Category" class="form-control" />
-                <span asp-validation-for="Category" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Balance" class="control-label"></label>
-                <input asp-for="Balance" class="form-control" />
-                <span asp-validation-for="Balance" class="text-danger"></span>
-            </div>
-            <div class="form-group form-check">
-                <label class="form-check-label">
-                    <input class="form-check-input" asp-for="IsClosed" /> @Html.DisplayNameFor(model => model.IsClosed)
-                </label>
-            </div>
-            <div class="form-group">
-                <label asp-for="DateCreated" class="control-label"></label>
-                <input asp-for="DateCreated" class="form-control" />
-                <span asp-validation-for="DateCreated" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DateUpdated" class="control-label"></label>
-                <input asp-for="DateUpdated" class="form-control" />
-                <span asp-validation-for="DateUpdated" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DateClosed" class="control-label"></label>
-                <input asp-for="DateClosed" class="form-control" />
-                <span asp-validation-for="DateClosed" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="UserId" class="control-label"></label>
-                <select asp-for="UserId" class="form-control" asp-items="ViewBag.UserId"></select>
-                <span asp-validation-for="UserId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+
+        </div>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

@@ -2,8 +2,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Zenith.Enums;
-using Zenith.Models;
 using Zenith.Models.Dto;
+using Zenith.Models.View;
 using Zenith.Services;
 using Zenith.Services.Implementations;
 using Zenith.Services.Interfaces;
@@ -72,10 +72,11 @@ namespace Zenith.Controllers
             return View(users);
         }
 
-        public async Task<IActionResult> Create()
+        public async Task<IActionResult> Create(string email)
         {
             return View();
         }
+
         [HttpPost]
         public async Task<IActionResult> Create(RegisterDto registerDto)
         {

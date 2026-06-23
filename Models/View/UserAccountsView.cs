@@ -1,6 +1,6 @@
 ﻿using Zenith.Models.Dto;
 
-namespace Zenith.Models
+namespace Zenith.Models.View
 {
     public class UserAccountsView
     {

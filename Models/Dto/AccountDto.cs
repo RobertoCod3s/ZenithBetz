@@ -6,7 +6,7 @@ namespace Zenith.Models.Dto
 {
     public class AccountDto
     {
-        public required string UserId { get; set; }
+        public string? UserId { get; set; }
         public int AccountId { get; set; }
 
         [Required(ErrorMessage = "Account Number is required"), MaxLength(20)]

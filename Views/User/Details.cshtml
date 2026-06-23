@@ -1,4 +1,5 @@
-﻿@model UserAccountsView
+﻿@using Zenith.Models.View
+@model UserAccountsView
 @using Zenith.Enums
 
 @if (TempData["ErrorMessage"] != null)
@@ -105,14 +106,14 @@ else if (TempData["SuccessMessage"] != null)
                        class="btn btn-warning btn-sm"
                        data-bs-toggle="modal"
                        data-bs-target="#editModal">
-                    Edit
-                </a>
-                <a href="#"
-                       class="btn btn-danger btn-sm"
-                       data-bs-toggle="modal"
-                       data-bs-target="#deleteModal">
-                    Delete
-                </a>
+                        Edit
+                    </a>
+                    <a href="#"
+                           class="btn btn-danger btn-sm"
+                           data-bs-toggle="modal"
+                           data-bs-target="#deleteModal">
+                        Delete
+                    </a>
                 }
 
             </div>
@@ -294,9 +295,18 @@ else if (TempData["SuccessMessage"] != null)
 
     <div class="row mb-5">
         <div class="col">
+            <h4>
+                Accounts
+            </h4>
+            
+        </div>
+        
+        <div class="col">
             <a class="btn btn-primary" asp-controller="Accounts" asp-action="Create" asp-route-email="@Model.User.Email">New Account</a>
         </div>
+        <hr />
     </div>
+   
 
 <div>
     <table class="table table-bordered">
@@ -394,24 +404,33 @@ else if (TempData["SuccessMessage"] != null)
 
                         <!-- ACTION -->
                         <td>
-                            <a asp-route-id="@account.AccountId"
+                            <a asp-controller = "Accounts" asp-action = "Details" asp-route-accountId="@account.AccountId"
                                class="btn btn-sm btn-info">
                                 Details
                             </a>
-
+                             
                             <a asp-route-id="@account.AccountId"
                                    class="btn btn-sm btn-warning"
                                    data-bs-toggle="modal"
                                    data-bs-target="#editAccount_@account.AccountId">
                                 Edit
                             </a>
-                               
+                           
+                                <!--
+                                <a  asp-controller="Accounts"
+                                    asp-action="Edit"
+                                    asp-route-id="@account.AccountId"
+                                   class="btn btn-sm btn-warning">
+                                    Edit
+                                </a>
+                                -->
                             <a asp-route-id="@account.AccountId"
                                 class="btn btn-sm btn-danger"
                                 data-bs-toggle="modal"
                                 data-bs-target="#@deleteModalAccountId">
                                 Delete
                             </a>
+
                                 
                         </td>
                     </tr>

@@ -1,72 +1,279 @@
-﻿@model Zenith.Models.Account
+﻿@using Zenith.Models.View
+@using Zenith.Enums
+@model AccountDetailsView
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Account Details";
 }
 
-<h1>Details</h1>
+<!-- ALERTS -->
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <strong>@TempData["ErrorMessage"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+else if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <strong>@TempData["SuccessMessage"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
 
-<div>
-    <h4>Account</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.AccountName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.AccountName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.AccountType)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.AccountType)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Category)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Category)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Balance)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Balance)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IsClosed)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.IsClosed)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DateCreated)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DateCreated)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DateUpdated)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DateUpdated)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DateClosed)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DateClosed)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.User)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.User.Id)
-        </dd>
-    </dl>
+@if (Model.Account != null)
+{
+    <div class="row">
+        <div class="col-lg-12 rounded border p-3">
+
+            <!-- HEADER -->
+            <div class="d-flex justify-content-between align-items-center">
+                <h4>Account Details</h4>
+
+                <a asp-action="Index"
+                   class="btn btn-close btn-sm">
+                </a>
+            </div>
+
+            <hr />
+
+            <!-- ACCOUNT INFO -->
+            <div class="row mb-2">
+                <div class="col-sm-4">Account Name</div>
+                <div class="col-sm-8">
+                    <strong>@Model.Account.AccountName</strong>
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4">Account Number</div>
+                <div class="col-sm-8">
+                    @Model.Account.AccountNumber
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4">Type</div>
+                <div class="col-sm-8">
+                    <span class="badge bg-primary">
+                        @Model.Account.AccountType
+                    </span>
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4">Category</div>
+                <div class="col-sm-8">
+                    <small class="text-muted">@Model.Account.Category</small>
+                </div>
+            </div>
+
+            <!-- BALANCE (from separate model now) -->
+            <div class="row mb-2">
+                <div class="col-sm-4">Balance</div>
+                <div class="col-sm-8">
+                    <strong>
+                        R @Model.Balance?.Balance.ToString("N2")
+                    </strong>
+                </div>
+            </div>
+
+            <!-- STATUS -->
+            <div class="row mb-2">
+                <div class="col-sm-4">Status</div>
+                <div class="col-sm-8">
+                    @if (Model.Account.IsClosed)
+                    {
+                        <span class="badge bg-secondary">Closed</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                </div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-sm-4">Created</div>
+                <div class="col-sm-8">
+                    @Model.Account.DateCreated.ToString("dd MMM yyyy")
+                </div>
+            </div>
+
+            <hr />
+
+            <!-- ACTIONS -->
+            <div class="d-flex gap-2">
+                <a class="btn btn-warning btn-sm"
+                   asp-action="Edit"
+                   asp-route-id="@Model.Account.AccountId">
+                    Edit
+                </a>
+
+                <a class="btn btn-danger btn-sm"
+                   data-bs-toggle="modal"
+                   data-bs-target="#deleteAccountModal">
+                    Delete
+                </a>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- DELETE MODAL -->
+<div class="modal fade" id="deleteAccountModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Delete Account</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                Are you sure you want to delete:
+                <br />
+                <strong>@Model.Account?.AccountName</strong>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" name="id" value="@Model.Account.AccountId" />
+                    <button class="btn btn-danger" type="submit">
+                        Delete
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.AccountId">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<hr />
+
+<!-- TRANSACTIONS -->
+<div class="row mb-3">
+    <div class="col">
+        <h4>Transactions</h4>
+    </div>
+    <div class="col">
+        <a class="btn btn-primary" asp-controller="" asp-action="" asp-route-email="">New Transactions</a>
+    </div>
 </div>
+
+@if (Model.Transactions != null && Model.Transactions.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Type</th>
+                    <th>Direction</th>
+                    <th>Reference</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @{
+                    var i = 1;
+                }
+
+                @foreach (var txn in Model.Transactions)
+                {
+                    <tr>
+                        <td>@i</td>
+                        <td>txn.Type</td>
+                        <td>txn.Direction</td>
+                        <td>txn.TxnRef</td>
+                        <td>
+                            <strong>R @txn.Amount.ToString("N2")</strong>
+                        </td>
+                        <td>@txn.TxnDate.ToString("dd MMM yyyy")</td>
+                    </tr>
+                    i++;
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p class="text-muted">No transactions found.</p>
+}
+
+<hr />
+
+<!-- BETS -->
+<div class="row mb-3">
+    <div class="col">
+        <h4>Bets</h4>
+    </div>
+    <div class="col">
+        <a class="btn btn-primary" asp-controller="" asp-action="" asp-route-email="">New Bet</a>
+    </div>
+</div>
+
+@if (Model.Bets != null && Model.Bets.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Event Name</th>
+                    <th>Bet Type</th>
+                    <th>Result</th>
+                    <th>Stake</th>
+                    <th>Payout</th>
+                    <th>Date Created</th>
+                    <th>Date Resolved</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @{
+                    var b = 1;
+                }
+
+                @foreach (var bet in Model.Bets)
+                {
+                    <tr>
+                        <td>@b</td>
+                        <td>@bet.Name</td>
+                        <td>
+                            <span class="badge bg-primary">
+                                @bet.Type
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary">
+                                @bet.Result
+                            </span>
+                        </td>
+                        <td>R @bet.Stake.ToString("N2")</td>
+                        <td>
+                            @(bet.PayoutAmount != null
+                                ? $"R {bet.PayoutAmount.Value.ToString("N2")}"
+                                : "R 0.00")
+                        </td>
+                        <td>@bet.DateCreated.ToString("dd MMM yyyy")</td>
+                        <td>@(bet.DateResolved?.ToString("dd MMM yyyy") ?? "-")</td>
+                    </tr>
+                    b++;
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p class="text-muted">No bets found.</p>
+}
