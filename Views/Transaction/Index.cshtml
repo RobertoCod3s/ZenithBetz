@@ -1,0 +1,103 @@
+﻿@using Zenith.Enums;
+@using Zenith.Models.Dto;
+@model List<TxnDto>
+
+<div class="row mb-3">
+    <div class="col">
+        <h4>Transactions</h4>
+    </div>
+
+    
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ref</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Direction</th>
+            <th>Amount</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var txn in Model)
+        {
+            <tr>
+
+                <td>@txn.TxnRef</td>
+
+                <td>
+                    @txn.TxnDate.ToString("dd MMM yyyy")
+                </td>
+
+                <td>
+                    <span class="badge bg-primary">
+                        @txn.Type
+                    </span>
+                </td>
+
+                <td>
+                    @if (txn.Direction == TxnDirection.Credit)
+                    {
+                        <span class="badge bg-success">
+                            Credit
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+                            Debit
+                        </span>
+                    }
+                </td>
+
+                <td>
+                    <strong>
+                        R @txn.Amount.ToString("N2")
+                    </strong>
+                </td>
+
+                <!--ACTIONS-->
+
+                <td>
+                    <a asp-controller="Transaction" 
+                       asp-action="Create" 
+                        asp-route-accountId="@txn.AccountId" 
+                       asp-route-txnType="@TxnType.Deposit" 
+                       class="btn btn-outline-primary">
+                        Deposit
+                    </a>
+
+                    <a asp-controller="Transaction" 
+                       asp-action="Create" 
+                       asp-route-accountId="@txn.AccountId" 
+                       asp-route-txnType="@TxnType.Withdrawal"
+                       class="btn btn-outline-secondary">
+                        Withdrawl
+                    </a>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@txn.Id"
+                       asp-route-accountId="@txn.AccountId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@txn.Id"
+                       asp-route-accountId="@txn.AccountId"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+</table>

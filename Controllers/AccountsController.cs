@@ -116,24 +116,24 @@ namespace Zenith.Controllers
                 DateUpdated = account.DateUpdated,
                 DateClosed = account.DateClosed
             };
+
             return View(model);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Edit(int id, AccountDto editAcc)
+        public async Task<IActionResult> Edit(AccountDto editAcc)
         {
             ViewBag.Categories = CategoryProvider.Categories
                .ToDictionary(
                    k => ((int)k.Key).ToString(),
                    v => v.Value
                );
-            editAcc.AccountId = id;
 
             if (!ModelState.IsValid)
             {
                 TempData["ErrorMessage"] = "Something Went Wrong With Edited Details";
                
-                //return View(editAcc);
+                return View(editAcc);
             }
 
             var res = await _accountService.UpdateAccountAsync(editAcc);
@@ -148,18 +148,23 @@ namespace Zenith.Controllers
                 TempData["SuccessMessage"] = "Account updated successfully";
             }
 
-            return RedirectToAction("Details", "User", new { email = editAcc.UserEmail });
+            
+
+            return RedirectToAction("Details", "Accounts", new { AccountId = editAcc.AccountId });
+
+            
         }
 
         [HttpPost]
-        public async Task<IActionResult> Delete(int id, string email)
+        public async Task<IActionResult> Delete(int id)
         {
             //delAcc.AccountId = id;
 
             if(!ModelState.IsValid)
             {
                 TempData["ErrorMessage"] = "Something Went Wrong With Details To Delete";
-                return RedirectToAction("Details", "User", new { email = email });
+                return RedirectToAction("Details", "Accounts", new { AccountId = id });
+
             }
 
             var res = await _accountService.DeleteAccountAsync(id);
@@ -167,10 +172,11 @@ namespace Zenith.Controllers
             if (!res.Succeeded)
             {
                 TempData["ErrorMessage"] = string.Join(", ", res.Errors.Select(e => e.Description));
+                return RedirectToAction("Details", "Accounts", new { AccountId = id });
             }
             
             TempData["SuccessMessage"] = "Account deleted successfully";
-            return RedirectToAction("Details", "User", new { email = email});
+            return RedirectToAction("Details", "Accounts", new { AccountId = id });
 
         }
 

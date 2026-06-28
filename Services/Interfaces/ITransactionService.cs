@@ -8,5 +8,11 @@ namespace Zenith.Services.Interfaces
         Task<List<TxnDto>> GetAccountTransactionsAsync(int accountId);
 
         Task<IdentityResult> CreateTransactionAsync(CreateTxnDto createTxnDto);
+
+        Task<TxnDto?> GetTransactionByIdAsync(int id);
+
+        Task<IdentityResult> UpdateTransactionAsync(TxnDto dto);
+
+        Task<IdentityResult> DeleteTransactionAsync(int id);
     }
 }

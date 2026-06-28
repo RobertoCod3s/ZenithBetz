@@ -1,0 +1,220 @@
+﻿@using Zenith.Models.View
+@using Zenith.Enums
+@model IEnumerable<BetView>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <strong>@TempData["ErrorMessage"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+else if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <strong>@TempData["SuccessMessage"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row mb-3">
+    <div class="col">
+        <h4>Bets</h4>
+    </div>
+
+    <div class="col text-end">
+        <a asp-action="Create"
+           asp-route-accountId="@ViewBag.AccountId"
+           class="btn btn-primary">
+            New Bet
+        </a>
+    </div>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Target</th>
+            <th>Type</th>
+            <th>Stake</th>
+            <th>Odds</th>
+            <th>Payout</th>
+            <th>Result</th>
+            <th>Created</th>
+            <th>Resolved</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @{
+            int index = 1;
+        }
+
+        @foreach (var bet in Model)
+        {
+            var deleteModalId = $"deleteBet_{bet.Id}";
+
+            <tr>
+
+                <td>@index</td>
+
+                <td>
+                    <strong>@bet.Name</strong>
+                </td>
+
+                <td>
+                    <span class="badge bg-primary">
+                        @bet.Type
+                    </span>
+                </td>
+
+                <td>
+                    R @bet.Stake.ToString("N2")
+                </td>
+
+                <td>
+                    @bet.Odds.ToString("N2")
+                </td>
+
+                <td>
+                    R @((bet.Stake * bet.Odds).ToString("N2"))
+                </td>
+
+                <td>
+
+                    @if (bet.Result == Result.Win)
+                    {
+                        <span class="badge bg-success">
+                            Win
+                        </span>
+                    }
+                    else if (bet.Result == Result.Loss)
+                    {
+                        <span class="badge bg-danger">
+                            Lose
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Pending
+                        </span>
+                    }
+
+                </td>
+
+                <td>
+                    @bet.DateCreated.ToString("dd MMM yyyy")
+                </td>
+
+                <td>
+                    @(bet.DateResolved != null
+                        ? bet.DateResolved.Value.ToString("dd MMM yyyy")
+                        : "-")
+                </td>
+
+                <td>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@bet.Id"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <button class="btn btn-danger btn-sm"
+                            data-bs-toggle="modal"
+                            data-bs-target="#@deleteModalId">
+                        Delete
+                    </button>
+
+                </td>
+
+            </tr>
+
+            <!-- DELETE MODAL -->
+
+            <div class="modal fade"
+                 id="@deleteModalId"
+                 tabindex="-1">
+
+                <div class="modal-dialog">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+
+                            <h5 class="modal-title">
+                                Delete Bet
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal">
+                            </button>
+
+                        </div>
+
+                        <div class="modal-body">
+
+                            <p>
+                                Are you sure you want to delete:
+                            </p>
+
+                            <strong>
+                                @bet.Name
+                            </strong>
+
+                            <br />
+
+                            Stake:
+                            <strong>
+                                R @bet.Stake.ToString("N2")
+                            </strong>
+
+                        </div>
+
+                        <div class="modal-footer">
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                Cancel
+                            </button>
+
+                            <form asp-action="Delete"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@bet.Id" />
+
+                                <input type="hidden"
+                                       name="accountId"
+                                       value="@bet.AccountId" />
+
+                                <button type="submit"
+                                        class="btn btn-danger">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            index++;
+        }
+
+    </tbody>
+
+</table>

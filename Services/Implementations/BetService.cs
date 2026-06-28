@@ -29,9 +29,17 @@ namespace Zenith.Services.Implementations
 
         public async Task<IdentityResult> CreateBet(CreateBetDto createBetDto)
         {
-            var balance = await _accountService.GetAccountBalance(createBetDto.AccountId);
+            var acc = await _accountService.GetUserAccountAsync(createBetDto.AccountId);
 
-            var balanceAfterBet = balance.Balance - createBetDto.Stake;
+            if (acc == null)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "Account Not Found"
+                });
+            }
+
+            var balanceAfterBet = acc.Balance - createBetDto.Stake;
             if (balanceAfterBet < 0)
             {
                 return IdentityResult.Failed(new IdentityError
@@ -40,7 +48,7 @@ namespace Zenith.Services.Implementations
                 });
             }
 
-            // Check account balance BEFORE creating bet
+            
             using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
@@ -67,7 +75,6 @@ namespace Zenith.Services.Implementations
                 var stakeTxnCreationResult = await _txnService.CreateTransactionAsync(new CreateTxnDto  
                 {
                     AccountId = bet.AccountId,
-                    BetId = bet.Id,
                     Amount = bet.Stake,
                     Type = TxnType.Stake,
                     TransactionDate = DateTime.UtcNow
@@ -134,11 +141,10 @@ namespace Zenith.Services.Implementations
 
                     bet.PayoutAmount = payout;
 
-                    //Use sercive method instead
+                    //Use servive method instead
                     var payoutTxnCreationResult = await _txnService.CreateTransactionAsync(new CreateTxnDto
                     {
                         AccountId = bet.AccountId,
-                        BetId = bet.Id,
                         Amount = payout,
                         Type = TxnType.Payout,
                         //Direction = TxnDirection.Credit,
@@ -170,6 +176,84 @@ namespace Zenith.Services.Implementations
                 {
                     Description = "Failed to resolve bet"
                 });
+            }
+        }
+
+        public async Task<BetView?> GetBetByIdAsync(int betId)
+        {
+            return await _context.BetView
+                .FirstOrDefaultAsync(b => b.Id == betId);
+        }
+
+        public async Task<IdentityResult> DeleteBetAsync(int betId)
+        {
+            using var transaction =
+                await _context.Database.BeginTransactionAsync();
+
+            try
+            {
+                var bet = await _context.Bets
+                    .FirstOrDefaultAsync(x => x.Id == betId);
+
+                if (bet == null)
+                {
+                    return IdentityResult.Failed(
+                        new IdentityError
+                        {
+                            Description = "Bet not found"
+                        });
+                }
+
+                _context.Bets.Remove(bet);
+
+                await _context.SaveChangesAsync();
+
+                await transaction.CommitAsync();
+
+                return IdentityResult.Success;
+            }
+            catch (Exception ex)
+            {
+                await transaction.RollbackAsync();
+
+                return IdentityResult.Failed(
+                    new IdentityError
+                    {
+                        Description = ex.Message
+                    });
+            }
+        }
+
+        public async Task<IdentityResult> UpdateBetAsync(EditBetDto dto)
+        {
+            try
+            {
+                var bet = await _context.Bets
+                    .FirstOrDefaultAsync(x => x.Id == dto.Id);
+
+                if (bet == null)
+                {
+                    return IdentityResult.Failed(
+                        new IdentityError
+                        {
+                            Description = "Bet not found"
+                        });
+                }
+
+                bet.Stake = dto.Stake;
+                bet.Odds = dto.Odds;
+
+                await _context.SaveChangesAsync();
+
+                return IdentityResult.Success;
+            }
+            catch (Exception ex)
+            {
+                return IdentityResult.Failed(
+                    new IdentityError
+                    {
+                        Description = ex.Message
+                    });
             }
         }
     }

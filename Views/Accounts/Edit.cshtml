@@ -4,6 +4,22 @@
 
 }
 
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <strong>@TempData["ErrorMessage"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+else if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <strong>@TempData["SuccessMessage"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+
 <div class="container mt-4">
     <div class="row justify-content-center">
         <div class="col-md-6 col-lg-5">
@@ -25,6 +41,7 @@
                         <!-- Hidden Fields -->
                         <input type="hidden" asp-for="AccountId" />
                         <input type="hidden" asp-for="UserId" />
+                        <input type="hidden" asp-for="UserEmail" />
                         <input type="hidden" asp-for="AccountNumber" />
 
                         <!-- Account Name -->
@@ -38,9 +55,11 @@
                         <div class="mb-3">
                             <label asp-for="AccountType" class="form-label fw-semibold">Account Type</label>
                             <select asp-for="AccountType" class="form-select account-type">
-                                @foreach (var type in Enum.GetValues(typeof(AccountType)))
+                                @foreach (AccountType type in Enum.GetValues(typeof(AccountType)))
                                 {
-                                    <option value="@type">@type</option>
+                                    <option value="@((int)type)" selected="@(type == Model.AccountType)">
+                                        @type
+                                    </option>
                                 }
                             </select>
                             <span asp-validation-for="AccountType" class="text-danger small"></span>
@@ -80,7 +99,7 @@
 
                         <!-- Footer Action Buttons -->
                         <div class="d-flex justify-content-end gap-2 border-top pt-3">
-                            <a asp-action="Index" class="btn btn-secondary px-4">
+                            <a asp-controller ="Accounts" asp-action="Details" asp-route-accountId="@Model.AccountId" class="btn btn-secondary px-4">
                                 Cancel
                             </a>
                             <button type="submit" class="btn btn-primary px-4">
@@ -102,3 +121,23 @@
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
 }
+
+<script>
+    const categories = JSON.parse('@Html.Raw(System.Text.Json.JsonSerializer.Serialize((object)ViewBag.Categories))');
+
+    //console.log("Raw categories from server:", categories);
+
+    document.addEventListener("DOMContentLoaded", () => {
+       // console.log("DOM fully loaded");
+
+        const form = document.querySelector(".account-form");
+        //console.log("Form found:", form);
+
+        if (form) {
+            initAccountCategoryDropdown(form, categories);
+        } else {
+            console.log("Form not found");
+        }
+    });
+
+</script>

@@ -2,16 +2,16 @@
 {
     public enum TxnType
     {
-        Deposit,
-        Withdrawal,
-        Payout,
-        Stake
+        Deposit = 0,
+        Withdrawal = 1,
+        Payout = 2,
+        Stake = 3
     }
 
     public enum TxnDirection
     {
-        Debit,
-        Credit
+        Debit = 0,
+        Credit = 1
     }
 
 }

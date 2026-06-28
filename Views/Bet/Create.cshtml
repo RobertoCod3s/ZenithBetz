@@ -1,0 +1,77 @@
+﻿@model CreateBetDto
+
+<h4>Create Bet</h4>
+
+<hr />
+
+<div class="row">
+
+    <div class="col-md-6 border rounded p-3">
+
+        <form asp-action="Create"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input asp-for="AccountId"
+                   type="hidden" />
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Target
+                </label>
+
+                <select asp-for="TargetId"
+                        asp-items="@ViewBag.Targets"
+                        class="form-select">
+                </select>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Stake
+                </label>
+
+                <input asp-for="Stake"
+                       class="form-control" />
+
+                <span asp-validation-for="Stake"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Odds
+                </label>
+
+                <input asp-for="Odds"
+                       class="form-control" />
+
+                <span asp-validation-for="Odds"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                Place Bet
+            </button>
+
+            <a asp-action="Index"
+               asp-route-accountId="@Model.AccountId"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

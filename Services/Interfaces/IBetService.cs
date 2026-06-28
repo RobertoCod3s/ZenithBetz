@@ -10,5 +10,11 @@ namespace Zenith.Services.Interfaces
         Task<List<BetView>> GetAccountBetsListAync(int accountId);
 
         Task<IdentityResult> CreateBet(CreateBetDto createBetDto);
+
+        Task<BetView?> GetBetByIdAsync(int betId);
+
+        Task<IdentityResult> DeleteBetAsync(int betId);
+
+        Task<IdentityResult> UpdateBetAsync(EditBetDto dto);
     }
 }

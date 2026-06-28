@@ -15,6 +15,7 @@ namespace Zenith.Models.Dto
         public TxnType Type { get; set; }
 
         public TxnDirection Direction { get; set; }
+        public string? Description { get; set; }
 
         public int AccountId { get; set; }
 

@@ -30,6 +30,8 @@ namespace Zenith.Models
         [Required]
         public int AccountId { get; set; }
 
+        public string? Description { get; set; }
+
         public Account? Account { get; set; }
 
         public int? BetId { get; set; }

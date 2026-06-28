@@ -480,6 +480,9 @@ namespace Zenith.Migrations
                     b.Property<DateTime>("CaptureDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Direction")
                         .HasColumnType("int");
 
@@ -501,6 +504,65 @@ namespace Zenith.Migrations
                     b.HasIndex("BetId");
 
                     b.ToTable("Transactions");
+                });
+
+            modelBuilder.Entity("Zenith.Models.View.AccountBalanceView", b =>
+                {
+                    b.Property<int>("AccountId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Balance")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("TotalCredits")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("TotalDebits")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("vw_AccountBalance", (string)null);
+                });
+
+            modelBuilder.Entity("Zenith.Models.View.BetView", b =>
+                {
+                    b.Property<int>("AccountId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateResolved")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Odds")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("PayoutAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Result")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Stake")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("TargetId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("vw_BetDetails", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

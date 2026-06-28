@@ -22,8 +22,6 @@ namespace Zenith.Models.Dto
 
         public DateTime TransactionDate { get; set; } = DateTime.UtcNow;
 
-        // Option Link To Bet If Stake Or Payout
-        public int? BetId { get; set; }
-        public Bet? Bet { get; set; }
+        
     }
 }

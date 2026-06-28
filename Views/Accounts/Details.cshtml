@@ -28,13 +28,11 @@ else if (TempData["SuccessMessage"] != null)
         <div class="col-lg-12 rounded border p-3">
 
             <!-- HEADER -->
-            <div class="d-flex justify-content-between align-items-center">
-                <h4>Account Details</h4>
-
-                <a asp-action="Index"
+            <a asp-controller="User" asp-action="Details" asp-route-accountId="@Model.Account.AccountId" asp-route-email ="@Model.Account.UserEmail"
                    class="btn btn-close btn-sm">
                 </a>
-            </div>
+                <h4 class="text-center">Account Details</h4>
+            
 
             <hr />
 
@@ -69,12 +67,13 @@ else if (TempData["SuccessMessage"] != null)
                 </div>
             </div>
 
-            <!-- BALANCE (from separate model now) -->
+            <!-- BALANCE  -->
             <div class="row mb-2">
                 <div class="col-sm-4">Balance</div>
                 <div class="col-sm-8">
+ 
                     <strong>
-                        R @Model.Balance?.Balance.ToString("N2")
+                        R @Model.Account?.Balance.ToString("N2")
                     </strong>
                 </div>
             </div>
@@ -107,7 +106,7 @@ else if (TempData["SuccessMessage"] != null)
             <div class="d-flex gap-2">
                 <a class="btn btn-warning btn-sm"
                    asp-action="Edit"
-                   asp-route-id="@Model.Account.AccountId">
+                   asp-route-AccountId="@Model.Account.AccountId">
                     Edit
                 </a>
 
@@ -134,7 +133,25 @@ else if (TempData["SuccessMessage"] != null)
             <div class="modal-body">
                 Are you sure you want to delete:
                 <br />
-                <strong>@Model.Account?.AccountName</strong>
+                <div class="border rounded p-2">
+                    <strong>@Model.Account?.AccountName</strong><br />
+
+                    <small class="text-muted">
+                        Acc #: @Model.Account?.AccountNumber
+                    </small>
+                    <br />
+
+                    <span class="badge bg-primary">
+                        @Model.Account?.AccountType
+                    </span>
+                    <span class="badge bg-secondary">
+                        @Model.Account?.Category
+                    </span>
+
+                    <div class="mt-2">
+                        Balance: <strong>R @Model.Account?.Balance.ToString("N2")</strong>
+                    </div>
+                </div>
             </div>
 
             <div class="modal-footer">
@@ -161,9 +178,11 @@ else if (TempData["SuccessMessage"] != null)
     <div class="col">
         <h4>Transactions</h4>
     </div>
-    <div class="col">
-        <a class="btn btn-primary" asp-controller="" asp-action="" asp-route-email="">New Transactions</a>
+    <div class="col text-end">
+        <a class="btn btn-outline-primary" asp-controller="Transaction" asp-action="Create" asp-route-accountId="@Model.Account?.AccountId" asp-route-txnType="@TxnType.Deposit">Deposit</a>
+        <a class="btn btn-outline-secondary" asp-controller="Transaction" asp-action="Create" asp-route-accountId="@Model.Account?.AccountId" asp-route-txnType="@TxnType.Withdrawal">Withdrawl</a>
     </div>
+   
 </div>
 
 @if (Model.Transactions != null && Model.Transactions.Any())
@@ -174,10 +193,10 @@ else if (TempData["SuccessMessage"] != null)
                 <tr>
                     <th>#</th>
                     <th>Type</th>
-                    <th>Direction</th>
                     <th>Reference</th>
                     <th>Amount</th>
                     <th>Date</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -190,13 +209,33 @@ else if (TempData["SuccessMessage"] != null)
                 {
                     <tr>
                         <td>@i</td>
-                        <td>txn.Type</td>
-                        <td>txn.Direction</td>
-                        <td>txn.TxnRef</td>
+                        <td>
+                            <span class="badge bg-primary">
+                                @txn.Type
+                            </span>
+                        </td>
+                        <td>@txn.TxnRef</td>
                         <td>
                             <strong>R @txn.Amount.ToString("N2")</strong>
                         </td>
                         <td>@txn.TxnDate.ToString("dd MMM yyyy")</td>
+                        <!-- ACTION -->
+                        <td>
+                            <a asp-controller="Transaction" 
+                               asp-action="Details" 
+                               asp-route-txnId="@txn.Id"
+                               class="btn btn-sm btn-info">
+                                Details
+                            </a>
+
+                            <a asp-controller="Transaction"
+                               asp-action="Edit"
+                               asp-route-txnId="@txn.Id"
+                               class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+                                
+                        </td>
                     </tr>
                     i++;
                 }
@@ -277,3 +316,5 @@ else
 {
     <p class="text-muted">No bets found.</p>
 }
+
+
