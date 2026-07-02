@@ -17,7 +17,7 @@ namespace Zenith.Services.Implementations
         private readonly ApplicationDbContext _context = context;
         private readonly ITransactionService _txnService = txnService;
         private readonly IAccountService _accountService = accountService;
-        public async Task<List<BetView>> GetAccountBetsListAync(int accountId)
+        public async Task<List<BetView>> GetAccountBetsListAsync(int accountId)
         {
             var betList = await _context.BetView
                           .Where(b => b.AccountId == accountId)
@@ -27,7 +27,29 @@ namespace Zenith.Services.Implementations
 
         }
 
-        public async Task<IdentityResult> CreateBet(CreateBetDto createBetDto)
+        public async Task<List<Event>> GetEventListAsync(string betType)
+        {
+            var eventList = await _context.Events
+                            .Where(e => e.Type == betType)
+                            .ToListAsync() ;
+            return eventList;
+        }
+        public async Task<List<Market>> GetMarketsForEventListAsync(int eventId)
+        {
+            var marketList = await _context.Markets
+                            .Where(m => m.EventId == eventId)
+                            .ToListAsync();
+            return marketList;
+        }
+        public async Task<List<Selection>> GetSelectionsForMarketListAsync(int marketId)
+        {
+            var selectionList = await _context.Selection
+                            .Where(s => s.MarketId == marketId)
+                            .ToListAsync();
+            return selectionList;
+        }
+
+        public async Task<IdentityResult> CreateSportBet(CreateBetDto createBetDto)
         {
             var acc = await _accountService.GetUserAccountAsync(createBetDto.AccountId);
 
@@ -48,21 +70,37 @@ namespace Zenith.Services.Implementations
                 });
             }
 
-            
+            // Based on Type of event
+            var selection = await _context.Selection
+                    .Include(s => s.Market)
+                    .FirstOrDefaultAsync(s => s.SelectionId == createBetDto.SelectionId);
+
+            if (selection == null)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "Selection not found"
+                });
+            }
+
+
+
             using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
                
                 Bet bet = new Bet
                 {
-                    Stake = createBetDto.Stake,
-                    Odds = createBetDto.Odds,
-                    DateCreated = DateTime.UtcNow,
-                    //DateResolved 
-                    Result = Result.Pending,
-                    //PayoutAmount = createBetDto.Stake * createBetDto.Odds,
+
                     AccountId = createBetDto.AccountId,
-                    TargetId = createBetDto.TargetId
+                    EventId = selection.Market.EventId,
+                    MarketId = selection.MarketId,
+                    SelectionId = selection.SelectionId,
+                    Stake = createBetDto.Stake,
+                    Odds = selection.Odds,
+                    Result = Result.Pending,
+                    DateCreated = DateTime.Now
+
                 };
 
                 

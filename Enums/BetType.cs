@@ -3,7 +3,11 @@
     public enum BetType
     {
         Sport,
-        Casino,
         Lotto
+    }
+
+    public enum SportType
+    {
+        Soccer
     }
 }

@@ -9,6 +9,25 @@ namespace Zenith.Models
         [Key]
         public int Id { get; set; }
 
+        [Required]
+        public int EventId { get; set; }
+
+        [ForeignKey(nameof(SelectionId))]
+        public Event? Event { get; set; }
+
+        [Required]
+        public int MarketId { get; set; }
+
+        [ForeignKey(nameof(SelectionId))]
+        public Market? Market { get; set; }
+
+        [Required]
+        public int SelectionId { get; set; }
+
+        [ForeignKey(nameof(SelectionId))]
+        public Selection? Selection { get; set; }
+
+
         [Required, Column(TypeName = "decimal(18,2)")]
         public decimal Stake { get; set; }
 
@@ -30,9 +49,6 @@ namespace Zenith.Models
         public int AccountId { get; set; }
         public Account? Account { get; set; }
 
-        [Required]
-        public int TargetId { get; set; }
-        public BetTarget? Target { get; set; }
 
         public ICollection<Transaction>? Transactions { get; set; }
     }

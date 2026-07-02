@@ -61,9 +61,9 @@ else if (TempData["SuccessMessage"] != null)
 
                 <td>@index</td>
 
-                <td>
-                    <strong>@bet.Name</strong>
-                </td>
+                <td>@bet.EventName</td>
+                <td>@bet.MarketName</td>
+                <td>@bet.SelectionOption</td>
 
                 <td>
                     <span class="badge bg-primary">
@@ -164,7 +164,7 @@ else if (TempData["SuccessMessage"] != null)
                             </p>
 
                             <strong>
-                                @bet.Name
+                                @bet.EventName
                             </strong>
 
                             <br />

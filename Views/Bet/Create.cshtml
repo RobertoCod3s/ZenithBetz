@@ -1,77 +1,276 @@
 ﻿@model CreateBetDto
 
-<h4>Create Bet</h4>
+@{
+    var isSport = Model.BetType == "Sport";
+    var isLotto = Model.BetType == "Lotto";
+}
+
+<!-- ALERTS -->
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        <strong>@TempData["ErrorMessage"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+else if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        <strong>@TempData["SuccessMessage"]</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<h4>
+    @(isSport ? "Create Sport Bet" : isLotto? "Create Lotto Bet" : "Create Bet")
+</h4>
 
 <hr />
 
 <div class="row">
-
     <div class="col-md-6 border rounded p-3">
 
-        <form asp-action="Create"
-              method="post">
-
+        <form asp-action="Create" method="post">
             @Html.AntiForgeryToken()
 
-            <input asp-for="AccountId"
-                   type="hidden" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
+            <input asp-for="AccountId" type="hidden" />
+            <input asp-for="BetType" type="hidden" />
+
+            @if (isSport)
+            {
+                <!-- Event -->
+                <div class="mb-3">
+                    <label asp-for="EventId" class="form-label">Event</label>
+
+                    <select asp-for="EventId" class="form-select">
+                        <option value="">-- Select Event --</option>
+
+                        @foreach (var e in Model.Events)
+                        {
+                            <option value="@e.EventId">@e.Name</option>
+                        }
+                    </select>
+
+                    <span asp-validation-for="EventId" class="text-danger"></span>
+                </div>
+
+                <!-- Market -->
+                <div class="mb-3">
+                    <label asp-for="MarketId" class="form-label"></label>
+
+                    
+                    <select asp-for="MarketId"
+                            id="MarketId"
+                            class="form-select">
+
+                        <option value="">
+                            -- Select Market --
+                        </option>
+
+                    </select>
+
+
+                    <span asp-validation-for="MarketId" class="text-danger"></span>
+                </div>
+
+                <!-- Selection -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Select Outcome
+                    </label>
+
+                    <div id="selectionContainer">
+                    </div>
+
+                    <span asp-validation-for="SelectionId"
+                          class="text-danger">
+                    </span>
+
+                </div>
+            }
+
+            @if (isLotto)
+            {
+                <div class="mb-3">
+                    <label class="form-label">
+                        Select 5 Numbers (1–36)
+                    </label>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        @for (int i = 1; i <= 36; i++)
+                        {
+                            <div>
+                                <input type="checkbox"
+                                       name="SelectedNumbers"
+                                       value="@i"
+                                       class="btn-check"
+                                       id="num_@i" />
+
+                                <label class="btn btn-outline-primary btn-sm"
+                                       for="num_@i">
+                                    @i
+                                </label>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="mt-3">
+                        <strong>Choices:</strong>
+                        <div id="selectedChoices" class="mt-2">
+                            <span class="text-muted">None selected</span>
+                        </div>
+                    </div>
+
+                    <small class="text-muted">
+                        You must select exactly 5 numbers.
+                    </small>
+
+                    <span asp-validation-for="SelectedNumbers" class="text-danger"></span>
+                </div>
+            }
+
+            <!-- Stake -->
             <div class="mb-3">
+                <label asp-for="Stake" class="form-label"></label>
 
-                <label class="form-label">
-                    Target
-                </label>
+                <input asp-for="Stake" class="form-control" />
 
-                <select asp-for="TargetId"
-                        asp-items="@ViewBag.Targets"
-                        class="form-select">
-                </select>
-
+                <span asp-validation-for="Stake" class="text-danger"></span>
             </div>
 
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Stake
-                </label>
-
-                <input asp-for="Stake"
-                       class="form-control" />
-
-                <span asp-validation-for="Stake"
-                      class="text-danger">
-                </span>
-
-            </div>
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Odds
-                </label>
-
-                <input asp-for="Odds"
-                       class="form-control" />
-
-                <span asp-validation-for="Odds"
-                      class="text-danger">
-                </span>
-
-            </div>
-
-            <button type="submit"
-                    class="btn btn-primary">
+            <button type="submit" class="btn btn-primary">
                 Place Bet
             </button>
 
-            <a asp-action="Index"
-               asp-route-accountId="@Model.AccountId"
-               class="btn btn-secondary">
+            <a asp-controller="Accounts" asp-action="Details" asp-route-accountId="@Model.AccountId" class="btn btn-secondary">
                 Cancel
             </a>
 
         </form>
-
     </div>
-
 </div>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        console.log("Script Running")
+        
+        $('#EventId').change(function () {
+            //console.log("Script Running3")
+            const eventId = $(this).val();
+            //console.log(`EventId Chosen: ${eventId}`);
+
+            $('#MarketId').empty();
+            $('#selectionContainer').empty();
+
+            $.get('/Bet/GetMarkets',
+                { eventId: eventId },
+                function(markets)
+                {
+                    $('#MarketId')
+                        .append('<option value="">-- Select Market --</option>');
+
+                    markets.forEach(function(m)
+                    {
+                        $('#MarketId').append(
+                            `<option value="${m.marketId}">
+                                ${m.name}
+                            </option>`
+                        );
+                    });
+                });
+        });
+
+        $('#MarketId').change(function () {
+
+            const marketId = $(this).val();
+
+            $.get('/Bet/GetSelections',
+                { marketId: marketId },
+                function(selections)
+                {
+                    $('#selectionContainer').empty();
+
+                    selections.forEach(function(s)
+                    {
+                        $('#selectionContainer').append(
+                            `<div class="form-check">
+
+                                <input
+                                    class="form-check-input"
+                                    type="radio"
+                                    name="SelectionId"
+                                    value="${s.selectionId}" />
+
+                                <label class="form-check-label">
+
+                                    ${s.name}
+                                    (${s.odds})
+
+                                </label>
+
+                            </div>`
+                        );
+                    });
+                });
+        });
+
+        //Lotto Enforcements
+                $(function () {
+
+            const maxSelections = 5;
+
+            $('input[name="SelectedNumbers"]').on('change', function () {
+
+                const checked = $('input[name="SelectedNumbers"]:checked');
+
+                // Prevent selecting more than 5
+                if (checked.length > maxSelections) {
+                    this.checked = false;
+                    return;
+                }
+
+                // Get selected values
+                const values = checked.map(function () {
+                    return parseInt(this.value);
+                }).get();
+
+                // Sort them
+                values.sort((a, b) => a - b);
+
+                // Update display
+                if (values.length === 0) {
+                    $('#selectedChoices').html('<span class="text-muted">None selected</span>');
+                }
+                else {
+
+                    let html = '';
+
+                    values.forEach(function (n) {
+                        html += `<span class="badge bg-primary me-1">${n}</span>`;
+                    });
+
+                    $('#selectedChoices').html(html);
+                }
+
+                // Disable remaining unchecked boxes when 5 selected
+                if (values.length === maxSelections) {
+                    $('input[name="SelectedNumbers"]:not(:checked)')
+                        .prop('disabled', true);
+                }
+                else {
+                    $('input[name="SelectedNumbers"]')
+                        .prop('disabled', false);
+                }
+
+            });
+
+        });
+
+    </script>
+}

@@ -7,9 +7,14 @@ namespace Zenith.Services.Interfaces
 {
     public interface IBetService
     {
-        Task<List<BetView>> GetAccountBetsListAync(int accountId);
+        Task<List<BetView>> GetAccountBetsListAsync(int accountId);
 
-        Task<IdentityResult> CreateBet(CreateBetDto createBetDto);
+        Task<IdentityResult> CreateSportBet(CreateBetDto createBetDto);
+        //Task<IdentityResult> CreateBet(CreateLottoBetDto createBetDto);
+
+        Task<List<Event>> GetEventListAsync(string betType);
+        Task<List<Market>> GetMarketsForEventListAsync(int eventId);
+        Task<List<Selection>> GetSelectionsForMarketListAsync(int marketId);
 
         Task<BetView?> GetBetByIdAsync(int betId);
 

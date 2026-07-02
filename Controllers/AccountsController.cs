@@ -82,7 +82,7 @@ namespace Zenith.Controllers
             var account = await _accountService.GetUserAccountAsync(accountId);
             var accountBalanceDetails = await _accountService.GetAccountBalance(accountId);
             var txnList = await _txnService.GetAccountTransactionsAsync(accountId);
-            var betList = await _betService.GetAccountBetsListAync(accountId);
+            var betList = await _betService.GetAccountBetsListAsync(accountId);
 
             AccountDetailsView model = new AccountDetailsView 
             { 

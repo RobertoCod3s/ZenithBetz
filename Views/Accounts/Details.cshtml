@@ -256,7 +256,8 @@ else
         <h4>Bets</h4>
     </div>
     <div class="col">
-        <a class="btn btn-primary" asp-controller="" asp-action="" asp-route-email="">New Bet</a>
+        <a class="btn btn-primary" asp-controller="Bet" asp-action="Create" asp-route-accountId="@Model.Account.AccountId" asp-route-betType="Sport">New Sport Bet</a>
+        <a class="btn btn-primary" asp-controller="Bet" asp-action="Create" asp-route-accountId="@Model.Account.AccountId" asp-route-betType="Lotto">New Lotto Bet</a>
     </div>
 </div>
 
@@ -267,8 +268,10 @@ else
             <thead>
                 <tr>
                     <th>#</th>
-                    <th>Event Name</th>
                     <th>Bet Type</th>
+                    <th>Event Name</th>
+                    <th>Market</th>
+                    <th>Choice</th>
                     <th>Result</th>
                     <th>Stake</th>
                     <th>Payout</th>
@@ -286,12 +289,15 @@ else
                 {
                     <tr>
                         <td>@b</td>
-                        <td>@bet.Name</td>
                         <td>
                             <span class="badge bg-primary">
                                 @bet.Type
                             </span>
                         </td>
+                        <td>@bet.EventName</td>
+                        <td>@bet.MarketName</td>
+                        <td>@bet.SelectionOption</td>
+                        
                         <td>
                             <span class="badge bg-secondary">
                                 @bet.Result
@@ -301,7 +307,7 @@ else
                         <td>
                             @(bet.PayoutAmount != null
                                 ? $"R {bet.PayoutAmount.Value.ToString("N2")}"
-                                : "R 0.00")
+                                : "TBD")
                         </td>
                         <td>@bet.DateCreated.ToString("dd MMM yyyy")</td>
                         <td>@(bet.DateResolved?.ToString("dd MMM yyyy") ?? "-")</td>

@@ -15,9 +15,10 @@ namespace Zenith.Services
         public DbSet<Account> Accounts { get; set; }
         public DbSet<Transaction> Transactions { get; set; }
         public DbSet<Bet> Bets { get; set; }
-        public DbSet<BetTarget> BetTarget { get; set; }
+        public DbSet<Event> Events { get; set; }
+        public DbSet<Market> Markets { get; set; }
+        public DbSet<Selection> Selection { get; set; }
         public DbSet<SportEvent> SportEvents { get; set; }
-        public DbSet<CasinoGame> CasinoGames { get; set; }
         public DbSet<LottoDraw> Lotto { get; set; }
 
         //View Registering
@@ -60,12 +61,6 @@ namespace Zenith.Services
                 .Property(b => b.Stake)
                 .HasPrecision(18, 2);
 
-
-            // Configures CasinoGame entity Example max value: 0.9999
-            // HouseEdge is a percentage between 0 and 1 (e.g., 0.0525 = 5.25%)
-            builder.Entity<CasinoGame>()
-                .Property(c => c.HouseEdge)
-                .HasPrecision(5, 4);
              
             // Configures Transaction entity Standard: 2 decimal places
             builder.Entity<Transaction>()
@@ -83,6 +78,36 @@ namespace Zenith.Services
                 entity.HasNoKey();              
                 entity.ToView("vw_BetDetails"); 
             });
+
+            //Setting View Precision Values
+
+            builder.Entity<AccountBalanceView>(entity =>
+            {
+                entity.Property(e => e.Balance).HasPrecision(18, 2);
+                entity.Property(e => e.TotalCredits).HasPrecision(18, 2);
+                entity.Property(e => e.TotalDebits).HasPrecision(18, 2);
+            });
+
+            builder.Entity<BetView>(entity =>
+            {
+                entity.Property(e => e.Odds).HasPrecision(10, 2);
+                entity.Property(e => e.PayoutAmount).HasPrecision(18, 2);
+                entity.Property(e => e.Stake).HasPrecision(18, 2);
+            });
+
+            //Configuration for Cascading Delets Of Events and Selection
+            //Cant Delete Selection or event if Bet exists
+            builder.Entity<Bet>()
+                .HasOne(b => b.Event)
+                .WithMany()
+                .HasForeignKey(b => b.EventId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<Bet>()
+                .HasOne(b => b.Selection)
+                .WithMany()
+                .HasForeignKey(b => b.SelectionId)
+                .OnDelete(DeleteBehavior.Restrict);
 
 
         }

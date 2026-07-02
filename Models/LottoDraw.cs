@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Zenith.Models
 {
@@ -8,16 +9,15 @@ namespace Zenith.Models
         public int Id { get; set; }
 
         [Required]
-        public int TargetId { get; set; }
-        public BetTarget? Target { get; set; }
+        public int EventId { get; set; }
+
+        [ForeignKey(nameof(EventId))]
+        public Event? Event { get; set; }
 
         [Required]
         public string? Name { get; set; }
 
-        [Required]
-        public DateTime DrawDate { get; set; }
-
-        [Required]
+        [Required, MaxLength(50)]
         public required string WinningNumbers { get; set; }
     }
 }

@@ -327,6 +327,12 @@ namespace Zenith.Migrations
                     b.Property<DateTime?>("DateResolved")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("EventId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MarketId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("Odds")
                         .HasPrecision(8, 4)
                         .HasColumnType("decimal(8,4)");
@@ -337,68 +343,51 @@ namespace Zenith.Migrations
                     b.Property<int>("Result")
                         .HasColumnType("int");
 
+                    b.Property<int>("SelectionId")
+                        .HasColumnType("int");
+
                     b.Property<decimal>("Stake")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
-
-                    b.Property<int>("TargetId")
-                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("AccountId");
 
-                    b.HasIndex("TargetId");
+                    b.HasIndex("EventId");
+
+                    b.HasIndex("SelectionId");
 
                     b.ToTable("Bets");
                 });
 
-            modelBuilder.Entity("Zenith.Models.BetTarget", b =>
+            modelBuilder.Entity("Zenith.Models.Event", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("EventId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EventId"));
+
+                    b.Property<DateTime>("EventDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
-                    b.Property<int>("Type")
+                    b.Property<DateTime?>("ResultDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("int");
+                        .HasColumnType("nvarchar(50)");
 
-                    b.HasKey("Id");
+                    b.HasKey("EventId");
 
-                    b.ToTable("BetTarget");
-                });
-
-            modelBuilder.Entity("Zenith.Models.CasinoGame", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<decimal>("HouseEdge")
-                        .HasPrecision(5, 4)
-                        .HasColumnType("decimal(5,4)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("TargetId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("TargetId");
-
-                    b.ToTable("CasinoGames");
+                    b.ToTable("Events");
                 });
 
             modelBuilder.Entity("Zenith.Models.LottoDraw", b =>
@@ -409,25 +398,72 @@ namespace Zenith.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("DrawDate")
-                        .HasColumnType("datetime2");
+                    b.Property<int>("EventId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("TargetId")
-                        .HasColumnType("int");
-
                     b.Property<string>("WinningNumbers")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TargetId");
+                    b.HasIndex("EventId");
 
                     b.ToTable("Lotto");
+                });
+
+            modelBuilder.Entity("Zenith.Models.Market", b =>
+                {
+                    b.Property<int>("MarketId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MarketId"));
+
+                    b.Property<int>("EventId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("MarketId");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("Markets");
+                });
+
+            modelBuilder.Entity("Zenith.Models.Selection", b =>
+                {
+                    b.Property<int>("SelectionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SelectionId"));
+
+                    b.Property<int>("MarketId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<decimal>("Odds")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.HasKey("SelectionId");
+
+                    b.HasIndex("MarketId");
+
+                    b.ToTable("Selection");
                 });
 
             modelBuilder.Entity("Zenith.Models.SportEvent", b =>
@@ -438,11 +474,13 @@ namespace Zenith.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("EventDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("TargetId")
+                    b.Property<int>("EventId")
                         .HasColumnType("int");
+
+                    b.Property<string>("SportType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("TeamA")
                         .IsRequired()
@@ -454,7 +492,7 @@ namespace Zenith.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TargetId");
+                    b.HasIndex("EventId");
 
                     b.ToTable("SportEvents");
                 });
@@ -512,12 +550,15 @@ namespace Zenith.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Balance")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("TotalCredits")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<decimal>("TotalDebits")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.ToTable((string)null);
@@ -536,26 +577,38 @@ namespace Zenith.Migrations
                     b.Property<DateTime?>("DateResolved")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime?>("EventDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EventName")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Id")
                         .HasColumnType("int");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("MarketName")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Odds")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.Property<decimal?>("PayoutAmount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("Result")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("Stake")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<DateTime?>("ResultDate")
+                        .HasColumnType("datetime2");
 
-                    b.Property<int>("TargetId")
-                        .HasColumnType("int");
+                    b.Property<string>("SelectedOption")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Stake")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("Type")
                         .HasColumnType("int");
@@ -635,48 +688,75 @@ namespace Zenith.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Zenith.Models.BetTarget", "Target")
+                    b.HasOne("Zenith.Models.Event", "Event")
                         .WithMany()
-                        .HasForeignKey("TargetId")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Zenith.Models.Market", "Market")
+                        .WithMany()
+                        .HasForeignKey("SelectionId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Zenith.Models.Selection", "Selection")
+                        .WithMany()
+                        .HasForeignKey("SelectionId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Account");
 
-                    b.Navigation("Target");
-                });
+                    b.Navigation("Event");
 
-            modelBuilder.Entity("Zenith.Models.CasinoGame", b =>
-                {
-                    b.HasOne("Zenith.Models.BetTarget", "Target")
-                        .WithMany()
-                        .HasForeignKey("TargetId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Navigation("Market");
 
-                    b.Navigation("Target");
+                    b.Navigation("Selection");
                 });
 
             modelBuilder.Entity("Zenith.Models.LottoDraw", b =>
                 {
-                    b.HasOne("Zenith.Models.BetTarget", "Target")
+                    b.HasOne("Zenith.Models.Event", "Event")
                         .WithMany()
-                        .HasForeignKey("TargetId")
+                        .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Target");
+                    b.Navigation("Event");
+                });
+
+            modelBuilder.Entity("Zenith.Models.Market", b =>
+                {
+                    b.HasOne("Zenith.Models.Event", "Event")
+                        .WithMany("Markets")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+                });
+
+            modelBuilder.Entity("Zenith.Models.Selection", b =>
+                {
+                    b.HasOne("Zenith.Models.Market", "Market")
+                        .WithMany("Selections")
+                        .HasForeignKey("MarketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Market");
                 });
 
             modelBuilder.Entity("Zenith.Models.SportEvent", b =>
                 {
-                    b.HasOne("Zenith.Models.BetTarget", "Target")
+                    b.HasOne("Zenith.Models.Event", "Event")
                         .WithMany()
-                        .HasForeignKey("TargetId")
+                        .HasForeignKey("EventId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Target");
+                    b.Navigation("Event");
                 });
 
             modelBuilder.Entity("Zenith.Models.Transaction", b =>
@@ -709,6 +789,16 @@ namespace Zenith.Migrations
             modelBuilder.Entity("Zenith.Models.Bet", b =>
                 {
                     b.Navigation("Transactions");
+                });
+
+            modelBuilder.Entity("Zenith.Models.Event", b =>
+                {
+                    b.Navigation("Markets");
+                });
+
+            modelBuilder.Entity("Zenith.Models.Market", b =>
+                {
+                    b.Navigation("Selections");
                 });
 #pragma warning restore 612, 618
         }

@@ -4,16 +4,26 @@ namespace Zenith.Models.Dto
 {
     public class CreateBetDto
     {
-        [Required]
         public int AccountId { get; set; }
 
-        [Required]
+        public string BetType { get; set; } = string.Empty;
+
         public decimal Stake { get; set; }
 
-        [Required]
-        public decimal Odds { get; set; }
+        public int? EventId { get; set; }
 
-        [Required]
-        public int TargetId { get; set; }
+        public int? MarketId { get; set; }
+
+        public int? SelectionId { get; set; }
+
+        // UI Lists
+        public ICollection<Event> Events { get; set; } = new List<Event>();
+
+        public ICollection<Market> Markets { get; set; } = new List<Market>();
+
+        public ICollection<Selection> Selections { get; set; } = new List<Selection>();
+
+        //If Lotto
+        public List<int>? SelectedNumbers { get; set; }
     }
 }

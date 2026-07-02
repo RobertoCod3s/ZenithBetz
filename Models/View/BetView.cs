@@ -6,11 +6,10 @@
         {
             public int Id { get; set; }
             public int AccountId { get; set; }
-
-            // Bet Target Details
-            public int TargetId { get; set; }
-
-            public string? Name { get; set; }
+            public string? EventName { get; set; }
+            public DateTime? EventDate { get; set; }
+            public string? MarketName { get; set; }
+            public string? SelectionOption { get; set; }
 
             public BetType Type { get; set; }
 
@@ -26,6 +25,7 @@
             public DateTime DateCreated { get; set; }
 
             public DateTime? DateResolved { get; set; }
+            public DateTime? ResultDate { get; set; }
 
        
         }
