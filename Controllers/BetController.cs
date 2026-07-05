@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Zenith.Models.Dto;
+using Zenith.Enums;
 using Zenith.Services.Interfaces;
 
 public class BetController(IBetService betService) : Controller
@@ -53,16 +54,30 @@ public class BetController(IBetService betService) : Controller
     {
         if (!ModelState.IsValid)
         {
-            TempData["ErrorMessage"] ="Something went wrong with the model";
+            TempData["ErrorMessage"] ="Something went wrong";
+            dto.Events = await _betService.GetEventListAsync(dto.BetType);
             return View(dto);
         }
-        IdentityResult result = null;
-        if (dto.BetType == "Sport")
+        if (dto.BetType == "Lotto")
         {
-            result = await _betService.CreateSportBet(dto);
+            var winningNumbers = Enumerable.Range(1, 36)
+                                    .OrderBy(_ => Random.Shared.Next())
+                                    .Take(5)
+                                    .ToList();
+            var areEqual = winningNumbers.OrderBy(x => x)
+                    .SequenceEqual(dto.SelectedNumbers.OrderBy(x => x));
+
+            if (areEqual) { 
+                dto.result = Result.Win;
+            }
+
+            dto.result = Result.Loss;
+
         }
 
-        if(result == null)
+        var result = await _betService.CreateBet(dto);
+
+        if (result == null)
         {
             result = IdentityResult.Failed(new IdentityError
             {
@@ -72,6 +87,7 @@ public class BetController(IBetService betService) : Controller
         if (!result.Succeeded)
         {
             TempData["ErrorMessage"] = result.Errors.First().Description;
+            dto.Events = await _betService.GetEventListAsync(dto.BetType);
 
             return View(dto);
         }
@@ -83,21 +99,52 @@ public class BetController(IBetService betService) : Controller
 
     public async Task<IActionResult> Edit(int id)
     {
-        var bet =
-            await _betService
-                .GetBetByIdAsync(id);
-
+        var bet = await _betService.GetFullBetByIdAsync(id);
+        
         if (bet == null)
             return NotFound();
+
+        
 
         return View(new EditBetDto
         {
             Id = bet.Id,
+            AccountId = bet.AccountId,
             Stake = bet.Stake,
-            Odds = bet.Odds
+            Odds = bet.Odds,
+            EventName = bet.Event?.Name,
+            MarketName = bet.Market?.Name,
+            SelectionName = bet.Selection?.Name,
+            Result = bet.Result,
+            DateCreated = bet.DateCreated,
+            PayoutAmount = bet.PayoutAmount
         });
     }
 
+    public async Task<IActionResult> Details(int id)
+    {
+        var bet = await _betService.GetFullBetByIdAsync(id);
+
+        if (bet == null)
+            return NotFound();
+
+        var dto = new BetDetailsDto
+        {
+            Id = bet.Id,
+            AccountId = bet.AccountId,
+            EventName = bet.Event?.Name,
+            MarketName = bet.Market?.Name,
+            SelectionName = bet.Selection?.Name,
+            Stake = bet.Stake,
+            Odds = bet.Odds,
+            Result = bet.Result,
+            PayoutAmount = bet.PayoutAmount,
+            DateCreated = bet.DateCreated,
+            DateResolved = bet.DateResolved
+        };
+
+        return View(dto);
+    }
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(EditBetDto dto)
@@ -122,6 +169,31 @@ public class BetController(IBetService betService) : Controller
                 "Details", "Accounts", new { accountId = dto.AccountId });
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Resolve(int betId, Result result)
+    {
+        var resolveResult =
+            await _betService.ResolveBetAsync(betId, result);
+
+        if (!resolveResult.Succeeded)
+        {
+            TempData["ErrorMessage"] =
+                resolveResult.Errors.First().Description;
+        }
+        else
+        {
+            TempData["SuccessMessage"] =
+                "Bet resolved successfully.";
+        }
+
+        var bet = await _betService.GetFullBetByIdAsync(betId);
+
+        return RedirectToAction(
+            "Details",
+            "Accounts",
+            new { accountId = bet!.AccountId });
+    }
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id, int accountId)

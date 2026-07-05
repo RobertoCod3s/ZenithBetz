@@ -1,55 +1,55 @@
 ﻿@model EditBetDto
 
-<h4>Edit Bet</h4>
+<h2>Edit Bet</h2>
 
 <hr />
 
-<div class="row">
+<form asp-action="Edit" method="post">
 
-    <div class="col-md-6 border rounded p-3">
+    @Html.AntiForgeryToken()
 
-        <form asp-action="Edit"
-              method="post">
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="AccountId" type="hidden" />
 
-            @Html.AntiForgeryToken()
-
-            <input asp-for="Id"
-                   type="hidden" />
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Stake
-                </label>
-
-                <input asp-for="Stake"
-                       class="form-control" />
-
-            </div>
-
-            <div class="mb-3">
-
-                <label class="form-label">
-                    Odds
-                </label>
-
-                <input asp-for="Odds"
-                       class="form-control" />
-
-            </div>
-
-            <button type="submit"
-                    class="btn btn-primary">
-                Save Changes
-            </button>
-
-            <a asp-action="Index"
-               class="btn btn-secondary">
-                Cancel
-            </a>
-
-        </form>
-
+    <div class="mb-3">
+        <label class="form-label">Event</label>
+        <input class="form-control" value="@Model.EventName" readonly />
     </div>
 
-</div>
+    <div class="mb-3">
+        <label class="form-label">Market</label>
+        <input class="form-control" value="@Model.MarketName" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Selection</label>
+        <input class="form-control" value="@Model.SelectionName" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Stake"></label>
+        <input asp-for="Stake" class="form-control" />
+        <span asp-validation-for="Stake" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Odds</label>
+        <input class="form-control" value="@Model.Odds" readonly />
+    </div>
+
+    <button class="btn btn-primary">
+        Save
+    </button>
+
+    <a asp-action="Details"
+       asp-route-id="@Model.Id"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

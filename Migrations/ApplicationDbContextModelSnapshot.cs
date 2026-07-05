@@ -356,6 +356,8 @@ namespace Zenith.Migrations
 
                     b.HasIndex("EventId");
 
+                    b.HasIndex("MarketId");
+
                     b.HasIndex("SelectionId");
 
                     b.ToTable("Bets");
@@ -603,7 +605,7 @@ namespace Zenith.Migrations
                     b.Property<DateTime?>("ResultDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("SelectedOption")
+                    b.Property<string>("SelectionOption")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Stake")
@@ -696,7 +698,7 @@ namespace Zenith.Migrations
 
                     b.HasOne("Zenith.Models.Market", "Market")
                         .WithMany()
-                        .HasForeignKey("SelectionId")
+                        .HasForeignKey("MarketId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

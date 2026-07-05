@@ -1,5 +1,56 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿@model BetDetailsDto
+
+<h2>Bet Details</h2>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-3">Bet ID</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+
+    <dt class="col-sm-3">Event</dt>
+    <dd class="col-sm-9">@Model.EventName</dd>
+
+    <dt class="col-sm-3">Market</dt>
+    <dd class="col-sm-9">@Model.MarketName</dd>
+
+    <dt class="col-sm-3">Selection</dt>
+    <dd class="col-sm-9">@Model.SelectionName</dd>
+
+    <dt class="col-sm-3">Stake</dt>
+    <dd class="col-sm-9">@Model.Stake.ToString("C")</dd>
+
+    <dt class="col-sm-3">Odds</dt>
+    <dd class="col-sm-9">@Model.Odds</dd>
+
+    <dt class="col-sm-3">Result</dt>
+    <dd class="col-sm-9">@Model.Result</dd>
+
+    <dt class="col-sm-3">Payout</dt>
+    <dd class="col-sm-9">
+        @(Model.PayoutAmount?.ToString("C") ?? "-")
+    </dd>
+
+    <dt class="col-sm-3">Created</dt>
+    <dd class="col-sm-9">@Model.DateCreated</dd>
+
+    <dt class="col-sm-3">Resolved</dt>
+    <dd class="col-sm-9">
+        @(Model.DateResolved?.ToString() ?? "Pending")
+    </dd>
+
+</dl>
+
+<a asp-action="Edit"
+   asp-route-id="@Model.Id"
+   class="btn btn-warning">
+    Edit
+</a>
+
+<a asp-controller="Accounts"
+   asp-action="Details"
+   asp-route-accountId="@Model.AccountId"
+   class="btn btn-secondary">
+    Back
+</a>

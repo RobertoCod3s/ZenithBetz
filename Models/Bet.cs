@@ -12,13 +12,13 @@ namespace Zenith.Models
         [Required]
         public int EventId { get; set; }
 
-        [ForeignKey(nameof(SelectionId))]
+        [ForeignKey(nameof(EventId))]
         public Event? Event { get; set; }
 
         [Required]
         public int MarketId { get; set; }
 
-        [ForeignKey(nameof(SelectionId))]
+        [ForeignKey(nameof(MarketId))]
         public Market? Market { get; set; }
 
         [Required]

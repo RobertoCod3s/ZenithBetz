@@ -277,6 +277,7 @@ else
                     <th>Payout</th>
                     <th>Date Created</th>
                     <th>Date Resolved</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -311,10 +312,102 @@ else
                         </td>
                         <td>@bet.DateCreated.ToString("dd MMM yyyy")</td>
                         <td>@(bet.DateResolved?.ToString("dd MMM yyyy") ?? "-")</td>
+                        <!-- ACTION -->
+                        <td>
+                            <a asp-controller="Bet"
+                               asp-action="Details"
+                               asp-route-id="@bet.Id"
+                               class="btn btn-sm btn-info">
+                                Details
+                            </a>
+
+                            <a asp-controller="Bet"
+                               asp-action="Edit"
+                               asp-route-id="@bet.Id"
+                               class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+
+                            @if (bet.Result == Result.Pending)
+                            {
+                                <a class="btn btn-sm btn-success"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#resolveBetModal"
+                                        data-betid="@bet.Id">
+                                    Resolve
+                                </a>
+                            }
+
+                        </td>
+
+                        <!--Resolve Bet Pop Up-->
+                        <div class="modal fade" id="resolveBetModal" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+
+                                    <form asp-controller="Bet"
+                                          asp-action="Resolve"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">
+                                                Resolve Bet
+                                            </h5>
+
+                                            <button type="button"
+                                                    class="btn-close"
+                                                    data-bs-dismiss="modal">
+                                            </button>
+                                        </div>
+
+                                        <div class="modal-body">
+
+                                            <input type="hidden"
+                                                   id="resolveBetId"
+                                                   name="betId" />
+
+                                            <label class="form-label">
+                                                Result
+                                            </label>
+
+                                            <select class="form-select"
+                                                    name="result">
+
+
+                                                <option value="@Result.Loss">Lose</option>
+                                                <option value="@Result.Win">Win</option>
+                                                
+
+                                            </select>
+
+                                        </div>
+
+                                        <div class="modal-footer">
+
+                                            <button class="btn btn-secondary"
+                                                    data-bs-dismiss="modal"
+                                                    type="button">
+                                                Cancel
+                                            </button>
+
+                                            <button class="btn btn-success"
+                                                    type="submit">
+                                                Resolve
+                                            </button>
+
+                                        </div>
+
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
                     </tr>
                     b++;
                 }
-            </tbody>
+            </tbody>s
         </table>
     </div>
 }
@@ -322,5 +415,22 @@ else
 {
     <p class="text-muted">No bets found.</p>
 }
+
+<script>
+
+    const resolveModal =
+        document.getElementById('resolveBetModal');
+
+    resolveModal.addEventListener(
+        'show.bs.modal',
+        function(event)
+        {
+            const button = event.relatedTarget;
+
+            document.getElementById('resolveBetId').value =
+                button.getAttribute('data-betid');
+        });
+
+</script>
 
 

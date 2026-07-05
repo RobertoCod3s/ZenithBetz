@@ -5,10 +5,11 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Common;
 using Zenith.Enums;
 using Zenith.Models;
-using Zenith.Models.View;
 using Zenith.Models.Dto;
+using Zenith.Models.View;
 using Zenith.Services.Interfaces;
 using static Azure.Core.HttpHeader;
+using static System.Collections.Specialized.BitVector32;
 
 namespace Zenith.Services.Implementations
 {
@@ -49,7 +50,7 @@ namespace Zenith.Services.Implementations
             return selectionList;
         }
 
-        public async Task<IdentityResult> CreateSportBet(CreateBetDto createBetDto)
+        public async Task<IdentityResult> CreateBet(CreateBetDto createBetDto)
         {
             var acc = await _accountService.GetUserAccountAsync(createBetDto.AccountId);
 
@@ -71,9 +72,33 @@ namespace Zenith.Services.Implementations
             }
 
             // Based on Type of event
+            if (createBetDto.BetType == "Lotto")
+            {
+                Selection selected = new Selection
+                {
+                    MarketId = createBetDto.MarketId ?? 0,
+                    Name = string.Join(",", createBetDto.SelectedNumbers),
+                    Odds = 0.0000027m
+
+                };
+                try
+                {
+                    _context.Selection.Add(selected);
+                    await _context.SaveChangesAsync();
+
+                    createBetDto.SelectionId = selected.SelectionId; 
+                }
+                catch(Exception ex)
+                {
+                    return IdentityResult.Failed(new IdentityError { Description = ex.Message });
+                }
+                
+            }
+
             var selection = await _context.Selection
                     .Include(s => s.Market)
                     .FirstOrDefaultAsync(s => s.SelectionId == createBetDto.SelectionId);
+
 
             if (selection == null)
             {
@@ -82,37 +107,53 @@ namespace Zenith.Services.Implementations
                     Description = "Selection not found"
                 });
             }
+            
 
+            Bet bet = new Bet
+            {
 
+                AccountId = createBetDto.AccountId,
+                EventId = selection.Market.EventId,
+                MarketId = selection.MarketId,
+                SelectionId = selection.SelectionId,
+                Stake = createBetDto.Stake,
+                Odds = selection.Odds,
+                Result = (Result)((createBetDto.result != null) ? createBetDto.result : Result.Pending),
+                DateCreated = DateTime.Now
 
+            };
+
+            var res = await CreateBetTxn(bet);
+
+            if(!res.Succeeded)
+            {
+                return IdentityResult.Failed(
+                        new IdentityError
+                        {
+                            Description = "Something Went Wring when creating a bet"
+                        });
+            } 
+            return IdentityResult.Success;
+
+            
+        }
+
+        public async Task<IdentityResult> CreateBetTxn(Bet bet)
+        {
             using var transaction = await _context.Database.BeginTransactionAsync();
             try
             {
-               
-                Bet bet = new Bet
-                {
-
-                    AccountId = createBetDto.AccountId,
-                    EventId = selection.Market.EventId,
-                    MarketId = selection.MarketId,
-                    SelectionId = selection.SelectionId,
-                    Stake = createBetDto.Stake,
-                    Odds = selection.Odds,
-                    Result = Result.Pending,
-                    DateCreated = DateTime.Now
-
-                };
-
-                
-
                 _context.Bets.Add(bet);
                 await _context.SaveChangesAsync();
 
                 // Create Transaction
+                var acc = await _accountService.GetUserAccountAsync(bet.AccountId);
+                string txnRef = $"U:{acc.UserId}.{acc.AccountNumber}";
 
-                var stakeTxnCreationResult = await _txnService.CreateTransactionAsync(new CreateTxnDto  
+                var stakeTxnCreationResult = await _txnService.CreateTransactionAsync(new CreateTxnDto
                 {
                     AccountId = bet.AccountId,
+                    TxnRef = txnRef,
                     Amount = bet.Stake,
                     Type = TxnType.Stake,
                     TransactionDate = DateTime.UtcNow
@@ -122,7 +163,7 @@ namespace Zenith.Services.Implementations
                 // Check result 
                 if (!stakeTxnCreationResult.Succeeded)
                 {
-                    await transaction.RollbackAsync(); 
+                    await transaction.RollbackAsync();
 
                     return IdentityResult.Failed(
                         new IdentityError
@@ -150,7 +191,7 @@ namespace Zenith.Services.Implementations
 
             try
             {
-                var bet = await _context.Bets.FindAsync(betId);
+                var bet = await GetFullBetByIdAsync(betId);
 
                 if (bet == null)
                 {
@@ -173,32 +214,20 @@ namespace Zenith.Services.Implementations
                 bet.DateResolved = DateTime.UtcNow;
 
                 // If WIN then create payout
-                if (result == Result.Win)
+                switch (result)
                 {
-                    var payout = bet.Stake * bet.Odds;
+                    case Result.Win:
 
-                    bet.PayoutAmount = payout;
+                        bet.PayoutAmount = bet.Stake * bet.Odds;
 
-                    //Use servive method instead
-                    var payoutTxnCreationResult = await _txnService.CreateTransactionAsync(new CreateTxnDto
-                    {
-                        AccountId = bet.AccountId,
-                        Amount = payout,
-                        Type = TxnType.Payout,
-                        //Direction = TxnDirection.Credit,
-                        TransactionDate = DateTime.UtcNow
-                    });
+                        // Create payout transaction
+                        break;
 
-                   if(!payoutTxnCreationResult.Succeeded)
-                    {
-                        await dbTransaction.RollbackAsync();
+                    case Result.Loss:
 
-                        return IdentityResult.Failed(
-                            new IdentityError
-                            {
-                                Description = "Transaction creation failed"
-                            });
-                    };
+                        bet.PayoutAmount = 0;
+                        break;
+
                 }
 
                 await _context.SaveChangesAsync();
@@ -221,6 +250,16 @@ namespace Zenith.Services.Implementations
         {
             return await _context.BetView
                 .FirstOrDefaultAsync(b => b.Id == betId);
+        }
+
+        public async Task<Bet?> GetFullBetByIdAsync(int id)
+        {
+            return await _context.Bets
+                .Include(b => b.Event)
+                .Include(b => b.Market)
+                .Include(b => b.Selection)
+                .Include(b => b.Account)
+                .FirstOrDefaultAsync(b => b.Id == id);
         }
 
         public async Task<IdentityResult> DeleteBetAsync(int betId)

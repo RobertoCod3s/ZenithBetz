@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Zenith.Enums;
 
 namespace Zenith.Models.Dto
 {
@@ -25,5 +26,7 @@ namespace Zenith.Models.Dto
 
         //If Lotto
         public List<int>? SelectedNumbers { get; set; }
+        public Result? result { get; set; }
+        
     }
 }
