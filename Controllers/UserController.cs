@@ -19,7 +19,7 @@ namespace Zenith.Controllers
         private readonly int pageSize = 5;
         public async Task<IActionResult> Index(int pageIndex, string? search)
         {
-            var usersQuery = (
+           /* var usersQuery = (
                     from user in _context.Users
                     join userRole in _context.UserRoles on user.Id equals userRole.UserId
                     join role in _context.Roles on userRole.RoleId equals role.Id
@@ -37,12 +37,17 @@ namespace Zenith.Controllers
                         DateCreated = user.DateCreated
 
                     }
-                );
+                );*/
+
+            var usersQuery = _userService.GetAllUsersInfo(search);
 
             //Search functionality
             if (search != null)
             {
-                usersQuery = usersQuery.Where(u => u.IDNumber.Contains(search) || u.Surname.Contains(search));
+                usersQuery = usersQuery.Where(u => u.IDNumber.Contains(search) 
+                                            || u.Surname.Contains(search)
+                                            || _context.Accounts.Any(a => a.UserId == u.UserId && a.AccountNumber.Contains(search))
+                                            );
                 int numSearchResults = usersQuery.Count();
                 ViewData["Search Results Length"] = numSearchResults;
             }
@@ -57,7 +62,7 @@ namespace Zenith.Controllers
                 pageIndex = 1;
             }
 
-            decimal count = usersQuery.Count(); //Total number of products
+            decimal count = usersQuery.Count(); //Total number of users
             int totalPages = (int)Math.Ceiling(count / pageSize);
 
             usersQuery = usersQuery.Skip((pageIndex - 1) * pageSize).Take(pageSize);

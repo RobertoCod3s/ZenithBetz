@@ -1,20 +1,57 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using Zenith.Enums;
 using Zenith.Models;
 using Zenith.Models.Dto;
 using Zenith.Services.Interfaces;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 using SignInResult = Microsoft.AspNetCore.Identity.SignInResult;
 namespace Zenith.Services.Implementations
 {
-    public class UserService(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager) : IUserService
+    public class UserService(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, ApplicationDbContext context) : IUserService
     {
         private readonly UserManager<ApplicationUser> _userManager = userManager;
        
         private readonly SignInManager<ApplicationUser> _signInManager = signInManager;
 
+        private readonly ApplicationDbContext _context = context;
 
+        public IQueryable<UserDto>? GetAllUsersInfo(string? search)
+        {
+            
+            var allUsers = (
+                    from user in _context.Users
+                    join userRole in _context.UserRoles on user.Id equals userRole.UserId
+                    join role in _context.Roles on userRole.RoleId equals role.Id
+                    select new { user, role });
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                allUsers = allUsers.Where(x =>
+                    x.user.IDNumber.Contains(search) ||
+                    x.user.Surname.Contains(search) ||
+                    _context.Accounts.Any(a =>
+                        a.UserId == x.user.Id &&
+                        a.AccountNumber.Contains(search)));
+            }
+
+            return allUsers.Select(x => new UserDto
+            {
+                UserId = x.user.Id,
+                Role = x.role.Name ?? "",
+                Title = x.user.Title,
+                FirstName = x.user.FirstName,
+                Surname = x.user.Surname,
+                Email = x.user.Email ?? "",
+                Address = x.user.Address ?? "",
+                PhoneNumber = x.user.PhoneNumber ?? "",
+                IDNumber = x.user.IDNumber ?? "",
+                DateCreated = x.user.DateCreated
+            });
+
+        }
         public async Task<IdentityResult> CreateCustomerAsync(RegisterDto registerDto)
         {
 

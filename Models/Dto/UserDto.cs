@@ -29,5 +29,7 @@ namespace Zenith.Models.Dto
 
         public DateTime DateCreated { get; set; } = DateTime.UtcNow;
 
+        public List<Account>? accounts { get; set; }
+
     }
 }
