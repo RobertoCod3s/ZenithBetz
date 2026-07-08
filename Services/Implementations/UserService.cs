@@ -120,7 +120,7 @@ namespace Zenith.Services.Implementations
                 Email = registerDto.Email,
                 PhoneNumber = registerDto.PhoneNumber,
                 Address = registerDto.Address,
-                DateCreated = DateTime.Now
+                DateCreated = DateTime.UtcNow
 
 
             };
@@ -275,6 +275,17 @@ namespace Zenith.Services.Implementations
                 return IdentityResult.Failed(new IdentityError
                 {
                     Description = "User not found"
+                });
+            }
+
+            var hasOpenAccounts = await _context.Accounts.AnyAsync(a => a.UserId == user.Id && a.IsClosed == );
+
+            if (hasOpenAccounts)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Code = "OpenAccounts",
+                    Description = $"User: {user.FirstName} {user.Surname} has open accounts."
                 });
             }
 
