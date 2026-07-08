@@ -52,6 +52,43 @@ namespace Zenith.Services.Implementations
 
         public async Task<IdentityResult> CreateBet(CreateBetDto createBetDto)
         {
+            // Checks before bet is even placed
+            if (createBetDto.Stake <= 0)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "Stake must be greater than zero."
+                });
+            }
+            //Validations
+            var eventExists = await _context.Events.AnyAsync(e => e.EventId == createBetDto.EventId);
+
+            if (!eventExists)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "Event not found."
+                });
+            }
+
+            var market = await _context.Markets.FirstOrDefaultAsync(m => m.MarketId == createBetDto.MarketId);
+
+            if (market == null)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "Market not found."
+                });
+            }
+
+            if (market.EventId != createBetDto.EventId)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "Market does not belong to the selected event."
+                });
+            }
+
             var acc = await _accountService.GetUserAccountAsync(createBetDto.AccountId);
 
             if (acc == null)
@@ -74,6 +111,39 @@ namespace Zenith.Services.Implementations
             // Based on Type of event
             if (createBetDto.BetType == "Lotto")
             {
+                //Lotto Validation 
+                if (createBetDto.SelectedNumbers == null)
+                {
+                    return IdentityResult.Failed(new IdentityError
+                    {
+                        Description = "Please select lotto numbers."
+                    });
+                }
+
+                else if (createBetDto.SelectedNumbers.Count != 5)
+                {
+                    return IdentityResult.Failed(new IdentityError
+                    {
+                        Description = "Exactly five numbers must be selected."
+                    });
+                }
+
+                else if (createBetDto.SelectedNumbers.Distinct().Count() != 5)
+                {
+                    return IdentityResult.Failed(new IdentityError
+                    {
+                        Description = "Duplicate lotto numbers are not allowed."
+                    });
+                }
+
+                else if (createBetDto.SelectedNumbers.Any(n => n < 1 || n > 36))
+                {
+                    return IdentityResult.Failed(new IdentityError
+                    {
+                        Description = "Numbers must be between 1 and 36."
+                    });
+                }
+                //After validation create selection
                 Selection selected = new Selection
                 {
                     MarketId = createBetDto.MarketId ?? 0,
@@ -95,19 +165,24 @@ namespace Zenith.Services.Implementations
                 
             }
 
-            var selection = await _context.Selection
-                    .Include(s => s.Market)
-                    .FirstOrDefaultAsync(s => s.SelectionId == createBetDto.SelectionId);
-
+            var selection = await _context.Selection.Include(s => s.Market).FirstOrDefaultAsync(s => s.SelectionId == createBetDto.SelectionId);
 
             if (selection == null)
             {
                 return IdentityResult.Failed(new IdentityError
                 {
-                    Description = "Selection not found"
+                    Description = "Selection not found."
                 });
             }
-            
+
+            if (selection.MarketId != createBetDto.MarketId)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Description = "Selection does not belong to the selected market."
+                });
+            }
+
 
             Bet bet = new Bet
             {
@@ -201,7 +276,7 @@ namespace Zenith.Services.Implementations
                     });
                 }
 
-                if (bet.Result != Result.Pending)
+                else if (bet.Result != Result.Pending)
                 {
                     return IdentityResult.Failed(new IdentityError
                     {
@@ -213,6 +288,16 @@ namespace Zenith.Services.Implementations
                 bet.Result = result;
                 bet.DateResolved = DateTime.UtcNow;
 
+                var acc = await _accountService.GetUserAccountAsync(bet.AccountId);
+
+                if (acc == null)
+                {
+                    return IdentityResult.Failed(new IdentityError
+                    {
+                        Description = "Account For Bet Not Found"
+                    });
+                }
+
                 // If WIN then create payout
                 switch (result)
                 {
@@ -220,7 +305,27 @@ namespace Zenith.Services.Implementations
 
                         bet.PayoutAmount = bet.Stake * bet.Odds;
 
-                        // Create payout transaction
+                        var payoutResult = await _txnService.CreateTransactionAsync(
+                            new CreateTxnDto
+                            {
+                                AccountId = bet.AccountId,
+                                TxnRef = $"U:{acc.UserId}.{acc.AccountNumber}.BET-WIN-{bet.Id}",
+                                Amount = bet.PayoutAmount.Value,
+                                Type = TxnType.Payout,
+                                TransactionDate = DateTime.UtcNow,
+                                Description = $"Payout for Bet #{bet.Id}"
+                            });
+
+                        if (!payoutResult.Succeeded)
+                        {
+                            await dbTransaction.RollbackAsync();
+
+                            return IdentityResult.Failed(new IdentityError
+                            {
+                                Description = "Failed to create payout transaction."
+                            });
+                        }
+
                         break;
 
                     case Result.Loss:
@@ -279,6 +384,13 @@ namespace Zenith.Services.Implementations
                         {
                             Description = "Bet not found"
                         });
+                }
+                else if (bet.Result != Result.Pending)
+                {
+                    return IdentityResult.Failed(new IdentityError
+                    {
+                        Description = "Resolved bets cannot be deleted."
+                    });
                 }
 
                 _context.Bets.Remove(bet);
