@@ -52,7 +52,7 @@ namespace Zenith.Services
                 Surname = "Admin",
                 UserName = "admin@admin.com", // UserName will be used to authenticate the user
                 Email = "admin@admin.com",
-                DateCreated = DateTime.Now,
+                DateCreated = DateTime.UtcNow,
             };
 
             string initialPassword = "admin123";

@@ -128,6 +128,15 @@ namespace Zenith.Services.Implementations
                         );
                 }
 
+                if (editAcc.IsClosed && acc.Balance != 0)
+                {
+                    return IdentityResult.Failed(
+                        new IdentityError
+                        {
+                            Description = "Account balance must be zero before closing."
+                        });
+                }
+
                 acc.AccountName = editAcc.AccountName;
                 acc.AccountType = editAcc.AccountType;
                 acc.Category = editAcc.Category;

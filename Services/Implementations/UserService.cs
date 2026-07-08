@@ -71,7 +71,7 @@ namespace Zenith.Services.Implementations
         }
         public IQueryable<string>? GetNumUserType(string type)
         {
-            var userType = GetAllUsersInfo("")
+            var userType = GetAllUsersInfo(null)
                             .Where(u => u.Role == type)
                             .Select(u => u.UserId);
             return userType;
@@ -224,7 +224,7 @@ namespace Zenith.Services.Implementations
 
         public async Task<IdentityResult> AdminUpdateUserAsync(UserDto editedUser)
         {
-            var appUser = _userManager.Users.First(u => u.Email == editedUser.Email);
+            var appUser = _userManager.Users.FirstOrDefault(u => u.Email == editedUser.Email);
 
             // Changing user
             appUser.Title = editedUser.Title;
@@ -243,7 +243,9 @@ namespace Zenith.Services.Implementations
         {
             var appUser = await _userManager.GetUserAsync(User);
 
-            if (appUser != null && appUser.Email != editedUser.Email)
+            var existingUser = await _userManager.FindByEmailAsync(editedUser.Email);
+
+            if (existingUser != null && existingUser.Id != appUser.Id)
             {
                 return IdentityResult.Failed(new IdentityError
                 {
@@ -278,7 +280,7 @@ namespace Zenith.Services.Implementations
                 });
             }
 
-            var hasOpenAccounts = await _context.Accounts.AnyAsync(a => a.UserId == user.Id && a.IsClosed == );
+            var hasOpenAccounts = await _context.Accounts.AnyAsync(a => a.UserId == user.Id && a.IsClosed == false);
 
             if (hasOpenAccounts)
             {

@@ -119,7 +119,7 @@ namespace Zenith.Services.Implementations
                 Stake = createBetDto.Stake,
                 Odds = selection.Odds,
                 Result = (Result)((createBetDto.result != null) ? createBetDto.result : Result.Pending),
-                DateCreated = DateTime.Now
+                DateCreated = DateTime.UtcNow
 
             };
 

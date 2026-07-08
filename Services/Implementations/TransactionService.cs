@@ -41,7 +41,23 @@ namespace Zenith.Services.Implementations
         { 
             try
             {
-                
+                if(createTxnDto.Amount <= 0)
+                {
+                    return IdentityResult.Failed(
+                        new IdentityError
+                        {
+                            Description = "Transaction Amount must be more then 0."
+                        });
+                }
+
+                else if(createTxnDto.TransactionDate > DateTime.UtcNow){
+                    return IdentityResult.Failed(
+                        new IdentityError
+                        {
+                            Description = "Transaction date cannot be in the future"
+                        });
+                }
+
                 Transaction txn = new Transaction
                 {
                     TxnRef = createTxnDto.TxnRef,
@@ -68,9 +84,16 @@ namespace Zenith.Services.Implementations
                         {
                             Description = "Account not found."
                         });
+                } else if (acc.IsClosed)
+                {
+                    return IdentityResult.Failed(
+                       new IdentityError
+                       {
+                           Description = "Cannot make transactions on closed account"
+                       });
                 }
-                
-                switch(txn.Direction)
+
+                switch (txn.Direction)
                 {
                     case TxnDirection.Credit:
                         acc.Balance += txn.Amount;
