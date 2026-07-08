@@ -19,82 +19,76 @@ else if (TempData["SuccessMessage"] != null)
 
 @if (Model.User != null)
 {
+
+    
     <div class="row">
-        <div class = "col-lg-12 rounded border p-3">
+        <div class="col-lg-12 rounded border p-3">
             <!--Return Back To Users Page-->
-            <a class="btn btn-close btn-sm"
-                   asp-controller="User" asp-action="Index">
-                
+            <a asp-controller="User"
+               asp-action="Index"
+               class="btn btn-light rounded-pill shadow-sm">
+
+                <i class="bi bi-arrow-left me-2"></i>
+
+                Back
+
             </a>
-            <h4 class="text-center">User Details</h4>
-            <hr />
+           
+          
 
-            <!-- FULL NAME -->
-            <div class="row mb-1">
-                <div class="col-sm-4">Name</div>
-                <div class="col-sm-8">
-                    <strong>
-                        @(Model.User.Title == TitleType.None
-                            ? Model.User.FirstName + " " + Model.User.Surname
-                            : Model.User.Title + " " + Model.User.FirstName + " " + Model.User.Surname)
-                    </strong>
+            <div class="detail-hero">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                    <div>
+
+                        <h2 class="mb-1">
+                            <i class="bi bi-person-circle me-2"></i>
+                            @(Model.User.Title == TitleType.None
+                                   ? Model.User.FirstName + " " + Model.User.Surname
+                                   : Model.User.Title + " " + Model.User.FirstName + " " + Model.User.Surname)
+                        </h2>
+
+                        <p class="text-muted mb-3">
+                            @Model.User.Email
+                        </p>
+
+                        <div class="d-flex gap-4 flex-wrap">
+
+                            <span>
+                                <i class="bi bi-credit-card me-1"></i>
+                                @Model.User.IDNumber
+                            </span>
+
+                            <span>
+                                <i class="bi bi-telephone me-1"></i>
+                                @Model.User.PhoneNumber
+                            </span>
+
+                            <span>
+                                <i class="bi bi-calendar-event me-1"></i>
+                                Joined @Model.User.DateCreated.ToShortDateString()
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="text-end">
+
+                        <span class="badge bg-primary-subtle text-primary-emphasis fs-6">
+
+                            @Model.User.Role
+
+                        </span>
+
+                    </div>
+
                 </div>
+
             </div>
 
-            <!-- EMAIL -->
-            <div class="row mb-1">
-                <div class="col-sm-4">Email</div>
-                <div class="col-sm-8">@Model.User.Email</div>
-            </div>
-
-            <!-- PHONE -->
-            @if (!string.IsNullOrEmpty(Model.User.PhoneNumber))
-            {
-                <div class="row mb-1">
-                    <div class="col-sm-4">Phone</div>
-                    <div class="col-sm-8">@Model.User.PhoneNumber</div>
-                </div>
-            }
-
-            <!-- ADDRESS -->
-            <div class="row mb-1">
-                <div class="col-sm-4">Address</div>
-                <div class="col-sm-8">@Model.User.Address</div>
-            </div>
-
-            <!-- ID NUMBER -->
-            <div class="row mb-1">
-                <div class="col-sm-4">ID Number</div>
-                <div class="col-sm-8">
-                    @(Model.User.IDNumber.Length >= 4
-                        ? "****" + Model.User.IDNumber.Substring(Model.User.IDNumber.Length - 4)
-                        : "Not available")
-                </div>
-            </div>
-
-            <!-- ROLE -->
-            <div class="row mb-1">
-                <div class="col-sm-4">Role</div>
-                <div class="col-sm-8">
-
-                    @{
-                        string color = Model.User.Role == "admin"
-                            ? "bg-danger"
-                            : "bg-primary";
-                    }
-
-                    <span class="badge rounded-pill @color">
-                        @Model.User.Role
-                    </span>
-                </div>
-            </div>
-
-            <div class="row mb-1">
-                <div class="col-sm-4">Created At</div>
-                <div class="col-sm-8">
-                    @Model.User.DateCreated.ToString("dd MMM yyyy")
-                </div>
-            </div>
+            
 
             <hr />
 
@@ -287,10 +281,7 @@ else if (TempData["SuccessMessage"] != null)
 <!--LIST OF ACCOUNTS-->
 <!--##################-->
 
-@if(Model.User.Role == "admin")
-{
-    <p>No Accounts For Admin User</p>
-} else
+@if(Model.User.Role == "punter")
 {
 
     <div class="row mb-5">
@@ -309,7 +300,7 @@ else if (TempData["SuccessMessage"] != null)
    
 
 <div>
-    <table class="table table-bordered">
+    <table class="table table-hover align-middle">
         <thead>
             <tr>
                 <th>#</th>

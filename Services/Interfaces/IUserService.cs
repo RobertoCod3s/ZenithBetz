@@ -13,6 +13,8 @@ namespace Zenith.Services.Interfaces
         Task<SignInResult> LoginAsync(LoginDto loginDto);
         Task<UserInfoDto?> GetSignedInUserInfoAsync(ClaimsPrincipal userPrincipal);
         IQueryable<UserDto>? GetAllUsersInfo(string? search);
+        IQueryable<string>? GetActiveUsers();
+        IQueryable<string>? GetNumUserType(string type);
         Task<IList<string>> GetUserRolesAsync(ApplicationUser user);
         Task<ApplicationUser?> GetUserByEmailAsync(string email);
         Task<ApplicationUser?> GetUserByIdAsync(string id);

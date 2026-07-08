@@ -1,0 +1,149 @@
+﻿
+:root {
+    /*==========================================
+        BRAND COLORS
+    ==========================================*/
+    /* Primary brand colour (Rich Executive Red) - Main buttons, links, active states */
+    --color-primary: #C1121F;
+    /* Lighter primary (Hover Red) - Hover effects and highlights */
+    --color-primary-light: #D62839;
+    /* Darker primary (Deep Ruby Red) - Active/Pressed states */
+    --color-primary-dark: #8F0E18;
+    /* Premium Gold - Accents, icons, featured elements */
+    --color-accent: #C9A34A;
+    /* Light Gold - Subtle highlights and decorative elements */
+    --color-accent-light: #EFD8A2;
+    /* Emerald Green - Success messages and positive actions */
+    --color-success: #2D8F5A;
+    /* Light Emerald - Success badges and backgrounds */
+    --color-success-light: #7FD6A8;
+    /* Amber Gold - Warnings and pending states */
+    --color-warning: #D89A1D;
+    /* Light Amber - Warning backgrounds and badges */
+    --color-warning-light: #FFD27D;
+    /* Crimson Red - Delete, destructive actions and errors */
+    --color-danger: #B4233C;
+    /* Soft Crimson - Danger badges and subtle error backgrounds */
+    --color-danger-light: #FFBAC7;
+    /* Slate Blue - Informational elements */
+    --color-info: #355C7D;
+    /* Light Slate Blue - Information badges and backgrounds */
+    --color-info-light: #BFD7F5;
+    /*==========================================
+        BACKGROUND COLORS
+    ==========================================*/
+    /* Main application background (Near Black) */
+    --color-background: #0A0A0A;
+    /* Cards, modals and containers (Charcoal) */
+    --color-surface: #171717;
+    /* Elevated surfaces (Dark Slate) */
+    --color-surface-alt: #222326;
+    /* Hover state for surfaces */
+    --color-surface-hover: #2D2F33;
+    /*==========================================
+        TEXT COLORS
+    ==========================================*/
+    /* Primary text (Off White) */
+    --color-text: #F7F7F7;
+    /* Secondary text (Muted Grey) */
+    --color-text-muted: #A8A8A8;
+    /*==========================================
+        BORDER COLORS
+    ==========================================*/
+    /* Standard border (8% White Transparency) */
+    --color-border: rgba(255,255,255,.08);
+    /* Strong border (16% White Transparency) */
+    --color-border-strong: rgba(255,255,255,.16);
+    /*==========================================
+        TYPOGRAPHY
+    ==========================================*/
+    /* Headings */
+    --font-heading: "Manrope", sans-serif;
+    /* Body text */
+    --font-body: "Inter", sans-serif;
+    /* Code */
+    --font-mono: "JetBrains Mono", monospace;
+    /* Decorative display font */
+    --font-fancy: "Tangerine", cursive;
+    /*==========================================
+        BORDER RADIUS
+    ==========================================*/
+    /* Tiny rounding (Badges, small inputs) */
+    --radius-xs: 6px;
+    /* Small cards and buttons */
+    --radius-sm: 10px;
+    /* Standard cards and forms */
+    --radius-md: 14px;
+    /* Large containers */
+    --radius-lg: 18px;
+    /* Hero cards and feature panels */
+    --radius-xl: 24px;
+    /* Fully rounded pills */
+    --radius-pill: 999px;
+    /*==========================================
+        SPACING
+    ==========================================*/
+    /* 4px */
+    --space-xs: .25rem;
+    /* 8px */
+    --space-sm: .5rem;
+    /* 16px */
+    --space-md: 1rem;
+    /* 24px */
+    --space-lg: 1.5rem;
+    /* 32px */
+    --space-xl: 2rem;
+    /* 48px */
+    --space-2xl: 3rem;
+    /* 80px */
+    --space-3xl: 5rem;
+    /*==========================================
+        SHADOWS
+    ==========================================*/
+    /* Small shadow */
+    --shadow-xs: 0 2px 6px rgba(0,0,0,.18);
+    /* Cards and buttons */
+    --shadow-sm: 0 6px 16px rgba(0,0,0,.22);
+    /* Hover elevation */
+    --shadow-md: 0 12px 28px rgba(0,0,0,.30);
+    /* Floating panels */
+    --shadow-lg: 0 20px 45px rgba(0,0,0,.42);
+    /* Large modals and hero cards */
+    --shadow-xl: 0 35px 80px rgba(0,0,0,.55);
+    /*==========================================
+        BORDERS
+    ==========================================*/
+    /* Default border */
+    --border-thin: 1px solid var(--color-border);
+    /* Emphasized border */
+    --border-thick: 2px solid var(--color-border);
+    /*==========================================
+        ANIMATIONS
+    ==========================================*/
+    /* Hover animations */
+    --transition-fast: .15s ease;
+    /* Standard transitions */
+    --transition-normal: .25s ease;
+    /* Large animations */
+    --transition-slow: .4s ease;
+    /*==========================================
+        LAYOUT
+    ==========================================*/
+    /* Navbar height */
+    --navbar-height: 72px;
+    /* Sidebar width */
+    --sidebar-width: 280px;
+    /* Maximum page width */
+    --container-max: 1440px;
+    /*==========================================
+        Z-INDEX
+    ==========================================*/
+    /* Dropdown menus */
+    --z-dropdown: 1000;
+    /* Fixed navigation */
+    --z-navbar: 1010;
+    /* Bootstrap modals */
+    --z-modal: 1055;
+    /* Tooltips */
+    --z-tooltip: 1080;
+}

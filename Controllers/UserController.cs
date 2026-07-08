@@ -16,28 +16,10 @@ namespace Zenith.Controllers
         private readonly ApplicationDbContext _context = context;
         private readonly IUserService _userService = userService;
         private readonly IAccountService _accountService = accountService;
-        private readonly int pageSize = 5;
+        private readonly int pageSize = 4;
         public async Task<IActionResult> Index(int pageIndex, string? search)
         {
-           /* var usersQuery = (
-                    from user in _context.Users
-                    join userRole in _context.UserRoles on user.Id equals userRole.UserId
-                    join role in _context.Roles on userRole.RoleId equals role.Id
-                    select new UserDto
-                    {
-
-                        Role = role.Name ?? "",
-                        Title = user.Title,
-                        FirstName = user.FirstName,
-                        Surname = user.Surname,
-                        Email = user.Email ?? "",
-                        Address = user.Address ?? "",
-                        PhoneNumber = user.PhoneNumber ?? "",
-                        IDNumber = user.IDNumber ?? "",
-                        DateCreated = user.DateCreated
-
-                    }
-                );*/
+          
 
             var usersQuery = _userService.GetAllUsersInfo(search);
 
@@ -72,7 +54,11 @@ namespace Zenith.Controllers
             ViewData["PageIndex"] = pageIndex; //Pass the current page index to the view
             ViewData["TotalPages"] = totalPages; //Pass the total number of pages to the view
             ViewData["Search"] = search ?? ""; //?? means if search is null, pass an empty string, otherwise pass the value of search
-            
+            ViewData["TotalUsers"] = await _userService.GetNumUserType("punter").CountAsync();
+            ViewData["ActiveUsers"] = await userService.GetActiveUsers().CountAsync();
+            ViewData["Admins"] = usersQuery.Where(u => u.Role == "admin").Count();
+
+
 
             return View(users);
         }

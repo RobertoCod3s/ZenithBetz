@@ -1,0 +1,47 @@
+﻿/*==================================================
+ZENITH MODAL
+==================================================*/
+
+.modal-content {
+    background: var(--color-surface);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 22px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.55);
+    overflow: hidden;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    padding: 1.4rem 1.8rem;
+    background: linear-gradient( to right, rgba(134,0,31,.18), transparent );
+}
+
+.modal-title {
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+
+.modal-body {
+    padding: 2rem;
+    color: var(--color-text-muted);
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 1.2rem 1.8rem;
+}
+
+.modal-backdrop.show {
+    opacity: .82;
+    backdrop-filter: blur(5px);
+}
+
+/*Animation*/
+.modal.fade .modal-dialog {
+    transform: translateY(25px) scale(.96);
+    transition: transform .28s ease, opacity .28s ease;
+}
+
+.modal.show .modal-dialog {
+    transform: translateY(0) scale(1);
+}

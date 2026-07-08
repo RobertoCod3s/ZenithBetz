@@ -52,6 +52,30 @@ namespace Zenith.Services.Implementations
             });
 
         }
+
+        public IQueryable<string>? GetActiveUsers()
+        {
+            var startOfMonth = new DateTime(
+                                DateTime.Now.Year,
+                                DateTime.Now.Month,
+                                1);
+            var activeUsers = (from t in _context.Transactions
+                               join a in _context.Accounts
+                                   on t.AccountId equals a.AccountId
+                               where t.TransactionDate >= startOfMonth
+                               select a.UserId)
+                                .Distinct();
+                                
+
+            return activeUsers;
+        }
+        public IQueryable<string>? GetNumUserType(string type)
+        {
+            var userType = GetAllUsersInfo("")
+                            .Where(u => u.Role == type)
+                            .Select(u => u.UserId);
+            return userType;
+        }
         public async Task<IdentityResult> CreateCustomerAsync(RegisterDto registerDto)
         {
 

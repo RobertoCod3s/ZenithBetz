@@ -1,0 +1,64 @@
+﻿
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/*Heading*/
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+}
+
+.fancy{
+    font-family: var(--font-fancy);
+    font-weight: 400;
+    font-style: normal;
+}
+
+.fancy-bold {
+    font-family: var(--font-fancy);
+    font-weight: 700;
+    font-style: normal;
+}
+.fancy-big {
+    font-family: var(--font-fancy);
+    font-weight: 700;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-style: normal;
+}
+
+
+.heading-lg {
+    font-size: 2rem;
+}
+
+.heading-md {
+    font-size: 1.5rem;
+}
+
+.heading-sm {
+    font-size: 1.25rem;
+}
+
+/*Body*/
+.body-lg {
+    font-size: 1.1rem;
+}
+
+/*Caption*/
+.caption {
+    font-size: .85rem;
+    color: var(--color-text-muted);
+}
+
+.display-xl {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.05;
+}
+/*Accent*/
