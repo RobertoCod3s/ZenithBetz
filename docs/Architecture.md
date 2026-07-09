@@ -21,7 +21,7 @@ ZenithBetz
 ├── Models
 │     ├── DTOs
 │     └── ViewModels
-├── Data
+├── Migrations
 │
 ├── Views
 │
@@ -30,19 +30,7 @@ ZenithBetz
 └── wwwroot
 ```
 
-```mermaid
-flowchart TD
 
-A[Browser] --> B[Controller]
-B --> C[Service]
-C --> D[Entity Framework Core]
-D --> E[(SQL Server)]
-E --> D
-D --> C
-C --> B
-B --> F[View]
-F --> A
-```
 
 ---
 
@@ -50,15 +38,7 @@ F --> A
 
 ### Views
 
-Views are responsible for displaying information to users and collecting input through forms. Razor Views generate the HTML returned to the browser while keeping presentation separate from application logic.
-
-Responsibilities include:
-
-* Displaying data
-* Rendering forms
-* Showing validation messages
-* Navigating between pages
-
+Views are responsible for displaying information to users and collecting input through forms. 
 Views do not contain business logic or database operations.
 
 ---
