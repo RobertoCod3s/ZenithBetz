@@ -29,7 +29,26 @@ ZenithBetz
 │
 └── wwwroot
 ```
+## Architecture Diagram
+```mermaid
+graph TD
+    A[ZenithBetz]
 
+    A --> B[Controllers]
+
+    A --> C[Services]
+    C --> C1[Interfaces]
+    C --> C2[Implementations]
+
+    A --> D[Models]
+    D --> D1[DTOs]
+    D --> D2[ViewModels]
+
+    A --> E[Migrations]
+    A --> F[Views]
+    A --> G[Tests]
+    A --> H[wwwroot]
+```
 
 
 ---
@@ -229,6 +248,31 @@ Database views are reusable SQL queries that combine and present database data i
 |--------|---------|
 | vw_Account_Balance | Provides account balance calculated from all transactions placed in account. |
 | vw_BetView | Provides a consolidated view of bets, events, markets, and selections for reporting and display purposes. |
+
+## Indexing Considerations
+## Recommended Database Indexes
+
+| Index | Table | Type | Reason |
+|---------|---------|---------|---------|
+| `IX_Accounts_UserId` | Accounts | Non-Unique | Optimises account lookups by user. Used when retrieving a user's accounts and validating account ownership. |
+| `IX_Accounts_UserId_IsClosed` | Accounts | Non-Unique Composite | Improves queries filtering by both `UserId` and `IsClosed`, particularly when checking whether a user has active accounts before deletion. |
+| `IX_Accounts_AccountNumber` | Accounts | **Unique** | Ensures account numbers remain unique while speeding up account number lookups during account creation and searches. |
+| `IX_Transactions_AccountId` | Transactions | Non-Unique | Optimises retrieval of transaction history for a specific account. |
+| `IX_Transactions_AccountId_TransactionDate` | Transactions | Non-Unique Composite | Improves queries that retrieve an account's transactions ordered or filtered by date. |
+| `IX_Bets_AccountId` | Bets | Non-Unique | Speeds up retrieval of betting history for an account. |
+| `IX_Bets_SelectionId` | Bets | Non-Unique | Improves settlement and reporting by quickly locating bets associated with a particular selection. |
+| `IX_Markets_EventId` | Markets | Non-Unique | Optimises retrieval of markets belonging to an event. |
+| `IX_Selections_MarketId` | Selections | Non-Unique | Optimises retrieval of selections within a market. |
+| `IX_Events_Type` | Events | Non-Unique | Speeds up filtering events by betting type (e.g., Sport or Lotto). |
+| `IX_AspNetUsers_IDNumber` | AspNetUsers | **Unique** | Prevents duplicate ID numbers and speeds up duplicate validation during user registration. |
+
+### Indexing Strategy Summary
+
+- Index foreign keys that are frequently used in joins and lookups.
+- Use composite indexes where multiple columns are commonly filtered together.
+- Enforce uniqueness on business-critical identifiers such as account numbers and ID numbers.
+- Prioritise indexes on columns used in `WHERE`, `JOIN`, `ORDER BY`, and `GROUP BY` clauses.
+- Avoid creating indexes solely for `Contains()` searches (`LIKE '%value%'`) as standard B-tree indexes provide limited benefit for these patterns.
 
 ## Sequence Diagrams
 ### Request Flow

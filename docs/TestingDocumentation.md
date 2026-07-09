@@ -12,9 +12,6 @@ The service layer was the primary focus of unit testing because it contains the 
 
 | Component    | Technology            |
 | ------------ | --------------------- |
-| Application  | ASP.NET Core MVC      |
-| Database     | SQL Server            |
-| ORM          | Entity Framework Core |
 | Unit Testing | xUnit                 |
 | Mocking      | Moq                   |
 | Assertions   | FluentAssertions      |
@@ -31,12 +28,6 @@ Zenith.Tests
 
 Mocks were used to isolate dependencies so that each service could be tested independently.
 
-### Services Tested
-
-* UserService
-* AccountService
-* TransactionService
-* BetService
 
 ### Key Test Cases
 
@@ -53,15 +44,6 @@ Mocks were used to isolate dependencies so that each service could be tested ind
 
 Manual testing was performed through the running application to verify complete user workflows.
 
-```text
-View
-   ↓
-Controller
-   ↓
-Service
-   ↓
-Database
-```
 
 ### Key Test Cases
 
@@ -78,16 +60,40 @@ Database
 ---
 
 ## Test Evidence
+### Unit test execution results
+## Test Case Summary
 
-Include screenshots demonstrating:
+| Test Case | Status | Scenario Type |
+|------------|---------|--------------|
+| CreateAccountAsync_ShouldCreateAccount_WhenDataIsValid | Passed | Happy Path |
+| DeleteAccountAsync_ShouldDeleteClosedAccount_WhenBalanceIsZero | Passed | Happy Path |
+| DeleteAccountAsync_ShouldFail_WhenAccountIsStillOpen | Passed | Edge Case |
+| UpdateAccountAsync_ShouldFail_WhenClosingAccountWithBalance | Passed | Edge Case |
+| UpdateAccountAsync_ShouldReturnFailed_WhenAccountDoesNotExist | Passed | Edge Case |
+| CreateBet_ShouldCreateBet_WhenValid | Passed | Happy Path |
+| CreateBet_ShouldFail_WhenAccountNotFound | Passed | Edge Case |
+| CreateBet_ShouldFail_WhenInsufficientFunds | Passed | Edge Case |
+| CreateTransactionAsync_ShouldFail_WhenAmountIsZero | Passed | Edge Case |
+| CreateTransactionAsync_ShouldFail_WhenInsufficientFunds | Passed | Edge Case |
+| CreateTransactionAsync_ShouldFail_WhenTransactionDateIsFuture | Passed | Edge Case |
+| CreateTransactionAsync_ShouldIncreaseBalance_WhenDepositCreated | Passed | Happy Path |
+| UpdateTransactionAsync_ShouldRecalculateBalance | Passed | Happy Path |
+| CreateCustomerAsync_ShouldAddUserToPunterRole_WhenCreationSucceeds | Passed | Happy Path |
+| CreateCustomerAsync_ShouldCreateCustomer_WhenDataIsValid | Passed | Happy Path |
+| CreateCustomerAsync_ShouldFail_WhenEmailAlreadyExists | Passed | Edge Case |
+| CreateCustomerAsync_ShouldFail_WhenIdNumberAlreadyExists | Passed | Edge Case |
 
-* Successful user creation
-* Account creation
-* Deposit transaction
-* Sport bet placement
-* Bet resolution
-* Validation messages
-* Unit test execution results
+
+### Manual E2E Test
+For end-to-end (E2E) testing review demo video
+The following tests were done that covers most functionality
+1. Create a user.
+2. Create an account.
+3. Create a deposit transaction.
+4. Place a sport bet.
+5. Verify the account balance decreases.
+6. Resolve the bet.
+7. Verify the payout transaction and updated balance.
 
 ---
 
@@ -104,16 +110,6 @@ dotnet test
 ```bash
 dotnet run
 ```
-
-### Manual E2E Test
-
-1. Create a user.
-2. Create an account.
-3. Create a deposit transaction.
-4. Place a sport bet.
-5. Verify the account balance decreases.
-6. Resolve the bet.
-7. Verify the payout transaction and updated balance.
 
 ---
 
