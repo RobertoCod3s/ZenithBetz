@@ -73,9 +73,6 @@ The application consists of the following primary sections:
 
 * Home
 * Users
-* Accounts
-* Transactions
-* Bets
 * About
 * Contact
 

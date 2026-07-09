@@ -1,197 +1,278 @@
-# ZenithBetz
+# Architecture
 
-## Project Overview
+## System Architecture
 
-ZenithBetz is an ASP.NET Core MVC sports betting management system developed as a demonstration of modern web application design using the Model-View-Controller (MVC) architectural pattern. The application allows users to manage betting accounts, financial transactions, sporting events, and bets while enforcing business rules through a dedicated service layer.
+ZenithBetz follows the **Model-View-Controller (MVC)** architectural pattern with a dedicated **Service Layer** to separate presentation logic, business logic, and data access.
 
-The project emphasises clean architecture by separating presentation logic, business logic, and data access into distinct layers. Financial operations such as deposits, withdrawals, bet placement, and payouts are handled through controlled transaction processing to maintain account integrity.
+Instead of placing business logic inside controllers, controllers delegate operations to services, which enforce business rules and communicate with the database through Entity Framework Core.
 
----
-
-## Technology Stack
-
-| Technology            | Purpose                            |
-| --------------------- | ---------------------------------- |
-| ASP.NET Core MVC      | Web application framework          |
-| C#                    | Application programming language   |
-| Entity Framework Core | Object Relational Mapping (ORM)    |
-| SQL Server            | Relational database                |
-| ASP.NET Identity      | Authentication and user management |
-| Bootstrap 5           | Responsive user interface          |
-| xUnit                 | Unit testing framework             |
-| Moq                   | Mocking framework for unit tests   |
-| FluentAssertions      | Readable test assertions           |
+This separation improves maintainability, readability, and testability.
 
 ---
 
-## Project Features
-
-The application provides functionality for managing both betting operations and financial records.
-
-### User Management
-
-* Create and manage users
-* Search and filter users
-* Role-based access
-* User profile management
-
-### Account Management
-
-* Multiple accounts per user
-* Automatic account number generation
-* Account balance tracking
-* Account status management
-
-### Transaction Management
-
-* Deposit and withdrawal processing
-* Automatic balance updates
-* Transaction history
-* Debit and credit support
-
-### Betting System
-
-* Sports betting
-* Lotto betting
-* Bet settlement
-* Odds snapshot storage
-* Automatic wager deduction
-* Automatic payout processing
-
-### Event Management
-
-* Sporting events
-* Markets
-* Selections
-* Event hierarchy management
-
----
-
-## Navigation Structure
-
-The application consists of the following primary sections:
-
-* Home
-* Users
-* Accounts
-* Transactions
-* Bets
-* About
-* Contact
-
----
-
-## Project Structure
-
+## Overall Architecture
 ```text
 ZenithBetz
 │
 ├── Controllers
 ├── Services
-│   ├── Interfaces
-│   └── Implementations
+│     ├── Interfaces
+│     └── Implementations
 ├── Models
-│   ├── DTOs
-│   └── ViewModels
+│     ├── DTOs
+│     └── ViewModels
 ├── Data
+│
 ├── Views
-├── wwwroot
+│
 ├── Tests
-└── Migrations
+│
+└── wwwroot
+```
+
+```mermaid
+flowchart TD
+
+A[Browser] --> B[Controller]
+B --> C[Service]
+C --> D[Entity Framework Core]
+D --> E[(SQL Server)]
+E --> D
+D --> C
+C --> B
+B --> F[View]
+F --> A
 ```
 
 ---
 
-## Database Setup
+## Layer Responsibilities
 
-Update the SQL Server connection string in:
+### Views
+
+Views are responsible for displaying information to users and collecting input through forms. Razor Views generate the HTML returned to the browser while keeping presentation separate from application logic.
+
+Responsibilities include:
+
+* Displaying data
+* Rendering forms
+* Showing validation messages
+* Navigating between pages
+
+Views do not contain business logic or database operations.
+
+---
+
+### Controllers
+
+Controllers act as the entry point for incoming HTTP requests.
+
+Their primary responsibilities are:
+
+* Receiving requests
+* Validating model state
+* Calling the appropriate service
+* Returning a view or redirecting the user
+
+Controllers remain intentionally lightweight by delegating business operations to the service layer.
+
+---
+
+### Services
+
+The service layer contains the application's business logic.
+
+Services coordinate operations such as:
+
+* User management
+* Account management
+* Transaction processing
+* Bet placement
+* Bet settlement
+* Balance calculations
+* Validation of business rules
+
+Keeping this logic inside services allows the same rules to be reused across multiple controllers and simplifies unit testing.
+
+---
+
+### Models
+
+Models represent the application's domain entities and the data stored within the database.
+
+Additional DTOs and ViewModels are used to transfer data between layers without exposing unnecessary information.
+
+---
+
+### Entity Framework Core
+
+Entity Framework Core acts as the data access layer.
+
+Responsibilities include:
+
+* Querying data
+* Persisting changes
+* Managing entity relationships
+* Applying migrations
+* Tracking entity changes
+
+The rest of the application interacts with the database through the `ApplicationDbContext`.
+
+---
+
+## Request Flow
+
+The following diagram illustrates how a typical request moves through the system.
+
+```mermaid
+sequenceDiagram
+
+actor User
+
+User->>Controller: HTTP Request
+Controller->>Service: Execute Business Logic
+Service->>DbContext: Query / Update Data
+DbContext->>Database: SQL Operations
+Database-->>DbContext: Results
+DbContext-->>Service: Entities
+Service-->>Controller: Result
+Controller-->>User: Razor View / Redirect
+```
+
+---
+
+## Example: Create Bet Flow
+
+When a user places a sports bet, several components work together to complete the request.
+
+```mermaid
+flowchart TD
+
+A[User Selects Bet]
+
+A --> B[BetController]
+
+B --> C[BetService]
+
+C --> D{Validate Account}
+
+D -->|Valid| E{Validate Balance}
+
+D -->|Invalid| X[Return Error]
+
+E -->|Sufficient Funds| F[Create Bet]
+
+E -->|Insufficient Funds| X
+
+F --> G[Create Transaction]
+
+G --> H[Update Account Balance]
+
+H --> I[Save Changes]
+
+I --> J[Return Success]
+```
+
+---
+
+## Why Business Logic is Stored in Services
+
+Business rules are implemented inside the service layer rather than controllers.
+
+Examples include:
+
+* Balance validation
+* Bet validation
+* Transaction creation
+* Account updates
+* Bet settlement
+* Financial calculations
+
+This approach provides several benefits:
+
+* Prevents duplication across controllers.
+* Keeps controllers focused on HTTP request handling.
+* Allows business rules to be tested independently.
+* Improves maintainability as the application grows.
+
+---
+
+## Why Controllers are Thin
+
+Controllers are responsible only for coordinating requests.
+
+A typical controller action:
+
+1. Receives user input.
+2. Validates the model.
+3. Calls a service.
+4. Returns a response.
+
+Because controllers avoid implementing business rules directly, they remain easier to read, maintain, and test.
+
+---
+
+## Dependency Flow
+
+Dependencies move in a single direction throughout the application.
+
+```mermaid
+flowchart LR
+
+Controller --> Service
+
+Service --> DbContext
+
+DbContext --> SQLServer[(SQL Server)]
+```
+
+This layered dependency structure prevents the presentation layer from directly accessing the database and centralises business logic within the service layer.
+
+---
+
+## Dependency Injection
+
+ZenithBetz uses ASP.NET Core's built-in dependency injection container.
+
+Controllers depend on service interfaces rather than concrete implementations.
+
+Typical dependency chain:
 
 ```text
-appsettings.json
+Controller
+      ↓
+IService
+      ↓
+Service Implementation
+      ↓
+ApplicationDbContext
 ```
 
-Then apply the database migrations.
-
-### Package Manager Console
-
-```powershell
-Update-Database
-```
-
-### .NET CLI
-
-```bash
-dotnet ef database update
-```
+Using interfaces reduces coupling and allows services to be mocked during unit testing.
 
 ---
 
-## Running the Application
+## Validation Strategy
 
-1. Clone the repository.
-2. Open the solution in Visual Studio.
-3. Restore NuGet packages.
-4. Configure the SQL Server connection string.
-5. Apply the Entity Framework Core migrations.
-6. Run the application.
-7. Navigate to the home page using the generated local URL.
+Validation is performed at multiple layers:
 
----
+* Client-side validation provides immediate feedback to users.
+* Model validation checks submitted data.
+* Service-layer validation enforces business rules before changes are committed to the database.
 
-## Running Unit Tests
-
-Using Visual Studio Test Explorer:
-
-* Build the solution.
-* Open Test Explorer.
-* Run all tests.
-
-Using the .NET CLI:
-
-```bash
-dotnet test
-```
+This layered approach helps protect data integrity and ensures that invalid operations cannot bypass business rules.
 
 ---
 
-## Key Business Features
+## Benefits of the Architecture
 
-### Financial Integrity
+The chosen architecture provides several advantages:
 
-Account balances are maintained through transaction processing rather than manual editing. Deposits, withdrawals, wagers, and payouts are recorded as financial transactions to provide an auditable history.
+* Clear separation of concerns.
+* Reusable business logic.
+* Simplified maintenance.
+* Improved unit testability.
+* Consistent validation across the application.
+* Scalable structure suitable for future enhancements.
 
-### Service Layer Validation
-
-Business rules are implemented within the service layer, ensuring that validation remains consistent regardless of where the operation is initiated.
-
-### MVC Separation
-
-Controllers handle HTTP requests and responses, services implement business logic, Entity Framework Core manages persistence, and Razor Views provide the presentation layer.
-
-### Betting Workflow
-
-Placing a bet validates the selected account, verifies available funds, records the bet, creates the corresponding financial transaction, and updates the account balance.
-
----
-
-## Documentation
-
-Additional documentation is available in the `docs` folder:
-
-* Architecture.md
-* Database.md
-* BusinessRules.md
-* BettingFlow.md
-* TestingDocumentation.md
-* KnownIssuesAndLimitations.md
-
----
-
-## Future Improvements
-
-Potential enhancements include:
-
-* Live sports data integration
-* Enhanced reporting dashboards
-* Improved administrative analytics
-* Additional betting markets
+Overall, the architecture allows presentation, business logic, and data access to evolve independently while maintaining a clean and organised codebase.
