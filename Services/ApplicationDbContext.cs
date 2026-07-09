@@ -18,8 +18,6 @@ namespace Zenith.Services
         public DbSet<Event> Events { get; set; }
         public DbSet<Market> Markets { get; set; }
         public DbSet<Selection> Selection { get; set; }
-        public DbSet<SportEvent> SportEvents { get; set; }
-        public DbSet<LottoDraw> Lotto { get; set; }
 
         //View Registering
         public DbSet<AccountBalanceView> AccountBalances { get; set; }

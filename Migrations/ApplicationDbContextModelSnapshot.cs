@@ -392,33 +392,6 @@ namespace Zenith.Migrations
                     b.ToTable("Events");
                 });
 
-            modelBuilder.Entity("Zenith.Models.LottoDraw", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("EventId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("WinningNumbers")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("EventId");
-
-                    b.ToTable("Lotto");
-                });
-
             modelBuilder.Entity("Zenith.Models.Market", b =>
                 {
                     b.Property<int>("MarketId")
@@ -466,37 +439,6 @@ namespace Zenith.Migrations
                     b.HasIndex("MarketId");
 
                     b.ToTable("Selection");
-                });
-
-            modelBuilder.Entity("Zenith.Models.SportEvent", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("EventId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("SportType")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("TeamA")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("TeamB")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("EventId");
-
-                    b.ToTable("SportEvents");
                 });
 
             modelBuilder.Entity("Zenith.Models.Transaction", b =>
@@ -720,17 +662,6 @@ namespace Zenith.Migrations
                     b.Navigation("Selection");
                 });
 
-            modelBuilder.Entity("Zenith.Models.LottoDraw", b =>
-                {
-                    b.HasOne("Zenith.Models.Event", "Event")
-                        .WithMany()
-                        .HasForeignKey("EventId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Event");
-                });
-
             modelBuilder.Entity("Zenith.Models.Market", b =>
                 {
                     b.HasOne("Zenith.Models.Event", "Event")
@@ -751,17 +682,6 @@ namespace Zenith.Migrations
                         .IsRequired();
 
                     b.Navigation("Market");
-                });
-
-            modelBuilder.Entity("Zenith.Models.SportEvent", b =>
-                {
-                    b.HasOne("Zenith.Models.Event", "Event")
-                        .WithMany()
-                        .HasForeignKey("EventId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Event");
                 });
 
             modelBuilder.Entity("Zenith.Models.Transaction", b =>
