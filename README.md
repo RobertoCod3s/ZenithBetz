@@ -193,6 +193,5 @@ Potential enhancements include:
 
 * Live sports data integration
 * Enhanced reporting dashboards
-* Real-time betting updates
 * Improved administrative analytics
 * Additional betting markets
