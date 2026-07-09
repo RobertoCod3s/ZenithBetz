@@ -2,7 +2,7 @@
 
 ## Overview
 
-ZenithBetz has been developed to meet the functional requirements of the project while demonstrating sound software engineering principles. Although the core functionality has been implemented, several limitations and opportunities for future enhancement have been identified.
+ZenithBetz has been developed to meet the functional requirements of the project while demonstrating sound software engineering principles. Although the core functionality has been implemented, these limitations and opportunities for future enhancement have been identified.
 
 ---
 

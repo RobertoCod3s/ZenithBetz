@@ -2,211 +2,130 @@
 
 ## Overview
 
-Testing was performed to verify that the application's core business logic behaves correctly under both valid and invalid conditions. The primary focus of testing was the service layer, where business rules such as account validation, transaction processing, and bet placement are implemented.
+The Zenith Betting System was tested using a combination of **unit testing** and **manual end-to-end (E2E) testing** to verify both business logic and complete user workflows.
 
-The tests ensure that business logic can be verified independently of the user interface, improving confidence in the correctness and maintainability of the application.
+The service layer was the primary focus of unit testing because it contains the application's business rules, while E2E testing confirmed that the MVC layers work together correctly.
 
 ---
 
 ## Testing Environment
 
-| Component               | Technology         |
-| ----------------------- | ------------------ |
-| Testing Framework       | xUnit              |
-| Mocking Framework       | Moq                |
-| Assertions              | FluentAssertions   |
-| Language                | C#                 |
-| Development Environment | Visual Studio 2022 |
+| Component    | Technology            |
+| ------------ | --------------------- |
+| Application  | ASP.NET Core MVC      |
+| Database     | SQL Server            |
+| ORM          | Entity Framework Core |
+| Unit Testing | xUnit                 |
+| Mocking      | Moq                   |
+| Assertions   | FluentAssertions      |
 
 ---
 
-## Test Strategy
+## Unit Testing
 
-The application primarily uses **unit testing** to verify business logic.
+Unit tests were implemented in the dedicated test project:
 
-Dependencies such as repositories and services are mocked where appropriate to isolate the component under test.
+```text
+Zenith.Tests
+```
 
-The testing approach focuses on:
+Mocks were used to isolate dependencies so that each service could be tested independently.
 
-* Validating business rules
-* Verifying expected outputs
-* Preventing regression
-* Handling invalid input
-* Ensuring financial calculations remain accurate
+### Services Tested
+
+* UserService
+* AccountService
+* TransactionService
+* BetService
+
+### Key Test Cases
+
+| Service            | Example Test Cases                                                                           |
+| ------------------ | -------------------------------------------------------------------------------------------- |
+| UserService        | Valid user creation, duplicate ID number, duplicate email, role assignment                   |
+| AccountService     | Account creation, account updates, account closure validation, account deletion              |
+| TransactionService | Deposits, withdrawals, zero amount validation, future date validation, balance recalculation |
+| BetService         | Bet creation, insufficient funds, account validation                                         |
+
+---
+
+## Manual End-to-End (E2E) Testing
+
+Manual testing was performed through the running application to verify complete user workflows.
+
+```text
+View
+   ↓
+Controller
+   ↓
+Service
+   ↓
+Database
+```
+
+### Key Test Cases
+
+| Test Case                  | Expected Result                                | Status |
+| -------------------------- | ---------------------------------------------- | ------ |
+| Create User                | User created successfully                      | Pass   |
+| Create Account             | Account linked to selected user                | Pass   |
+| Create Deposit Transaction | Account balance increases                      | Pass   |
+| Create Sport Bet           | Bet created and balance decreases              | Pass   |
+| Resolve Winning Bet        | Payout transaction created and balance updated | Pass   |
+| Duplicate User             | User creation prevented                        | Pass   |
+| Insufficient Funds         | Transaction or bet rejected                    | Pass   |
+
+---
+
+## Test Evidence
+
+Include screenshots demonstrating:
+
+* Successful user creation
+* Account creation
+* Deposit transaction
+* Sport bet placement
+* Bet resolution
+* Validation messages
+* Unit test execution results
 
 ---
 
 ## Running the Tests
 
-### Using Visual Studio
-
-1. Open the solution.
-2. Build the project.
-3. Open **Test Explorer**.
-4. Select **Run All Tests**.
-
-### Using the .NET CLI
+### Unit Tests
 
 ```bash
 dotnet test
 ```
 
----
+### Run the Application
 
-## Test Data
+```bash
+dotnet run
+```
 
-The tests use controlled test data to simulate application behaviour.
+### Manual E2E Test
 
-Typical test data includes:
-
-* Valid and invalid users
-* Multiple betting accounts
-* Deposit and withdrawal transactions
-* Sport betting scenarios
-* Lotto betting scenarios
-* Bets with sufficient and insufficient balances
-
-Using predictable test data ensures that test results remain repeatable.
-
----
-
-## Test Categories
-
-### User Tests
-
-The following functionality is verified:
-
-* Creating a user
-* Preventing duplicate users
-* Retrieving user information
-* Updating user details
-* Validation of required fields
+1. Create a user.
+2. Create an account.
+3. Create a deposit transaction.
+4. Place a sport bet.
+5. Verify the account balance decreases.
+6. Resolve the bet.
+7. Verify the payout transaction and updated balance.
 
 ---
 
-### Account Tests
+## Known Limitations
 
-Testing verifies that:
-
-* Accounts are created successfully.
-* Unique account numbers are generated.
-* Accounts are linked to the correct user.
-* Invalid account creation is prevented.
-* Account balances are correctly maintained.
+* UI tests were performed manually.
+* Automated browser testing was not implemented.
+* Load and performance testing were not performed.
+* Testing focused on functional requirements and business rule validation.
 
 ---
 
-### Transaction Tests
+## Conclusion
 
-Transaction tests verify:
-
-* Deposits increase account balances.
-* Withdrawals decrease account balances.
-* Invalid transaction amounts are rejected.
-* Debit and credit transactions behave correctly.
-* Transaction records are successfully stored.
-
----
-
-### Sport Bet Tests
-
-Sport betting tests verify:
-
-* Bets are successfully created.
-* Accounts have sufficient balance.
-* Invalid selections are rejected.
-* Stake values are validated.
-* Debit transactions are generated when a bet is placed.
-* Account balances are updated after betting.
-
----
-
-### Lotto Bet Tests
-
-Lotto testing verifies:
-
-* Lotto selections are accepted.
-* Bets are created successfully.
-* Stake validation is enforced.
-* Financial transactions are generated correctly.
-
----
-
-## Manual Testing
-
-In addition to automated unit tests, the application was manually tested through the user interface.
-
-The following workflows were verified:
-
-* Creating users
-* Managing accounts
-* Recording transactions
-* Placing sport bets
-* Placing lotto bets
-* Resolving bets
-* Navigation between pages
-* Validation messages
-* Error handling
-
----
-
-## Example Manual Test Cases
-
-| Test Case            | Expected Result                 | Status |
-| -------------------- | ------------------------------- | ------ |
-| Create User          | User created successfully       | Passed |
-| Create Account       | Account linked to user          | Passed |
-| Deposit Funds        | Account balance increases       | Passed |
-| Withdraw Funds       | Account balance decreases       | Passed |
-| Place Sport Bet      | Bet created and balance updated | Passed |
-| Place Lotto Bet      | Bet stored successfully         | Passed |
-| Resolve Winning Bet  | Payout transaction created      | Passed |
-| Resolve Losing Bet   | No payout generated             | Passed |
-| Invalid Stake        | Validation message displayed    | Passed |
-| Insufficient Balance | Bet rejected                    | Passed |
-
----
-
-## Test Results
-
-The implemented tests demonstrate that the application's business logic behaves as expected under normal operating conditions.
-
-Testing confirms:
-
-* Business rules are enforced.
-* Financial calculations remain consistent.
-* Invalid operations are prevented.
-* Service-layer methods return the expected results.
-* Changes to business logic can be verified without relying on the user interface.
-
----
-
-## Screenshots
-
-Screenshots of successful test execution may be included to demonstrate the passing test suite.
-
-Suggested screenshots include:
-
-* Visual Studio Test Explorer
-* Successful test execution summary
-* Example passing unit tests
-
----
-
-## Limitations
-
-The current testing implementation focuses primarily on unit testing.
-
-The following areas could be expanded in future versions:
-
-* Integration testing
-* End-to-end UI testing
-* Performance testing
-* Load testing
-* Security testing
-
----
-
-## Summary
-
-The testing strategy focuses on validating the application's business logic through unit tests while supplementing these tests with manual verification of key user workflows. This approach provides confidence that the system satisfies the functional requirements while remaining maintainable and suitable for future development.
+Testing confirmed that the application's core business logic and user workflows function as expected. Automated unit tests verify the service layer, while manual end-to-end testing demonstrates that the integrated MVC application operates correctly.
