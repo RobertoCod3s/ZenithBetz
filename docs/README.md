@@ -2,9 +2,7 @@
 
 ## Project Overview
 
-ZenithBetz is an ASP.NET Core MVC sports betting management system developed as a demonstration of modern web application design using the Model-View-Controller (MVC) architectural pattern. The application allows users to manage betting accounts, financial transactions, sporting events, and bets while enforcing business rules through a dedicated service layer.
-
-The project emphasises clean architecture by separating presentation logic, business logic, and data access into distinct layers. Financial operations such as deposits, withdrawals, bet placement, and payouts are handled through controlled transaction processing to maintain account integrity.
+ZenithBetz is an ASP.NET Core MVC betting management system developed using the Model-View-Controller (MVC) architectural pattern. The application allows users to manage users, betting accounts, financial transactions, and bets while enforcing business rules through a dedicated service layer.
 
 ---
 
@@ -54,16 +52,8 @@ The application provides functionality for managing both betting operations and 
 * Sports betting
 * Lotto betting
 * Bet settlement
-* Odds snapshot storage
-* Automatic wager deduction
-* Automatic payout processing
+* Automatic stake deduction and payout processing
 
-### Event Management
-
-* Sporting events
-* Markets
-* Selections
-* Event hierarchy management
 
 ---
 
@@ -99,29 +89,6 @@ ZenithBetz
 
 ---
 
-## Database Setup
-
-Update the SQL Server connection string in:
-
-```text
-appsettings.json
-```
-
-Then apply the database migrations.
-
-### Package Manager Console
-
-```powershell
-Update-Database
-```
-
-### .NET CLI
-
-```bash
-dotnet ef database update
-```
-
----
 
 ## Running the Application
 
@@ -143,6 +110,8 @@ Using Visual Studio Test Explorer:
 * Open Test Explorer.
 * Run all tests.
 
+Alternatively:
+
 Using the .NET CLI:
 
 ```bash
@@ -155,7 +124,7 @@ dotnet test
 
 ### Financial Integrity
 
-Account balances are maintained through transaction processing rather than manual editing. Deposits, withdrawals, wagers, and payouts are recorded as financial transactions to provide an auditable history.
+Account balances are maintained through transaction processing rather than manual editing. Deposits, withdrawals, stakes, and payouts are recorded as financial transactions to provide an auditable history.
 
 ### Service Layer Validation
 
@@ -175,10 +144,7 @@ Placing a bet validates the selected account, verifies available funds, records 
 
 Additional documentation is available in the `docs` folder:
 
-* Architecture.md
-* Database.md
-* BusinessRules.md
-* BettingFlow.md
+* Architecture.md (Read on Github to view diagrams)
 * TestingDocumentation.md
 * KnownIssuesAndLimitations.md
 
@@ -191,4 +157,6 @@ Potential enhancements include:
 * Live sports data integration
 * Enhanced reporting dashboards
 * Improved administrative analytics
+* AI Chatbot to interact with system
+* Reinforcement learning to chnage layout of main dashboard to most used features
 * Additional betting markets

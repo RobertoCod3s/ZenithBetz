@@ -2,7 +2,7 @@
 
 ## System Architecture
 
-ZenithBetz follows the **Model-View-Controller (MVC)** architectural pattern with a dedicated **Service Layer** to separate presentation logic, business logic, and data access.
+ZenithBetz follows the **Model-View-Controller (MVC)** architectural pattern with a dedicated **Service Layer** to separate presentation and business logic
 
 Instead of placing business logic inside controllers, controllers delegate operations to services, which enforce business rules and communicate with the database through Entity Framework Core.
 
@@ -120,7 +120,138 @@ The rest of the application interacts with the database through the `Application
 
 ---
 
-## Request Flow
+## Entity Diagrams
+
+Entity diagrams illustrate the database structure used by the application. They show the entities (tables), their attributes (columns), primary keys, foreign keys, and the relationships between entities.
+
+Examples in this project include:
+
+- User → Account
+- Account → Transaction
+- Account → Bet
+- Event → Market
+- Market → Selection
+
+```mermaid
+erDiagram
+
+    USER ||--o{ ACCOUNT : owns
+
+    ACCOUNT_TYPE ||--o{ ACCOUNT : classifies
+
+    CATEGORY ||--o{ ACCOUNT : categorizes
+
+    ACCOUNT ||--o{ BET : places
+
+    ACCOUNT ||--o{ TRANSACTION : records
+
+    EVENT ||--o{ MARKET : has
+
+    MARKET ||--o{ SELECTION : contains
+
+    EVENT ||--o{ BET : bet_placed_on
+
+    SELECTION ||--o{ BET : selected_by
+
+    BET ||--o{ TRANSACTION : generates
+
+    TRANSACTION_TYPE ||--o{ TRANSACTION : defines
+
+    USER {
+        int UserId PK
+        int IdNumber UNIQUE
+        string Title
+        string FirstName
+        string Surname
+        string Email
+        datetime DateCreated
+    }
+
+    ACCOUNT {
+        int AccountId PK
+        string AccountName
+        decimal Balance
+        datetime DateCreated
+        datetime DateClosed
+        bool IsClosed
+        int AccountTypeId FK
+        int CategoryId FK
+        int UserId FK
+    }
+
+    ACCOUNT_TYPE {
+        int Id PK
+        string Name
+    }
+
+    CATEGORY {
+        int Id PK
+        string Name
+    }
+
+    EVENT {
+        int EventId PK
+        string Name
+        string Type
+        datetime EventDate
+    }
+
+    MARKET {
+        int MarketId PK
+        int EventId FK
+        string Name
+    }
+
+    SELECTION {
+        int SelectionId PK
+        int MarketId FK
+        string Name
+        decimal Odds
+    }
+
+    BET {
+        int BetId PK
+        decimal Stake
+        decimal Odds
+        datetime DateCreated
+        datetime DateResolved
+        string Result
+        decimal PayoutAmount
+        int AccountId FK
+        int EventId FK
+        int SelectionId FK
+    }
+
+    TRANSACTION {
+        int TransactionId PK
+        string Number
+        datetime TxnDate
+        datetime CaptureDate
+        decimal Amount
+        int AccountId FK
+        int BetId FK
+        int TxnTypeId FK
+    }
+
+    TRANSACTION_TYPE {
+        int TxnTypeId PK
+        string Name
+    }
+```
+
+---
+
+## Database Views
+
+Database views are reusable SQL queries that combine and present database data in a simplified format and should not be confused with MVC Views used to render web pages.
+
+| View | Purpose |
+|--------|---------|
+| vw_Account_Balance | Provides account balance calculated from all transactions placed in account. |
+| vw_BetView | Provides a consolidated view of bets, events, markets, and selections for reporting and display purposes. |
+
+## Sequence Diagrams
+### Request Flow
 
 The following diagram illustrates how a typical request moves through the system.
 
@@ -141,9 +272,9 @@ Controller-->>User: Razor View / Redirect
 
 ---
 
-## Example: Create Bet Flow
+### General Code Flow
 
-When a user places a sports bet, several components work together to complete the request.
+When a user places a bet, these components work together to complete the request.
 
 ```mermaid
 flowchart TD
@@ -174,105 +305,120 @@ I --> J[Return Success]
 ```
 
 ---
+#### Example: Create Bet Flow
+```mermaid
+sequenceDiagram
 
-## Why Business Logic is Stored in Services
+actor User
 
-Business rules are implemented inside the service layer rather than controllers.
+participant View
+participant BetController
+participant BetService
+participant DbContext
+participant SQL
 
-Examples include:
+User->>View: Select Event
+User->>View: Select Market
+User->>View: Select Selection
+User->>View: Enter Stake
+User->>View: Place Bet
 
-* Balance validation
-* Bet validation
-* Transaction creation
-* Account updates
-* Bet settlement
-* Financial calculations
+View->>BetController: POST CreateBet(dto)
 
-This approach provides several benefits:
+BetController->>BetService: CreateSportBetAsync(dto)
 
-* Prevents duplication across controllers.
-* Keeps controllers focused on HTTP request handling.
-* Allows business rules to be tested independently.
-* Improves maintainability as the application grows.
+BetService->>DbContext: Retrieve Account
+DbContext->>SQL: Query Account
+SQL-->>DbContext: Account
+DbContext-->>BetService: Account
 
----
+BetService->>BetService: Validate Balance
 
-## Why Controllers are Thin
+BetService->>DbContext: Retrieve Selection + Market
+DbContext->>SQL: Query Selection
+SQL-->>DbContext: Selection
+DbContext-->>BetService: Selection
 
-Controllers are responsible only for coordinating requests.
+BetService->>BetService: Derive MarketId
+BetService->>BetService: Derive EventId
 
-A typical controller action:
+BetService->>DbContext: Create Bet
 
-1. Receives user input.
-2. Validates the model.
-3. Calls a service.
-4. Returns a response.
+BetService->>DbContext: Create Debit Transaction
 
-Because controllers avoid implementing business rules directly, they remain easier to read, maintain, and test.
+BetService->>DbContext: Update Account Balance
 
----
+DbContext->>SQL: Save Changes
+SQL-->>DbContext: Success
 
-## Dependency Flow
+DbContext-->>BetService: Success
+BetService-->>BetController: Bet Created
 
-Dependencies move in a single direction throughout the application.
+BetController-->>View: Success Message
+View-->>User: Bet Successfully Created
+```
+
+## Admin User Journey
 
 ```mermaid
-flowchart LR
+   flowchart TD
 
-Controller --> Service
+    A[Admin Opens App]
 
-Service --> DbContext
+    B[Users List Page]
 
-DbContext --> SQLServer[(SQL Server)]
+    A --> B
+
+    B --> C[Search Users]
+    B --> D[Create New User]
+    B --> E[Select User]
+
+    E --> F[User Details Page]
+
+    F --> G[Edit User]
+
+    F --> H[Delete User Attempt]
+
+    H --> I{User Has Accounts?}
+
+    I -->|Yes| J[Error Cannot Delete]
+
+    I -->|No| K[User Deleted]
+
+    F --> L[Create Account]
+
+    F --> M[Select Account]
+
+    M --> N[Account Details Page]
+
+    N --> O[Edit Account]
+
+    O --> P[Save Changes]
+
+    N --> Q[Add Transaction]
+
+    Q --> R[Enter Transaction Details]
+
+    R --> S[Save Transaction]
+
+    N --> T[Edit Transaction]
+
+    T --> U[Update Transaction]
+
+    N --> V[Close Account Attempt]
+
+    V --> W{Balance = 0?}
+
+    W -->|Yes| X[Close Account]
+
+    W -->|No| Y[Error Cannot Close]
+
+    N --> Z[View Bets]
+
+    Z --> AA[Resolve Bet]
+
+    AA -->|Win| AB[Payout Transaction Created]
+
+    AA -->|Loss| AC[No Payout]
+
 ```
-
-This layered dependency structure prevents the presentation layer from directly accessing the database and centralises business logic within the service layer.
-
----
-
-## Dependency Injection
-
-ZenithBetz uses ASP.NET Core's built-in dependency injection container.
-
-Controllers depend on service interfaces rather than concrete implementations.
-
-Typical dependency chain:
-
-```text
-Controller
-      ↓
-IService
-      ↓
-Service Implementation
-      ↓
-ApplicationDbContext
-```
-
-Using interfaces reduces coupling and allows services to be mocked during unit testing.
-
----
-
-## Validation Strategy
-
-Validation is performed at multiple layers:
-
-* Client-side validation provides immediate feedback to users.
-* Model validation checks submitted data.
-* Service-layer validation enforces business rules before changes are committed to the database.
-
-This layered approach helps protect data integrity and ensures that invalid operations cannot bypass business rules.
-
----
-
-## Benefits of the Architecture
-
-The chosen architecture provides several advantages:
-
-* Clear separation of concerns.
-* Reusable business logic.
-* Simplified maintenance.
-* Improved unit testability.
-* Consistent validation across the application.
-* Scalable structure suitable for future enhancements.
-
-Overall, the architecture allows presentation, business logic, and data access to evolve independently while maintaining a clean and organised codebase.
