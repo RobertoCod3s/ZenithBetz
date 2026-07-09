@@ -137,7 +137,14 @@ else if (TempData["SuccessMessage"] != null)
             <div class="mb-3">
                 <label asp-for="Stake" class="form-label"></label>
 
-                <input asp-for="Stake" class="form-control" />
+                <input asp-for="Stake"
+                       class="form-control"
+                       type="number"
+                       step="0.01"
+                       min="0.01"
+                       inputmode="decimal"
+                       placeholder="0,00"
+                       required />
 
                 <span asp-validation-for="Stake" class="text-danger"></span>
             </div>

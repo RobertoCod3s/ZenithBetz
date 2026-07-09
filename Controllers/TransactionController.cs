@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.Identity.Client;
 using Zenith.Enums;
 using Zenith.Models.Dto;
 using Zenith.Services.Interfaces;
@@ -46,19 +47,22 @@ namespace Zenith.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(CreateTxnDto dto)
         {
+            var acc = await _accService.GetUserAccountAsync(dto.AccountId);
             if (!ModelState.IsValid) 
             {
                 TempData["ErrorMessage"] = "Something Went Wrong";
+                ViewBag.Balance = acc.Balance;
                 return View(dto);
             }
-                
+          
+
 
             var result = await _txnService.CreateTransactionAsync(dto);
 
             if (!result.Succeeded)
             {
                 TempData["ErrorMessage"] = result.Errors.First().Description;
-
+                ViewBag.Balance = acc.Balance;
                 return View(dto);
             }
 

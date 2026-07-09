@@ -179,8 +179,17 @@ else if (TempData["SuccessMessage"] != null)
         <h4>Transactions</h4>
     </div>
     <div class="col text-end">
-        <a class="btn btn-outline-primary" asp-controller="Transaction" asp-action="Create" asp-route-accountId="@Model.Account?.AccountId" asp-route-txnType="@TxnType.Deposit">Deposit</a>
-        <a class="btn btn-outline-secondary" asp-controller="Transaction" asp-action="Create" asp-route-accountId="@Model.Account?.AccountId" asp-route-txnType="@TxnType.Withdrawal">Withdrawl</a>
+         @if (Model.Account.IsClosed)
+        {
+            <span style="border: 2px solid red; padding: 2px;">
+                No Transactions Can Be Made On A Closed Account
+            </span>
+        }
+        else
+        {
+            <a class="btn btn-outline-primary" asp-controller="Transaction" asp-action="Create" asp-route-accountId="@Model.Account?.AccountId" asp-route-txnType="@TxnType.Deposit">Deposit</a>
+            <a class="btn btn-outline-secondary" asp-controller="Transaction" asp-action="Create" asp-route-accountId="@Model.Account?.AccountId" asp-route-txnType="@TxnType.Withdrawal">Withdrawl</a>
+        }
     </div>
    
 </div>
@@ -195,7 +204,7 @@ else if (TempData["SuccessMessage"] != null)
                     <th>Type</th>
                     <th>Reference</th>
                     <th>Amount</th>
-                    <th>Date</th>
+                    <th>Capture Date</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -255,9 +264,18 @@ else
     <div class="col">
         <h4>Bets</h4>
     </div>
-    <div class="col">
-        <a class="btn btn-primary" asp-controller="Bet" asp-action="Create" asp-route-accountId="@Model.Account.AccountId" asp-route-betType="Sport">New Sport Bet</a>
-        <a class="btn btn-primary" asp-controller="Bet" asp-action="Create" asp-route-accountId="@Model.Account.AccountId" asp-route-betType="Lotto">New Lotto Bet</a>
+    <div class="col text-end">
+        @if (Model.Account.IsClosed)
+        {
+            <span style="border: 2px solid red; padding: 2px;">
+                 No Bets Can Be Placed On A Closed Account
+            </span>
+        }
+        else
+        {
+            <a class="btn btn-primary" asp-controller="Bet" asp-action="Create" asp-route-accountId="@Model.Account.AccountId" asp-route-betType="Sport">New Sport Bet</a>
+            <a class="btn btn-primary" asp-controller="Bet" asp-action="Create" asp-route-accountId="@Model.Account.AccountId" asp-route-betType="Lotto">New Lotto Bet</a>
+        }
     </div>
 </div>
 

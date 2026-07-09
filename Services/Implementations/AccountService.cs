@@ -14,6 +14,38 @@ namespace Zenith.Services.Implementations
         private readonly IUserService _userService = userService;
         private readonly ApplicationDbContext _context = context;
 
+        public IQueryable<AccountDto> GetAllAccountsInfo(string? search)
+        {
+            var query = _context.Accounts
+                .Select(a => new AccountDto
+                {
+                    UserId = a.UserId,
+                    AccountId = a.AccountId,
+                    AccountNumber = a.AccountNumber,
+                    AccountName = a.AccountName,
+                    AccountType = a.AccountType,
+                    Category = a.Category,
+                    Balance = a.Balance,
+                    IsClosed = a.IsClosed,
+                    DateCreated = a.DateCreated,
+                    DateUpdated = a.DateUpdated,
+                    DateClosed = a.DateClosed,
+                    UserEmail = a.User.Email
+                });
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                search = search.Trim();
+
+                query = query.Where(a =>
+                    a.AccountNumber.Contains(search) ||
+                    a.AccountName.Contains(search) ||
+                    a.Category.Contains(search) ||
+                    a.UserEmail!.Contains(search));
+            }
+
+            return query;
+        }
         public async Task<AccountBalanceView?> GetAccountBalance(int accountId)
         {
             return await _context.AccountBalances

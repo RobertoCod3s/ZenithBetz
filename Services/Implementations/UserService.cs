@@ -224,7 +224,7 @@ namespace Zenith.Services.Implementations
 
         public async Task<IdentityResult> AdminUpdateUserAsync(UserDto editedUser)
         {
-            var appUser = _userManager.Users.FirstOrDefault(u => u.Email == editedUser.Email);
+            var appUser = _userManager.Users.FirstOrDefault(u => u.IDNumber == editedUser.IDNumber);
 
             // Changing user
             appUser.Title = editedUser.Title;

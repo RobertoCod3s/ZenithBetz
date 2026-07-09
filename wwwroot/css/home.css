@@ -1,0 +1,96 @@
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at top right, rgba(201,163,74,.12), transparent 45%), linear-gradient( 180deg, #0A0A0A, #111, #0A0A0A);
+}
+
+    .hero-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient( rgba(255,255,255,.02) 1px, transparent 1px), linear-gradient( 90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+        background-size: 60px 60px;
+        opacity: .3;
+    }
+
+.text-accent {
+    color: var(--color-accent);
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: .55rem 1rem;
+    border-radius: 999px;
+    background: rgba(201,163,74,.08);
+    color: var(--color-accent-light);
+    border: 1px solid rgba(201,163,74,.18);
+    font-size: .85rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.hero-text {
+    max-width: 560px;
+    color: var(--color-text-muted);
+}
+
+.wallet-dashboard {
+    background: var(--color-surface);
+    border: var(--border-thin);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-xl);
+}
+
+.wallet-header {
+    margin-bottom: 2rem;
+}
+
+    .wallet-header small {
+        color: var(--color-accent);
+        letter-spacing: .15em;
+    }
+
+    .wallet-header h2 {
+        margin-top: .5rem;
+    }
+
+.wallet-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: var(--color-surface-alt);
+    border-radius: var(--radius-md);
+    border: var(--border-thin);
+    transition: var(--transition-normal);
+}
+
+    .wallet-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(201,163,74,.35);
+    }
+
+    .wallet-card p {
+        margin: 0;
+        color: var(--color-text-muted);
+        font-size: .85rem;
+    }
+
+.hero-section > * {
+    animation: fadeUp .9s ease forwards;
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}

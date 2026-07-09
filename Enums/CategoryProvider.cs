@@ -16,7 +16,7 @@ namespace Zenith.Enums
             [AccountType.UseCase] = new List<CategoryItem>
             {
                 new CategoryItem { Name = "Soccer", Description = "Funds for sports betting" },
-                new CategoryItem { Name = "Casino", Description = "Casino-based activities" },
+                //new CategoryItem { Name = "Casino", Description = "Casino-based activities" },
                 new CategoryItem { Name = "Lotto", Description = "Lottery entries and tickets" }
             },
 

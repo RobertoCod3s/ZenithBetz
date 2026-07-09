@@ -7,6 +7,7 @@ namespace Zenith.Services.Interfaces
 {
     public interface IAccountService
     {
+
         Task<AccountBalanceView?> GetAccountBalance(int accountId);
         Task<List<AccountDto>> GetUserAccountsListAsync(UserDto? user);
         Task<AccountDto?> GetUserAccountAsync(int accountId);

@@ -35,7 +35,7 @@ namespace Zenith.Controllers
             }
             else
             {
-                _ = usersQuery.OrderByDescending(u => u.DateCreated);
+                usersQuery = usersQuery.OrderByDescending(u => u.DateCreated);
             }
 
             //Pagination functionality
@@ -56,7 +56,7 @@ namespace Zenith.Controllers
             ViewData["Search"] = search ?? ""; //?? means if search is null, pass an empty string, otherwise pass the value of search
             ViewData["TotalUsers"] = await _userService.GetNumUserType("punter").CountAsync();
             ViewData["ActiveUsers"] = await userService.GetActiveUsers().CountAsync();
-            ViewData["Admins"] = usersQuery.Where(u => u.Role == "admin").Count();
+            ViewData["Admins"] = await _userService.GetNumUserType("admin").CountAsync();
 
 
 

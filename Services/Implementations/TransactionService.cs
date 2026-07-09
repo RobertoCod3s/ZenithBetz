@@ -285,7 +285,7 @@ namespace Zenith.Services.Implementations
                         });
                 }
 
-                _context.Transactions.Remove(txn);
+                txn.isDeleted = true; 
 
                 await _context.SaveChangesAsync();
 

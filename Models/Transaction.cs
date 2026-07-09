@@ -35,5 +35,7 @@ namespace Zenith.Models
         public Account? Account { get; set; }
 
         public int? BetId { get; set; }
+
+        public bool isDeleted { get; set; } = false;
     }
 }
