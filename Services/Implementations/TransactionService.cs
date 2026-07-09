@@ -285,7 +285,23 @@ namespace Zenith.Services.Implementations
                         });
                 }
 
-                txn.isDeleted = true; 
+                var acc = await _accService.GetUserAccountAsync(txn.AccountId);
+
+                // Store original values
+                var originalAmount = txn.Amount;
+                var originalDirection = txn.Direction;
+
+                // Undo original transaction effect
+                if (originalDirection == TxnDirection.Credit)
+                {
+                    acc.Balance -= originalAmount;
+                }
+                else
+                {
+                    acc.Balance += originalAmount;
+                }
+
+                txn.isDeleted = true;
 
                 await _context.SaveChangesAsync();
 

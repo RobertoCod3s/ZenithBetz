@@ -136,29 +136,31 @@ erDiagram
 
     USER ||--o{ ACCOUNT : owns
 
-    ACCOUNT_TYPE ||--o{ ACCOUNT : classifies
+    ACCOUNT_TYPE ||--o{ ACCOUNT : defines
 
-    CATEGORY ||--o{ ACCOUNT : categorizes
+    CATEGORY ||--o{ ACCOUNT : categorises
 
     ACCOUNT ||--o{ BET : places
 
-    ACCOUNT ||--o{ TRANSACTION : records
+    ACCOUNT ||--o{ TRANSACTION : has
 
     EVENT ||--o{ MARKET : has
 
     MARKET ||--o{ SELECTION : contains
 
-    EVENT ||--o{ BET : bet_placed_on
+    MARKET ||--o{ BET : includes
 
-    SELECTION ||--o{ BET : selected_by
+    EVENT ||--o{ BET : contains
+
+    SELECTION ||--o{ BET : selected_in
 
     BET ||--o{ TRANSACTION : generates
 
     TRANSACTION_TYPE ||--o{ TRANSACTION : defines
 
     USER {
-        int UserId PK
-        int IdNumber UNIQUE
+        string Id PK
+        string IDNumber UNIQUE
         string Title
         string FirstName
         string Surname
@@ -168,6 +170,7 @@ erDiagram
 
     ACCOUNT {
         int AccountId PK
+        string AccountNumber UNIQUE
         string AccountName
         decimal Balance
         datetime DateCreated
@@ -175,7 +178,7 @@ erDiagram
         bool IsClosed
         int AccountTypeId FK
         int CategoryId FK
-        int UserId FK
+        string UserId FK
     }
 
     ACCOUNT_TYPE {
@@ -218,13 +221,14 @@ erDiagram
         decimal PayoutAmount
         int AccountId FK
         int EventId FK
+        int MarketId FK
         int SelectionId FK
     }
 
     TRANSACTION {
         int TransactionId PK
-        string Number
-        datetime TxnDate
+        string TransactionNumber
+        datetime TransactionDate
         datetime CaptureDate
         decimal Amount
         int AccountId FK
@@ -237,7 +241,6 @@ erDiagram
         string Name
     }
 ```
-
 ---
 
 ## Database Views
