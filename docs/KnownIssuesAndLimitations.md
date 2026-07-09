@@ -1,197 +1,127 @@
-# ZenithBetz
+# Known Issues and Limitations
 
-## Project Overview
+## Overview
 
-ZenithBetz is an ASP.NET Core MVC sports betting management system developed as a demonstration of modern web application design using the Model-View-Controller (MVC) architectural pattern. The application allows users to manage betting accounts, financial transactions, sporting events, and bets while enforcing business rules through a dedicated service layer.
-
-The project emphasises clean architecture by separating presentation logic, business logic, and data access into distinct layers. Financial operations such as deposits, withdrawals, bet placement, and payouts are handled through controlled transaction processing to maintain account integrity.
+ZenithBetz has been developed to meet the functional requirements of the project while demonstrating sound software engineering principles. Although the core functionality has been implemented, several limitations and opportunities for future enhancement have been identified.
 
 ---
 
-## Technology Stack
+## Current Limitations
 
-| Technology            | Purpose                            |
-| --------------------- | ---------------------------------- |
-| ASP.NET Core MVC      | Web application framework          |
-| C#                    | Application programming language   |
-| Entity Framework Core | Object Relational Mapping (ORM)    |
-| SQL Server            | Relational database                |
-| ASP.NET Identity      | Authentication and user management |
-| Bootstrap 5           | Responsive user interface          |
-| xUnit                 | Unit testing framework             |
-| Moq                   | Mocking framework for unit tests   |
-| FluentAssertions      | Readable test assertions           |
+### Manual Event Management
+
+Sporting events, markets, and selections are managed manually within the application. The system does not currently integrate with external sports data providers to retrieve live fixtures, odds, or results.
 
 ---
 
-## Project Features
+### No Live Odds Updates
 
-The application provides functionality for managing both betting operations and financial records.
-
-### User Management
-
-* Create and manage users
-* Search and filter users
-* Role-based access
-* User profile management
-
-### Account Management
-
-* Multiple accounts per user
-* Automatic account number generation
-* Account balance tracking
-* Account status management
-
-### Transaction Management
-
-* Deposit and withdrawal processing
-* Automatic balance updates
-* Transaction history
-* Debit and credit support
-
-### Betting System
-
-* Sports betting
-* Lotto betting
-* Bet settlement
-* Odds snapshot storage
-* Automatic wager deduction
-* Automatic payout processing
-
-### Event Management
-
-* Sporting events
-* Markets
-* Selections
-* Event hierarchy management
+Odds are stored when a bet is placed and remain unchanged for that bet. The application does not support real-time odds updates or dynamic pricing.
 
 ---
 
-## Navigation Structure
+### Limited Reporting
 
-The application consists of the following primary sections:
+The application provides operational functionality for managing users, accounts, transactions, and bets, but it does not include advanced reporting or analytical dashboards.
 
-* Home
-* Users
-* Accounts
-* Transactions
-* Bets
-* About
-* Contact
+Potential future reports include:
 
----
-
-## Project Structure
-
-```text
-ZenithBetz
-│
-├── Controllers
-├── Services
-│   ├── Interfaces
-│   └── Implementations
-├── Models
-│   ├── DTOs
-│   └── ViewModels
-├── Data
-├── Views
-├── wwwroot
-├── Tests
-└── Migrations
-```
+* Betting performance
+* Account summaries
+* Revenue analysis
+* Customer activity reports
 
 ---
 
-## Database Setup
+### Single Application Deployment
 
-Update the SQL Server connection string in:
-
-```text
-appsettings.json
-```
-
-Then apply the database migrations.
-
-### Package Manager Console
-
-```powershell
-Update-Database
-```
-
-### .NET CLI
-
-```bash
-dotnet ef database update
-```
+The system is designed as a single ASP.NET Core MVC application. It is not distributed across multiple services or designed for horizontal scaling.
 
 ---
 
-## Running the Application
+### Basic Search and Filtering
 
-1. Clone the repository.
-2. Open the solution in Visual Studio.
-3. Restore NuGet packages.
-4. Configure the SQL Server connection string.
-5. Apply the Entity Framework Core migrations.
-6. Run the application.
-7. Navigate to the home page using the generated local URL.
+Search and filtering functionality is limited to the requirements of the project. More advanced searching, sorting, and filtering capabilities could improve usability for larger datasets.
 
 ---
 
-## Running Unit Tests
+### Limited Notification Features
 
-Using Visual Studio Test Explorer:
+The application does not currently provide notifications such as:
 
-* Build the solution.
-* Open Test Explorer.
-* Run all tests.
-
-Using the .NET CLI:
-
-```bash
-dotnet test
-```
+* Email confirmations
+* SMS notifications
+* In-application alerts
+* Push notifications
 
 ---
 
-## Key Business Features
+### Security Enhancements
 
-### Financial Integrity
+While the application uses ASP.NET Identity for authentication and authorisation, additional security features could be implemented, including:
 
-Account balances are maintained through transaction processing rather than manual editing. Deposits, withdrawals, wagers, and payouts are recorded as financial transactions to provide an auditable history.
-
-### Service Layer Validation
-
-Business rules are implemented within the service layer, ensuring that validation remains consistent regardless of where the operation is initiated.
-
-### MVC Separation
-
-Controllers handle HTTP requests and responses, services implement business logic, Entity Framework Core manages persistence, and Razor Views provide the presentation layer.
-
-### Betting Workflow
-
-Placing a bet validates the selected account, verifies available funds, records the bet, creates the corresponding financial transaction, and updates the account balance.
+* Two-factor authentication (2FA)
+* Audit logging
+* Account lockout reporting
+* Enhanced password policies
 
 ---
 
-## Documentation
+### File Management
 
-Additional documentation is available in the `docs` folder:
-
-* Architecture.md
-* Database.md
-* BusinessRules.md
-* BettingFlow.md
-* TestingDocumentation.md
-* KnownIssuesAndLimitations.md
+The system does not currently support file uploads or document management for user verification or account administration.
 
 ---
 
-## Future Improvements
+## Technical Limitations
 
-Potential enhancements include:
+### No External API Integration
+
+The application currently operates independently and does not integrate with external services such as:
+
+* Sports data providers
+* Payment gateways
+* Notification services
+* Third-party authentication providers
+
+---
+
+### Limited Performance Optimisation
+
+The project focuses on correctness, maintainability, and clean architecture. Additional performance optimisations that could be considered include:
+
+* Additional database indexes
+* Query optimisation
+* Response caching
+* Asynchronous background processing
+
+---
+
+### Logging and Monitoring
+
+Basic error handling is implemented; however, production-grade monitoring and structured logging solutions have not been fully integrated.
+
+Future improvements could include centralised logging and application monitoring.
+
+---
+
+## Future Enhancements
+
+Possible future improvements include:
 
 * Live sports data integration
-* Enhanced reporting dashboards
-* Improved administrative analytics
+* Real-time odds updates
+* Automated bet settlement
+* Advanced reporting dashboards
+* Enhanced search and filtering
+* User notifications
 * Additional betting markets
+* Administrative analytics
+* Mobile-responsive enhancements
+* Performance optimisation through additional indexing and caching
+
+---
+
+## Conclusion
+
+ZenithBetz successfully demonstrates the principles of an ASP.NET Core MVC application with a layered architecture, service-based business logic, and Entity Framework Core persistence. The identified limitations do not affect the core functionality required by the project but highlight areas that could be expanded in a production environment.

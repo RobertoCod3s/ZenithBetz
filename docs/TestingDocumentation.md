@@ -1,152 +1,51 @@
-# ZenithBetz
+# Testing Documentation
 
-## Project Overview
+## Overview
 
-ZenithBetz is an ASP.NET Core MVC sports betting management system developed as a demonstration of modern web application design using the Model-View-Controller (MVC) architectural pattern. The application allows users to manage betting accounts, financial transactions, sporting events, and bets while enforcing business rules through a dedicated service layer.
+Testing was performed to verify that the application's core business logic behaves correctly under both valid and invalid conditions. The primary focus of testing was the service layer, where business rules such as account validation, transaction processing, and bet placement are implemented.
 
-The project emphasises clean architecture by separating presentation logic, business logic, and data access into distinct layers. Financial operations such as deposits, withdrawals, bet placement, and payouts are handled through controlled transaction processing to maintain account integrity.
-
----
-
-## Technology Stack
-
-| Technology            | Purpose                            |
-| --------------------- | ---------------------------------- |
-| ASP.NET Core MVC      | Web application framework          |
-| C#                    | Application programming language   |
-| Entity Framework Core | Object Relational Mapping (ORM)    |
-| SQL Server            | Relational database                |
-| ASP.NET Identity      | Authentication and user management |
-| Bootstrap 5           | Responsive user interface          |
-| xUnit                 | Unit testing framework             |
-| Moq                   | Mocking framework for unit tests   |
-| FluentAssertions      | Readable test assertions           |
+The tests ensure that business logic can be verified independently of the user interface, improving confidence in the correctness and maintainability of the application.
 
 ---
 
-## Project Features
+## Testing Environment
 
-The application provides functionality for managing both betting operations and financial records.
-
-### User Management
-
-* Create and manage users
-* Search and filter users
-* Role-based access
-* User profile management
-
-### Account Management
-
-* Multiple accounts per user
-* Automatic account number generation
-* Account balance tracking
-* Account status management
-
-### Transaction Management
-
-* Deposit and withdrawal processing
-* Automatic balance updates
-* Transaction history
-* Debit and credit support
-
-### Betting System
-
-* Sports betting
-* Lotto betting
-* Bet settlement
-* Odds snapshot storage
-* Automatic wager deduction
-* Automatic payout processing
-
-### Event Management
-
-* Sporting events
-* Markets
-* Selections
-* Event hierarchy management
+| Component               | Technology         |
+| ----------------------- | ------------------ |
+| Testing Framework       | xUnit              |
+| Mocking Framework       | Moq                |
+| Assertions              | FluentAssertions   |
+| Language                | C#                 |
+| Development Environment | Visual Studio 2022 |
 
 ---
 
-## Navigation Structure
+## Test Strategy
 
-The application consists of the following primary sections:
+The application primarily uses **unit testing** to verify business logic.
 
-* Home
-* Users
-* Accounts
-* Transactions
-* Bets
-* About
-* Contact
+Dependencies such as repositories and services are mocked where appropriate to isolate the component under test.
 
----
+The testing approach focuses on:
 
-## Project Structure
-
-```text
-ZenithBetz
-│
-├── Controllers
-├── Services
-│   ├── Interfaces
-│   └── Implementations
-├── Models
-│   ├── DTOs
-│   └── ViewModels
-├── Data
-├── Views
-├── wwwroot
-├── Tests
-└── Migrations
-```
+* Validating business rules
+* Verifying expected outputs
+* Preventing regression
+* Handling invalid input
+* Ensuring financial calculations remain accurate
 
 ---
 
-## Database Setup
+## Running the Tests
 
-Update the SQL Server connection string in:
+### Using Visual Studio
 
-```text
-appsettings.json
-```
+1. Open the solution.
+2. Build the project.
+3. Open **Test Explorer**.
+4. Select **Run All Tests**.
 
-Then apply the database migrations.
-
-### Package Manager Console
-
-```powershell
-Update-Database
-```
-
-### .NET CLI
-
-```bash
-dotnet ef database update
-```
-
----
-
-## Running the Application
-
-1. Clone the repository.
-2. Open the solution in Visual Studio.
-3. Restore NuGet packages.
-4. Configure the SQL Server connection string.
-5. Apply the Entity Framework Core migrations.
-6. Run the application.
-7. Navigate to the home page using the generated local URL.
-
----
-
-## Running Unit Tests
-
-Using Visual Studio Test Explorer:
-
-* Build the solution.
-* Open Test Explorer.
-* Run all tests.
-
-Using the .NET CLI:
+### Using the .NET CLI
 
 ```bash
 dotnet test
@@ -154,44 +53,160 @@ dotnet test
 
 ---
 
-## Key Business Features
+## Test Data
 
-### Financial Integrity
+The tests use controlled test data to simulate application behaviour.
 
-Account balances are maintained through transaction processing rather than manual editing. Deposits, withdrawals, wagers, and payouts are recorded as financial transactions to provide an auditable history.
+Typical test data includes:
 
-### Service Layer Validation
+* Valid and invalid users
+* Multiple betting accounts
+* Deposit and withdrawal transactions
+* Sport betting scenarios
+* Lotto betting scenarios
+* Bets with sufficient and insufficient balances
 
-Business rules are implemented within the service layer, ensuring that validation remains consistent regardless of where the operation is initiated.
-
-### MVC Separation
-
-Controllers handle HTTP requests and responses, services implement business logic, Entity Framework Core manages persistence, and Razor Views provide the presentation layer.
-
-### Betting Workflow
-
-Placing a bet validates the selected account, verifies available funds, records the bet, creates the corresponding financial transaction, and updates the account balance.
+Using predictable test data ensures that test results remain repeatable.
 
 ---
 
-## Documentation
+## Test Categories
 
-Additional documentation is available in the `docs` folder:
+### User Tests
 
-* Architecture.md
-* Database.md
-* BusinessRules.md
-* BettingFlow.md
-* TestingDocumentation.md
-* KnownIssuesAndLimitations.md
+The following functionality is verified:
+
+* Creating a user
+* Preventing duplicate users
+* Retrieving user information
+* Updating user details
+* Validation of required fields
 
 ---
 
-## Future Improvements
+### Account Tests
 
-Potential enhancements include:
+Testing verifies that:
 
-* Live sports data integration
-* Enhanced reporting dashboards
-* Improved administrative analytics
-* Additional betting markets
+* Accounts are created successfully.
+* Unique account numbers are generated.
+* Accounts are linked to the correct user.
+* Invalid account creation is prevented.
+* Account balances are correctly maintained.
+
+---
+
+### Transaction Tests
+
+Transaction tests verify:
+
+* Deposits increase account balances.
+* Withdrawals decrease account balances.
+* Invalid transaction amounts are rejected.
+* Debit and credit transactions behave correctly.
+* Transaction records are successfully stored.
+
+---
+
+### Sport Bet Tests
+
+Sport betting tests verify:
+
+* Bets are successfully created.
+* Accounts have sufficient balance.
+* Invalid selections are rejected.
+* Stake values are validated.
+* Debit transactions are generated when a bet is placed.
+* Account balances are updated after betting.
+
+---
+
+### Lotto Bet Tests
+
+Lotto testing verifies:
+
+* Lotto selections are accepted.
+* Bets are created successfully.
+* Stake validation is enforced.
+* Financial transactions are generated correctly.
+
+---
+
+## Manual Testing
+
+In addition to automated unit tests, the application was manually tested through the user interface.
+
+The following workflows were verified:
+
+* Creating users
+* Managing accounts
+* Recording transactions
+* Placing sport bets
+* Placing lotto bets
+* Resolving bets
+* Navigation between pages
+* Validation messages
+* Error handling
+
+---
+
+## Example Manual Test Cases
+
+| Test Case            | Expected Result                 | Status |
+| -------------------- | ------------------------------- | ------ |
+| Create User          | User created successfully       | Passed |
+| Create Account       | Account linked to user          | Passed |
+| Deposit Funds        | Account balance increases       | Passed |
+| Withdraw Funds       | Account balance decreases       | Passed |
+| Place Sport Bet      | Bet created and balance updated | Passed |
+| Place Lotto Bet      | Bet stored successfully         | Passed |
+| Resolve Winning Bet  | Payout transaction created      | Passed |
+| Resolve Losing Bet   | No payout generated             | Passed |
+| Invalid Stake        | Validation message displayed    | Passed |
+| Insufficient Balance | Bet rejected                    | Passed |
+
+---
+
+## Test Results
+
+The implemented tests demonstrate that the application's business logic behaves as expected under normal operating conditions.
+
+Testing confirms:
+
+* Business rules are enforced.
+* Financial calculations remain consistent.
+* Invalid operations are prevented.
+* Service-layer methods return the expected results.
+* Changes to business logic can be verified without relying on the user interface.
+
+---
+
+## Screenshots
+
+Screenshots of successful test execution may be included to demonstrate the passing test suite.
+
+Suggested screenshots include:
+
+* Visual Studio Test Explorer
+* Successful test execution summary
+* Example passing unit tests
+
+---
+
+## Limitations
+
+The current testing implementation focuses primarily on unit testing.
+
+The following areas could be expanded in future versions:
+
+* Integration testing
+* End-to-end UI testing
+* Performance testing
+* Load testing
+* Security testing
+
+---
+
+## Summary
+
+The testing strategy focuses on validating the application's business logic through unit tests while supplementing these tests with manual verification of key user workflows. This approach provides confidence that the system satisfies the functional requirements while remaining maintainable and suitable for future development.
