@@ -1,190 +1,174 @@
-﻿@{
+﻿
+@{
     ViewData["Title"] = "Zenith";
 }
 
-<main>
+<main class="hero-page">
+
+    <!-- ========================================= -->
+    <!-- HERO -->
+    <!-- ========================================= -->
 
     <section class="hero-section">
 
-        <div class="container">
+        <!-- Background -->
+        <div class="hero-background">
 
-            <div class="row align-items-center min-vh-100">
+            <div class="hero-glow hero-glow-primary"></div>
+            <div class="hero-glow hero-glow-secondary"></div>
+            <div class="hero-grid"></div>
 
+            <!-- Massive Background Text -->
+            <div class="hero-watermark">
+                ZENITH
+            </div>
+
+        </div>
+
+        <div class="container-zenith">
+
+            <div class="hero-layout">
+
+                <!-- ========================================= -->
                 <!-- LEFT -->
-                <div class="col-lg-6">
+                <!-- ========================================= -->
 
-                    <span class="hero-badge">
-                        Premium Sports Betting Platform
+                <div class="hero-content">
+
+                    <span class="hero-eyebrow">
+                        INDUSTRIAL LUXURY BETTING PLATFORM
                     </span>
 
-                    <h1 class="display-xl mt-4">
+                    <h1 class="hero-title">
 
-                        Predict with
+                        Betting.
 
-                        <span class="text-accent">
-                            Confidence.
-                        </span>
+                        <br />
+
+                        <span>Reimagined.</span>
 
                     </h1>
 
-                    <p class="body-lg mt-4 hero-text">
+                    <p class="hero-description">
 
-                        Zenith combines premium sports betting with intelligent bankroll
-                        management.
+                        Zenith combines premium design, complete financial
+                        transparency and intelligent account management into
+                        one powerful betting platform.
 
-                        Create dedicated betting wallets for different sports,
-                        strategies and goals while enjoying a fast, secure and
-                        beautifully designed betting experience.
+                        Built for people who demand precision—not distractions.
 
                     </p>
 
-                    <div class="d-flex gap-3 mt-5">
+                    <!-- Hero Highlights -->
 
-                        <a class="btn-zenith btn-lg"
-                           asp-controller="Bet"
-                           asp-action="Create">
+                    <div class="hero-highlights">
 
-                            Explore Betting
+                        <div class="highlight-item">
 
-                        </a>
+                            <span class="highlight-icon">●</span>
 
-                        <a class="btn-outline-zenith btn-lg"
-                           asp-controller="Home"
-                           asp-action="About">
+                            <span>
+                                Complete Account Management
+                            </span>
 
-                            Learn More
+                        </div>
+
+                        <div class="highlight-item">
+
+                            <span class="highlight-icon">●</span>
+
+                            <span>
+                                Transparent Transactions
+                            </span>
+
+                        </div>
+
+                        <div class="highlight-item">
+
+                            <span class="highlight-icon">●</span>
+
+                            <span>
+                                Real-Time Betting Insights
+                            </span>
+
+                        </div>
+
+                        <div class="highlight-item">
+
+                            <span class="highlight-icon">●</span>
+
+                            <span>
+                                Responsible Betting Experience
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+
+                    <div class="hero-actions">
+                        
+
+                        <a asp-controller="Home"
+                           asp-action="AboutUs"
+                           class="btn-glass btn-lg">
+
+                            Explore Zenith
 
                         </a>
 
                     </div>
 
+                    <!-- Bottom Stats -->
+
+                    <div class="hero-stats">
+
+                        <div class="stat">
+
+                            <h2>24K+</h2>
+
+                            <span>Registered Users</span>
+
+                        </div>
+
+                        <div class="stat">
+
+                            <h2>R2.4M+</h2>
+
+                            <span>Total Winnings Paid</span>
+
+                        </div>
+
+                        <div class="stat">
+
+                            <h2>99.9%</h2>
+
+                            <span>Platform Availability</span>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
+                <!-- ========================================= -->
                 <!-- RIGHT -->
+                <!-- ========================================= -->
 
-                <div class="col-lg-6">
+                <div class="hero-visual">
 
-                    <div class="wallet-dashboard">
+                    <div class="video-frame">
 
-                        <div class="wallet-header">
+                        <video autoplay
+                               muted
+                               loop
+                               playsinline>
 
-                            <small>
+                            <source src="~/videos/zenith.mp4"
+                                    type="video/mp4">
 
-                                GENERAL WALLET
-
-                            </small>
-
-                            <h2>
-
-                                R 2 500.00
-
-                            </h2>
-
-                        </div>
-
-                        <div class="wallet-card">
-
-                            <div>
-
-                                <strong>
-
-                                    Soccer Wallet
-
-                                </strong>
-
-                                <p>
-
-                                    Premier League
-
-                                </p>
-
-                            </div>
-
-                            <span>
-
-                                R1 250
-
-                            </span>
-
-                        </div>
-
-                        <div class="wallet-card">
-
-                            <div>
-
-                                <strong>
-
-                                    Lotto Wallet
-
-                                </strong>
-
-                                <p>
-
-                                    Weekly Draw
-
-                                </p>
-
-                            </div>
-
-                            <span>
-
-                                R500
-
-                            </span>
-
-                        </div>
-
-                        <div class="wallet-card">
-
-                            <div>
-
-                                <strong>
-
-                                    Kelly Criterion
-
-                                </strong>
-
-                                <p>
-
-                                    Mathematical Strategy
-
-                                </p>
-
-                            </div>
-
-                            <span>
-
-                                R800
-
-                            </span>
-
-                        </div>
-
-                        <div class="wallet-card">
-
-                            <div>
-
-                                <strong>
-
-                                    Martingale
-
-                                </strong>
-
-                                <p>
-
-                                    Progressive Strategy
-
-                                </p>
-
-                            </div>
-
-                            <span>
-
-                                R450
-
-                            </span>
-
-                        </div>
+                        </video>
 
                     </div>
 

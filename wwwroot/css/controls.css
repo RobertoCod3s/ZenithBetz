@@ -76,14 +76,20 @@ BUTTON BASE
 /*EDIT BUTTON*/
 
 .btn-edit {
-    background: #243447;
-    color: #DDE7F3;
-    border: 1px solid #3D5873;
+    background: transparent;
+    color: #8EC5FF;
+    border: 1px solid #4F8CC9;
+    padding: .6rem 1.1rem;
+    border-radius: 999px;
+    transition: all .25s ease;
 }
 
     .btn-edit:hover {
-        background: #31475D;
+        background: #4F8CC9;
+        color: #fff;
+        border-color: #4F8CC9;
         transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(79,140,201,.28);
     }
 
 /*SEARCH BUTTON*/
@@ -98,6 +104,64 @@ BUTTON BASE
         background: #383838;
     }
 
+/*Deposit, Withdrawl, NewBet Buttons*/
+.btn-deposit {
+    background: rgba(45,143,90,.12);
+    color: var(--color-success-light);
+    border: 1px solid rgba(45,143,90,.35);
+}
+
+    .btn-deposit:hover {
+        background: rgba(45,143,90,.22);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(45,143,90,.25);
+    }
+
+.btn-withdraw {
+    background: rgba(216,154,29,.12);
+    color: var(--color-warning-light);
+    border: 1px solid rgba(216,154,29,.35);
+}
+
+    .btn-withdraw:hover {
+        background: rgba(216,154,29,.22);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(216,154,29,.25);
+    }
+
+
+
+.btn-sport {
+    background: linear-gradient( 135deg, rgba(193,18,31,.95), rgba(143,14,24,.95) );
+    color: white;
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 10px 28px rgba(193,18,31,.28);
+}
+
+    .btn-sport:hover {
+        background: linear-gradient( 135deg, var(--color-primary-light), var(--color-primary) );
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 16px 40px rgba(193,18,31,.38);
+    }
+
+
+.btn-lotto {
+    background: linear-gradient( 135deg, rgba(201,163,74,.95), rgba(157,118,37,.95) );
+    color: #161616;
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 10px 28px rgba(201,163,74,.30);
+}
+
+    .btn-lotto:hover {
+        background: linear-gradient( 135deg, var(--color-accent-light), var(--color-accent) );
+        color: #111;
+        transform: translateY(-2px);
+        box-shadow: 0 16px 40px rgba(201,163,74,.40);
+    }
+
 
 .btn-dark {
     background: var(--color-surface);
@@ -110,15 +174,21 @@ BUTTON BASE
     }
 
 .btn-danger-soft {
-    background: rgba(134,0,31,.12);
-    color: #ffb5c4;
-    border: 1px solid rgba(134,0,31,.3);
+    background: transparent;
+    color: #FFB5C4;
+    border: 1px solid #C1121F;
+    padding: .6rem 1.1rem;
+    border-radius: 999px;
+    transition: all .25s ease;
 }
 
     .btn-danger-soft:hover {
-        background: rgba(134,0,31,.22);
+        background: #C1121F;
+        color: #fff;
+        border-color: #C1121F;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(193,18,31,.30);
     }
-
 .btn-icon {
     width: 44px;
     height: 44px;
@@ -146,7 +216,49 @@ BUTTON BASE
 }
 
 
+/*==================================================
+    BET RESULT BADGES
+==================================================*/
 
+.badge-win {
+    background: rgba(45,143,90,.18);
+    color: var(--color-success-light);
+    border: 1px solid rgba(45,143,90,.35);
+}
+
+.badge-loss {
+    background: rgba(180,35,60,.18);
+    color: var(--color-danger-light);
+    border: 1px solid rgba(180,35,60,.35);
+}
+
+.badge-draw {
+    background: rgba(53,92,125,.18);
+    color: var(--color-info-light);
+    border: 1px solid rgba(53,92,125,.35);
+}
+
+.badge-pending {
+    background: rgba(216,154,29,.18);
+    color: var(--color-warning-light);
+    border: 1px solid rgba(216,154,29,.35);
+}
+
+/* Shared styling */
+
+.badge-win,
+.badge-loss,
+.badge-draw,
+.badge-pending {
+    padding: .45rem .9rem;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    min-width: 90px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
 
 .badge-zenith {
     display: inline-flex;

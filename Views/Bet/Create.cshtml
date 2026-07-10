@@ -6,20 +6,7 @@
 }
 
 <!-- ALERTS -->
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger alert-dismissible fade show">
-        <strong>@TempData["ErrorMessage"]</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
-else if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success alert-dismissible fade show">
-        <strong>@TempData["SuccessMessage"]</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
+<partial name="_Alerts" />
 
 <h4>
     @(isSport ? "Create Sport Bet" : isLotto? "Create Lotto Bet" : "Create Bet")
@@ -28,7 +15,7 @@ else if (TempData["SuccessMessage"] != null)
 <hr />
 
 <div class="row">
-    <div class="col-md-6 border rounded p-3">
+    <div class="glass-panel glass-large col-md-6 border rounded p-3">
 
         <form asp-action="Create" method="post">
             @Html.AntiForgeryToken()
@@ -148,14 +135,17 @@ else if (TempData["SuccessMessage"] != null)
 
                 <span asp-validation-for="Stake" class="text-danger"></span>
             </div>
+            <!-- Buttons -->
+            <div class="d-flex justify-content-end gap-2 border-top pt-3">
 
-            <button type="submit" class="btn btn-primary">
-                Place Bet
-            </button>
+                <button type="submit" class="btn btn-zenith">
+                    Place Bet
+                </button>
 
-            <a asp-controller="Accounts" asp-action="Details" asp-route-accountId="@Model.AccountId" class="btn btn-secondary">
-                Cancel
-            </a>
+                <a asp-controller="Accounts" asp-action="Details" asp-route-accountId="@Model.AccountId" class="btn btn-outline-zenith">
+                    Cancel
+                </a>
+            </div>
 
         </form>
     </div>

@@ -1,53 +1,146 @@
 ﻿@model EditBetDto
+<partial name="_Alerts" />
+<div class="row justify-content-center">
 
-<h2>Edit Bet</h2>
+    <div class="col-lg-8">
 
-<hr />
+        <div class="glass-panel glass-large">
 
-<form asp-action="Edit" method="post">
+            <!-- Hero -->
+            <div class="detail-hero">
 
-    @Html.AntiForgeryToken()
+                <h2 class="mb-1">
+                    <i class="bi bi-controller me-2"></i>
+                    Edit Bet
+                </h2>
 
-    <input asp-for="Id" type="hidden" />
-    <input asp-for="AccountId" type="hidden" />
+                <p class="text-muted mb-0">
+                    Update your stake before the event begins.
+                </p>
 
-    <div class="mb-3">
-        <label class="form-label">Event</label>
-        <input class="form-control" value="@Model.EventName" readonly />
+            </div>
+
+            <form asp-action="Edit"
+                  method="post"
+                  class="glass-form">
+
+                @Html.AntiForgeryToken()
+
+                <input asp-for="Id" type="hidden" />
+                <input asp-for="AccountId" type="hidden" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-4">
+                </div>
+
+                <!-- Bet Information -->
+
+                <div class="glass-panel mb-4">
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+
+                            <small class="text-muted d-block">
+                                Event
+                            </small>
+
+                            <h5>
+                                <i class="bi bi-calendar-event me-2"></i>
+                                @Model.EventName
+                            </h5>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <small class="text-muted d-block">
+                                Market
+                            </small>
+
+                            <h5>
+                                <i class="bi bi-bar-chart me-2"></i>
+                                @Model.MarketName
+                            </h5>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <small class="text-muted d-block">
+                                Selection
+                            </small>
+
+                            <h5>
+                                <i class="bi bi-check2-circle me-2"></i>
+                                @Model.SelectionName
+                            </h5>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <small class="text-muted d-block">
+                                Odds
+                            </small>
+
+                            <h4 class="text-warning mb-0">
+                                @Model.Odds
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Editable Section -->
+
+                <div class="glass-panel">
+
+                    <label asp-for="Stake"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="Stake"
+                           class="form-control form-control-lg" />
+
+                    <span asp-validation-for="Stake"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a 
+                        asp-action="Details"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-outline-zenith">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Cancel
+
+                    </a>
+
+                    <button class="btn btn-edit">
+
+                        <i class="bi bi-floppy me-2"></i>
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
     </div>
 
-    <div class="mb-3">
-        <label class="form-label">Market</label>
-        <input class="form-control" value="@Model.MarketName" readonly />
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label">Selection</label>
-        <input class="form-control" value="@Model.SelectionName" readonly />
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Stake"></label>
-        <input asp-for="Stake" class="form-control" />
-        <span asp-validation-for="Stake" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label">Odds</label>
-        <input class="form-control" value="@Model.Odds" readonly />
-    </div>
-
-    <button class="btn btn-primary">
-        Save
-    </button>
-
-    <a asp-action="Details"
-       asp-route-id="@Model.Id"
-       class="btn btn-secondary">
-        Cancel
-    </a>
-
-</form>
+</div>
 
 @section Scripts
 {

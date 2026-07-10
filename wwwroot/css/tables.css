@@ -1,0 +1,148 @@
+﻿/*==================================================
+    ZENITH LARGE GLASS TABLE
+==================================================*/
+
+.glass-table {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: 22px;
+    background: rgba(255,255,255,.045);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+    /* Scrollbar */
+
+    .glass-table::-webkit-scrollbar {
+        height: 10px;
+    }
+
+    .glass-table::-webkit-scrollbar-thumb {
+        background: rgba(255,255,255,.15);
+        border-radius: 999px;
+    }
+
+    .glass-table::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    /*==================================================
+    TABLE
+==================================================*/
+
+    .glass-table table {
+        width: max-content;
+        min-width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+        color: var(--color-text);
+        white-space: nowrap;
+    }
+
+    /*==================================================
+    HEADER
+==================================================*/
+
+    .glass-table thead {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: linear-gradient( to bottom, rgba(255,255,255,.08), rgba(255,255,255,.03) );
+        backdrop-filter: blur(25px);
+    }
+
+    .glass-table th {
+        padding: .85rem 1rem;
+        border: none;
+        color: var(--color-accent-light);
+        text-transform: uppercase;
+        letter-spacing: .12em;
+        font-size: .74rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /*==================================================
+    BODY
+==================================================*/
+
+    .glass-table td {
+        padding: .75rem 1rem;
+        border: none;
+        color: var(--color-text-muted);
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+    .glass-table tbody tr {
+        transition: background .2s, transform .2s;
+    }
+
+        .glass-table tbody tr + tr {
+            border-top: 1px solid rgba(255,255,255,.05);
+        }
+
+        .glass-table tbody tr:nth-child(even) {
+            background: rgba(255,255,255,.015);
+        }
+
+        .glass-table tbody tr:hover {
+            background: rgba(255,255,255,.06);
+        }
+
+        .glass-table tbody tr.selected {
+            background: linear-gradient( 90deg, rgba(193,18,31,.18), rgba(193,18,31,.05) );
+        }
+
+    /*==================================================
+    LINKS
+==================================================*/
+
+    .glass-table a {
+        color: var(--color-accent-light);
+        text-decoration: none;
+    }
+
+        .glass-table a:hover {
+            color: white;
+        }
+
+/*==================================================
+    STATUS
+==================================================*/
+
+.table-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .25rem .65rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+    font-size: .75rem;
+}
+
+/*==================================================
+    ACTIONS
+==================================================*/
+
+.table-actions {
+    display: flex;
+    gap: .45rem;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+}
+
+/*==================================================
+    PANEL HEADER
+==================================================*/
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}

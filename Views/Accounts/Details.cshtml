@@ -7,116 +7,161 @@
 }
 
 <!-- ALERTS -->
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger alert-dismissible fade show">
-        <strong>@TempData["ErrorMessage"]</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
-else if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success alert-dismissible fade show">
-        <strong>@TempData["SuccessMessage"]</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
+<partial name="_Alerts" />
 
 @if (Model.Account != null)
 {
-    <div class="row">
+    <div class="glass-panel row">
+
         <div class="col-lg-12 rounded border p-3">
 
-            <!-- HEADER -->
-            <a asp-controller="User" asp-action="Details" asp-route-accountId="@Model.Account.AccountId" asp-route-email ="@Model.Account.UserEmail"
-                   class="btn btn-close btn-sm">
-                </a>
-                <h4 class="text-center">Account Details</h4>
-            
+            <!-- Return -->
+            <a asp-controller="User"
+               asp-action="Details"
+               asp-route-accountId="@Model.Account.AccountId"
+               asp-route-email="@Model.Account.UserEmail"
+               class="btn btn-dark rounded-pill shadow-sm mb-4">
+
+                <i class="bi bi-arrow-left me-2"></i>
+
+                Back
+
+            </a>
+
+            <!-- ========================================= -->
+            <!-- HERO -->
+            <!-- ========================================= -->
+
+            <div class="detail-hero">
+
+                <div class="d-flex justify-content-between align-items-start flex-wrap">
+
+                    <div>
+
+                        <h2 class="mb-1">
+                            <i class="bi bi-wallet2 me-2"></i>
+
+                            @Model.Account.AccountName
+
+                        </h2>
+
+                        <p class="text-muted mb-3">
+
+                            Account Number
+
+                            <strong>
+                                @Model.Account.AccountNumber
+                            </strong>
+
+                        </p>
+
+                        <div class="d-flex gap-4 flex-wrap">
+                            <div class="glass-panel px-4 py-3">
+
+                                <div class="d-flex align-items-center justify-content-between">
+
+                                    <div>
+                                        
+                                        <div class="text-muted small">
+                                            <i class="bi bi-cash-stack "></i>
+                                            Balance
+                                        </div>
+
+                                        <h3 class="mb-0 fw-bold">
+                                            R @Model.Account.Balance.ToString("N2")
+                                        </h3>
+
+                                    </div>
+
+           
+
+                                </div>
+
+                            </div>
+
+                            <span>
+
+                                <i class="bi bi-diagram-3 me-1"></i>
+
+                                @Model.Account.AccountType
+
+                            </span>
+
+                            <span>
+
+                                <i class="bi bi-tag me-1"></i>
+
+                                @Model.Account.Category
+
+                            </span>
+
+                            <span>
+
+                                <i class="bi bi-calendar-event me-1"></i>
+
+                                Created @Model.Account.DateCreated.ToString("dd MMM yyyy")
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="text-end">
+
+                        @if (Model.Account.IsClosed)
+                        {
+                            <span class="badge bg-secondary fs-6">
+                                Closed
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success fs-6">
+                                Active
+                            </span>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
 
             <hr />
 
-            <!-- ACCOUNT INFO -->
-            <div class="row mb-2">
-                <div class="col-sm-4">Account Name</div>
-                <div class="col-sm-8">
-                    <strong>@Model.Account.AccountName</strong>
-                </div>
-            </div>
 
-            <div class="row mb-2">
-                <div class="col-sm-4">Account Number</div>
-                <div class="col-sm-8">
-                    @Model.Account.AccountNumber
-                </div>
-            </div>
-
-            <div class="row mb-2">
-                <div class="col-sm-4">Type</div>
-                <div class="col-sm-8">
-                    <span class="badge bg-primary">
-                        @Model.Account.AccountType
-                    </span>
-                </div>
-            </div>
-
-            <div class="row mb-2">
-                <div class="col-sm-4">Category</div>
-                <div class="col-sm-8">
-                    <small class="text-muted">@Model.Account.Category</small>
-                </div>
-            </div>
-
-            <!-- BALANCE  -->
-            <div class="row mb-2">
-                <div class="col-sm-4">Balance</div>
-                <div class="col-sm-8">
- 
-                    <strong>
-                        R @Model.Account?.Balance.ToString("N2")
-                    </strong>
-                </div>
-            </div>
-
-            <!-- STATUS -->
-            <div class="row mb-2">
-                <div class="col-sm-4">Status</div>
-                <div class="col-sm-8">
-                    @if (Model.Account.IsClosed)
-                    {
-                        <span class="badge bg-secondary">Closed</span>
-                    }
-                    else
-                    {
-                        <span class="badge bg-success">Active</span>
-                    }
-                </div>
-            </div>
-
-            <div class="row mb-2">
-                <div class="col-sm-4">Created</div>
-                <div class="col-sm-8">
-                    @Model.Account.DateCreated.ToString("dd MMM yyyy")
-                </div>
-            </div>
-
-            <hr />
-
+            <!-- ========================================= -->
             <!-- ACTIONS -->
+            <!-- ========================================= -->
+
             <div class="d-flex gap-2">
-                <a class="btn btn-warning btn-sm"
-                   asp-action="Edit"
-                   asp-route-AccountId="@Model.Account.AccountId">
-                    Edit
+
+
+                <a asp-action="Edit"
+                   asp-route-accountId="@Model.Account.AccountId"
+                   class="btn btn-edit btn-sm">
+
+                    <i class="bi bi-pencil-square me-2"></i>
+
+                    Edit Account
+
                 </a>
 
-                <a class="btn btn-danger btn-sm"
-                   data-bs-toggle="modal"
-                   data-bs-target="#deleteAccountModal">
-                    Delete
-                </a>
+                <button class="btn btn-danger-soft btn-sm"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteAccountModal">
+
+                    <i class="bi bi-trash3 me-2"></i>
+
+                    Delete Account
+
+                </button>
+
             </div>
+
         </div>
+
     </div>
 }
 
@@ -155,13 +200,13 @@ else if (TempData["SuccessMessage"] != null)
             </div>
 
             <div class="modal-footer">
-                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                <button class="btn btn-outline-zenith btn-sm" data-bs-dismiss="modal">
                     Cancel
                 </button>
 
                 <form asp-action="Delete" method="post">
                     <input type="hidden" name="id" value="@Model.Account.AccountId" />
-                    <button class="btn btn-danger" type="submit">
+                    <button class="btn btn-danger-soft btn-sm" type="submit">
                         Delete
                     </button>
                 </form>
@@ -175,8 +220,11 @@ else if (TempData["SuccessMessage"] != null)
 
 <!-- TRANSACTIONS -->
 <div class="row mb-3">
-    <div class="col">
-        <h4>Transactions</h4>
+    <div class="col-lg-4">
+        <h2 class="fw-bold mb-1">Transactions</h2>
+        <p class="text-muted mb-0">
+            Manage all transactions for account.
+        </p>
     </div>
     <div class="col text-end">
          @if (Model.Account.IsClosed)
@@ -187,8 +235,14 @@ else if (TempData["SuccessMessage"] != null)
         }
         else
         {
-            <a class="btn btn-outline-primary" asp-controller="Transaction" asp-action="Create" asp-route-accountId="@Model.Account?.AccountId" asp-route-txnType="@TxnType.Deposit">Deposit</a>
-            <a class="btn btn-outline-secondary" asp-controller="Transaction" asp-action="Create" asp-route-accountId="@Model.Account?.AccountId" asp-route-txnType="@TxnType.Withdrawal">Withdrawl</a>
+            <a class="btn btn-deposit" asp-controller="Transaction" asp-action="Create" asp-route-accountId="@Model.Account?.AccountId" asp-route-txnType="@TxnType.Deposit">
+                <i class="bi bi-plus-circle me-2"></i>
+                Deposit
+            </a>
+            <a class="btn btn-withdraw" asp-controller="Transaction" asp-action="Create" asp-route-accountId="@Model.Account?.AccountId" asp-route-txnType="@TxnType.Withdrawal">
+                <i class="bi bi-dash-circle me-2"></i>
+                Withdrawl
+            </a>
         }
     </div>
    
@@ -196,7 +250,7 @@ else if (TempData["SuccessMessage"] != null)
 
 @if (Model.Transactions != null && Model.Transactions.Any())
 {
-    <div class="table-responsive">
+    <div class="glass-table">
         <table class="table table-bordered">
             <thead>
                 <tr>
@@ -233,14 +287,16 @@ else if (TempData["SuccessMessage"] != null)
                             <a asp-controller="Transaction" 
                                asp-action="Details" 
                                asp-route-txnId="@txn.Id"
-                               class="btn btn-sm btn-info">
+                               class="btn btn-outline-zenith btn-sm">
+                                <i class="bi bi-eye"></i>
                                 Details
                             </a>
 
                             <a asp-controller="Transaction"
                                asp-action="Edit"
                                asp-route-txnId="@txn.Id"
-                               class="btn btn-sm btn-warning">
+                               class="btn btn-sm btn-edit">
+                                <i class="bi bi-pencil-square"></i>
                                 Edit
                             </a>
                                 
@@ -261,8 +317,11 @@ else
 
 <!-- BETS -->
 <div class="row mb-3">
-    <div class="col">
-        <h4>Bets</h4>
+    <div class="col-lg-4">
+        <h2 class="fw-bold mb-1">Bets</h2>
+        <p class="text-muted mb-0">
+            Manage all bets for acocunts.
+        </p>
     </div>
     <div class="col text-end">
         @if (Model.Account.IsClosed)
@@ -273,27 +332,31 @@ else
         }
         else
         {
-            <a class="btn btn-primary" asp-controller="Bet" asp-action="Create" asp-route-accountId="@Model.Account.AccountId" asp-route-betType="Sport">New Sport Bet</a>
-            <a class="btn btn-primary" asp-controller="Bet" asp-action="Create" asp-route-accountId="@Model.Account.AccountId" asp-route-betType="Lotto">New Lotto Bet</a>
+            <a class="btn btn-sport" asp-controller="Bet" asp-action="Create" asp-route-accountId="@Model.Account.AccountId" asp-route-betType="Sport">
+                <i class="bi bi-trophy-fill me-2"></i>
+                New Sport Bet
+            </a>
+            <a class="btn btn-lotto" asp-controller="Bet" asp-action="Create" asp-route-accountId="@Model.Account.AccountId" asp-route-betType="Lotto">
+                <i class="bi bi-stars me-2"></i>
+                New Lotto Bet
+             </a>
         }
     </div>
 </div>
 
 @if (Model.Bets != null && Model.Bets.Any())
 {
-    <div class="table-responsive">
+    <div class="glass-table">
         <table class="table table-bordered">
             <thead>
                 <tr>
                     <th>#</th>
                     <th>Bet Type</th>
                     <th>Event Name</th>
-                    <th>Market</th>
                     <th>Choice</th>
                     <th>Result</th>
                     <th>Stake</th>
                     <th>Payout</th>
-                    <th>Date Created</th>
                     <th>Date Resolved</th>
                     <th>Actions</th>
                 </tr>
@@ -314,41 +377,59 @@ else
                             </span>
                         </td>
                         <td>@bet.EventName</td>
-                        <td>@bet.MarketName</td>
                         <td>@bet.SelectionOption</td>
                         
                         <td>
-                            <span class="badge bg-secondary">
+                            <span class="badge
+                                @(bet.Result == Result.Win ? "badge-win" :
+                                  bet.Result == Result.Loss ? "badge-loss" :
+                                  bet.Result == Result.Draw ? "badge-draw" :
+                                  "badge-pending")">
+
                                 @bet.Result
+
                             </span>
                         </td>
                         <td>R @bet.Stake.ToString("N2")</td>
                         <td>
-                            @(bet.PayoutAmount != null
-                                ? $"R {bet.PayoutAmount.Value.ToString("N2")}"
-                                : "TBD")
+                            @if (bet.Type == BetType.Lotto && bet.Result == Result.Loss)
+                            {
+                                <span>-</span>
+                            }
+                            else if (bet.PayoutAmount != null)
+                            {
+                                <span>R @bet.PayoutAmount.Value.ToString("N2")</span>
+                            }
+                            else
+                            {
+                                <span>TBD</span>
+                            }
                         </td>
-                        <td>@bet.DateCreated.ToString("dd MMM yyyy")</td>
+
                         <td>@(bet.DateResolved?.ToString("dd MMM yyyy") ?? "-")</td>
                         <!-- ACTION -->
                         <td>
                             <a asp-controller="Bet"
                                asp-action="Details"
                                asp-route-id="@bet.Id"
-                               class="btn btn-sm btn-info">
+                               class="btn btn-outline-zenith btn-sm">
+                                <i class="bi bi-eye"></i>
                                 Details
                             </a>
-
-                            <a asp-controller="Bet"
-                               asp-action="Edit"
-                               asp-route-id="@bet.Id"
-                               class="btn btn-sm btn-warning">
-                                Edit
-                            </a>
+                            @if (bet.Result == Result.Pending)
+                            {
+                                <a asp-controller="Bet"
+                                asp-action="Edit"
+                                asp-route-id="@bet.Id"
+                                class="btn btn-sm btn-edit">
+                                    <i class="bi bi-pencil-square"></i>
+                                    Edit
+                                </a>
+                            }
 
                             @if (bet.Result == Result.Pending)
                             {
-                                <a class="btn btn-sm btn-success"
+                                <a class="btn btn-lg btn-glass"
                                         data-bs-toggle="modal"
                                         data-bs-target="#resolveBetModal"
                                         data-betid="@bet.Id">
@@ -358,75 +439,78 @@ else
 
                         </td>
 
-                        <!--Resolve Bet Pop Up-->
-                        <div class="modal fade" id="resolveBetModal" tabindex="-1">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
 
-                                    <form asp-controller="Bet"
-                                          asp-action="Resolve"
-                                          method="post">
-
-                                        @Html.AntiForgeryToken()
-
-                                        <div class="modal-header">
-                                            <h5 class="modal-title">
-                                                Resolve Bet
-                                            </h5>
-
-                                            <button type="button"
-                                                    class="btn-close"
-                                                    data-bs-dismiss="modal">
-                                            </button>
-                                        </div>
-
-                                        <div class="modal-body">
-
-                                            <input type="hidden"
-                                                   id="resolveBetId"
-                                                   name="betId" />
-
-                                            <label class="form-label">
-                                                Result
-                                            </label>
-
-                                            <select class="form-select"
-                                                    name="result">
-
-
-                                                <option value="@Result.Loss">Lose</option>
-                                                <option value="@Result.Win">Win</option>
-                                                
-
-                                            </select>
-
-                                        </div>
-
-                                        <div class="modal-footer">
-
-                                            <button class="btn btn-secondary"
-                                                    data-bs-dismiss="modal"
-                                                    type="button">
-                                                Cancel
-                                            </button>
-
-                                            <button class="btn btn-success"
-                                                    type="submit">
-                                                Resolve
-                                            </button>
-
-                                        </div>
-
-                                    </form>
-
-                                </div>
-                            </div>
-                        </div>
                     </tr>
                     b++;
                 }
-            </tbody>s
+            </tbody>
         </table>
+
+    </div>
+
+    <!--Resolve Bet Pop Up-->
+    <div class="modal fade" id="resolveBetModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <form asp-controller="Bet"
+                      asp-action="Resolve"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            Resolve Bet
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal">
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <input type="hidden"
+                               id="resolveBetId"
+                               name="betId" />
+
+                        <label class="form-label">
+                            Result
+                        </label>
+
+                        <select class="form-select"
+                                name="result">
+
+
+                            <option value="@Result.Loss">Lose</option>
+                            <option value="@Result.Win">Win</option>
+
+                                                
+                        </select>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button class="btn btn-outline-zenith"
+                                data-bs-dismiss="modal"
+                                type="button">
+                            Cancel
+                        </button>
+
+                        <button class="btn btn-zenith"
+                                type="submit">
+                            Resolve
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
     </div>
 }
 else

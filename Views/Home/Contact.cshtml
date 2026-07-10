@@ -1,6 +1,330 @@
 ﻿@{
-    ViewData["Title"] = "About Us";
+    ViewData["Title"] = "Contact Us";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to tell them your story.</p>
+<main class="contact-page">
+
+    <!-- ========================================= -->
+    <!-- HERO -->
+    <!-- ========================================= -->
+
+    <section class="section">
+
+        <div class="container-zenith">
+
+            <div class="section-header">
+
+                <span class="section-tag">
+                    CONTACT ZENITH
+                </span>
+
+                <h1 class="display-xl">
+                    We'd love to hear from you.
+                </h1>
+
+                <p class="body-lg">
+                    Whether you have a question about your account, need technical
+                    support, have a business enquiry or simply want to learn more
+                    about Zenith, our team is here to help.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================================= -->
+    <!-- CONTACT CONTENT -->
+    <!-- ========================================= -->
+
+    <section class="section">
+
+        <div class="container-zenith">
+
+            <div class="row g-4">
+
+                <!-- =============================== -->
+                <!-- CONTACT DETAILS -->
+                <!-- =============================== -->
+
+                <div class="col-lg-5">
+
+                    <div class="glass-panel glass-large h-100">
+
+                        <span class="section-tag">
+                            GET IN TOUCH
+                        </span>
+
+                        <h2 class="mb-4">
+                            Contact Information
+                        </h2>
+
+                        <div class="mb-4">
+
+                            <h5>Email</h5>
+
+                            <p class="text-muted mb-1">
+                                General Enquiries
+                            </p>
+
+                            <a href="mailto:support@zenithbets.co.za"
+                               class="text-decoration-none">
+                                support@zenithbets.co.za
+                            </a>
+
+                        </div>
+
+                        <hr />
+
+                        <div class="mb-4">
+
+                            <h5>Telephone</h5>
+
+                            <a href="tel:+27115551234"
+                               class="text-decoration-none">
+                                +27 (11) 555 1234
+                            </a>
+
+                            <p class="caption mt-2">
+                                Monday – Friday<br />
+                                08:00 – 17:00 (SAST)
+                            </p>
+
+                        </div>
+
+                        <hr />
+
+                        <div class="mb-4">
+
+                            <h5>Office</h5>
+
+                            <p class="mb-0">
+                                Zenith House<br />
+                                125 Innovation Drive<br />
+                                Cape Town<br />
+                                South Africa
+                            </p>
+
+                        </div>
+
+                        <hr />
+
+                        <div>
+
+                            <h5>Follow Zenith</h5>
+
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+
+                                <a href="https://facebook.com"
+                                   target="_blank"
+                                   class="btn-glass">
+                                    Facebook
+                                </a>
+
+                                <a href="https://x.com"
+                                   target="_blank"
+                                   class="btn-glass">
+                                    X
+                                </a>
+
+                                <a href="https://instagram.com"
+                                   target="_blank"
+                                   class="btn-glass">
+                                    Instagram
+                                </a>
+
+                                <a href="https://linkedin.com"
+                                   target="_blank"
+                                   class="btn-glass">
+                                    LinkedIn
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- =============================== -->
+                <!-- CONTACT FORM -->
+                <!-- =============================== -->
+
+                <div class="col-lg-7">
+
+                    <div class="glass-panel glass-large">
+
+                        <span class="section-tag">
+                            SEND A MESSAGE
+                        </span>
+
+                        <h2 class="mb-4">
+                            We'd love to hear from you
+                        </h2>
+
+                        <form asp-controller="Home"
+                              asp-action="Contact"
+                              method="post">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label">
+                                        First Name
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="FirstName"
+                                           required />
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label">
+                                        Last Name
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="LastName"
+                                           required />
+
+                                </div>
+
+                                <div class="col-12">
+
+                                    <label class="form-label">
+                                        Email Address
+                                    </label>
+
+                                    <input type="email"
+                                           class="form-control"
+                                           name="Email"
+                                           required />
+
+                                </div>
+
+                                <div class="col-12">
+
+                                    <label class="form-label">
+                                        Subject
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           name="Subject"
+                                           required />
+
+                                </div>
+
+                                <div class="col-12">
+
+                                    <label class="form-label">
+                                        Message
+                                    </label>
+
+                                    <textarea class="form-control"
+                                              rows="7"
+                                              name="Message"
+                                              required></textarea>
+
+                                </div>
+
+                                <div class="col-12 mt-4">
+
+                                    <button type="submit"
+                                            class="btn-zenith btn-lg">
+
+                                        Send Message
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================================= -->
+    <!-- FAQ -->
+    <!-- ========================================= -->
+
+    <section class="section">
+
+        <div class="container-zenith">
+
+            <div class="glass-panel glass-large">
+
+                <span class="section-tag">
+                    SUPPORT
+                </span>
+
+                <h2 class="mb-4">
+                    Before contacting us...
+                </h2>
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+
+                        <h5>Account Assistance</h5>
+
+                        <p>
+                            Need help creating an account,
+                            updating your profile or resetting
+                            your password? Our support team
+                            is ready to assist.
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <h5>Payments</h5>
+
+                        <p>
+                            Questions about deposits,
+                            withdrawals or transaction history
+                            can be resolved quickly through
+                            our support desk.
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <h5>General Enquiries</h5>
+
+                        <p>
+                            We'd be happy to answer any
+                            questions regarding Zenith,
+                            partnerships or future platform
+                            updates.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>

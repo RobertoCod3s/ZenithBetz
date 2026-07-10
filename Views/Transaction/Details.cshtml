@@ -2,90 +2,214 @@
 @using Zenith.Enums
 @model TxnDto
 
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger alert-dismissible fade show">
-        <strong>@TempData["ErrorMessage"]</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
-else if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success alert-dismissible fade show">
-        <strong>@TempData["SuccessMessage"]</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
+<partial name="_Alerts" />
+
 
 @if (Model != null)
 {
-    <div class="row">
+    <div class="glass-panel row">
+
         <div class="col-lg-12 rounded border p-3">
 
             <!-- Return -->
-            <a class="btn btn-close btn-sm"
-               asp-controller="Accounts"
+            <a asp-controller="Accounts"
                asp-action="Details"
-               asp-route-accountId ="@Model.AccountId">
+               asp-route-accountId="@Model.AccountId"
+               class="btn btn-dark rounded-pill shadow-sm mb-4">
+
+                <i class="bi bi-arrow-left me-2"></i>
+
+                Back
+
             </a>
 
-            <h4 class="text-center">Transaction Details</h4>
-            <hr />
+            <!-- ========================================= -->
+            <!-- HERO -->
+            <!-- ========================================= -->
 
-            <div class="row mb-1">
-                <div class="col-sm-4">Transaction Reference</div>
-                <div class="col-sm-8">
-                    <strong>@Model.TxnRef</strong>
-                </div>
-            </div>
+            <div class="detail-hero">
 
-            <div class="row mb-1">
-                <div class="col-sm-4">Transaction Date</div>
-                <div class="col-sm-8">
-                    @Model.TxnDate.ToString("dd MMM yyyy HH:mm")
-                </div>
-            </div>
+                <div class="d-flex justify-content-between align-items-start flex-wrap">
 
-            <div class="row mb-1">
-                <div class="col-sm-4">Amount</div>
-                <div class="col-sm-8">
-                   @Model.Amount.ToString("C")
-                </div>
-            </div>
+                    <div>
 
-            <div class="row mb-1">
-                <div class="col-sm-4">Transaction Type</div>
-                <div class="col-sm-8">
-                    @Model.Type
-                </div>
-            </div>
+                        <h2 class="mb-1">
 
-            <div class="row mb-1">
-                <div class="col-sm-4">Direction</div>
-                <div class="col-sm-8">
-                    @Model.Direction
-                </div>
-            </div>
+                            <i class="bi bi-receipt-cutoff me-2"></i>
 
-            @if (!string.IsNullOrWhiteSpace(Model.Description))
-            {
-                <div class="row mb-1">
-                    <div class="col-sm-4">Description</div>
-                    <div class="col-sm-8">
-                        @Model.Description
+                            Transaction
+
+                            <span class="text-primary">
+                                @Model.TxnRef
+                            </span>
+
+                        </h2>
+
+                        <p class="text-muted mb-3">
+
+                            @Model.TxnDate.ToString("dddd, dd MMMM yyyy • HH:mm")
+
+                        </p>
+
+                        <div class="d-flex gap-4 flex-wrap">
+
+                            <span>
+
+                                <i class="bi bi-cash-stack me-1"></i>
+
+                                @Model.Amount.ToString("C")
+
+                            </span>
+
+                            <span>
+
+                                <i class="bi bi-arrow-left-right me-1"></i>
+
+                                @Model.Direction
+
+                            </span>
+
+                            <span>
+
+                                <i class="bi bi-tag me-1"></i>
+
+                                @Model.Type
+
+                            </span>
+
+                        </div>
+
                     </div>
+
+                    <div class="text-end">
+
+                        <span class="badge bg-primary-subtle text-primary-emphasis fs-6">
+
+                            @Model.Type
+
+                        </span>
+
+                    </div>
+
                 </div>
-            }
+
+            </div>
 
             <hr />
 
-            <a class="btn btn-warning btn-sm"
-                    asp-controller="Transaction" 
-                    asp-action="Edit"
-                    asp-route-txnId="@Model.Id">
-                Edit
-            </a>
+            <!-- ========================================= -->
+            <!-- DETAILS -->
+            <!-- ========================================= -->
+
+            <div class="row gy-3">
+
+                <div class="col-md-6">
+
+                    <strong class="text-muted">
+                        Transaction Reference
+                    </strong>
+
+                    <div>
+                        @Model.TxnRef
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <strong class="text-muted">
+                        Transaction Date
+                    </strong>
+
+                    <div>
+                        @Model.TxnDate.ToString("dd MMM yyyy HH:mm")
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <strong class="text-muted">
+                        Amount
+                    </strong>
+
+                    <div class="fs-5 fw-semibold">
+
+                        @Model.Amount.ToString("C")
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <strong class="text-muted">
+                        Transaction Type
+                    </strong>
+
+                    <div>
+
+                        @Model.Type
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <strong class="text-muted">
+                        Direction
+                    </strong>
+
+                    <div>
+
+                        @Model.Direction
+
+                    </div>
+
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.Description))
+                {
+                    <div class="col-12">
+
+                        <strong class="text-muted">
+                            Description
+                        </strong>
+
+                        <div class="mt-2">
+
+                            @Model.Description
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+            <hr />
+
+            <!-- ========================================= -->
+            <!-- ACTIONS -->
+            <!-- ========================================= -->
+
+            <div class="d-flex gap-2">
+
+                <a asp-controller="Transaction"
+                   asp-action="Edit"
+                   asp-route-txnId="@Model.Id"
+                   class="btn btn-edit btn-md">
+
+                    <i class="bi bi-pencil-square me-2"></i>
+
+                    Edit Transaction
+
+                </a>
+
+            </div>
 
         </div>
+
     </div>
 }

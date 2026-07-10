@@ -4,117 +4,181 @@
 
 }
 
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger alert-dismissible fade show">
-        <strong>@TempData["ErrorMessage"]</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
-else if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success alert-dismissible fade show">
-        <strong>@TempData["SuccessMessage"]</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
+<partial name="_Alerts" />
 
 
-<div class="container mt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
+<div class="row justify-content-center">
 
-            <!-- FORM CARD CONTAINER (Replaces Modal Box Layout) -->
-            <div class="card shadow-sm border-0">
+    <div class="col-lg-7 col-xl-6">
 
-                <!-- Header Styling -->
-                <div class="card-header bg-light border-bottom py-1">
-                    <h5 class="card-title mb-0 fw-bold text-dark">Edit Account</h5>
-                </div>
+        <div class="glass-panel glass-large">
 
-                <!-- Form Content Area -->
-                <div class="card-body p-4 account-form">
-                    <form asp-controller="Accounts" asp-action="Edit" method="post">
+            <!-- Header -->
+            <div class="detail-hero">
 
-                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="d-flex justify-content-between align-items-center">
 
-                        <!-- Hidden Fields -->
-                        <input type="hidden" asp-for="AccountId" />
-                        <input type="hidden" asp-for="UserId" />
-                        <input type="hidden" asp-for="UserEmail" />
-                        <input type="hidden" asp-for="AccountNumber" />
+                    <div>
 
-                        <!-- Account Name -->
-                        <div class="mb-3">
-                            <label asp-for="AccountName" class="form-label fw-semibold">Account Name</label>
-                            <input asp-for="AccountName" class="form-control" />
-                            <span asp-validation-for="AccountName" class="text-danger small"></span>
-                        </div>
+                        <h2 class="mb-1">
+                            <i class="bi bi-wallet2 me-2"></i>
+                            Edit Account
+                        </h2>
 
-                        <!-- Account Type -->
-                        <div class="mb-3">
-                            <label asp-for="AccountType" class="form-label fw-semibold">Account Type</label>
-                            <select asp-for="AccountType" class="form-select account-type">
-                                @foreach (AccountType type in Enum.GetValues(typeof(AccountType)))
-                                {
-                                    <option value="@((int)type)" selected="@(type == Model.AccountType)">
-                                        @type
-                                    </option>
-                                }
-                            </select>
-                            <span asp-validation-for="AccountType" class="text-danger small"></span>
-                        </div>
+                        <p class="text-muted mb-0">
+                            Update account information and settings.
+                        </p>
 
-                        <!-- Category -->
-                        <div class="mb-3">
-                            <label asp-for="Category" class="form-label fw-semibold">Category</label>
-                            <select asp-for="Category" class="form-control category-select">
-                                <option value="@Model.Category">@Model.Category</option>
-                            </select>
-                            <span class="text-danger category-warning small"></span>
-                            <span asp-validation-for="Category" class="text-danger small"></span>
-                        </div>
+                    </div>
 
-                        <!-- Balance (Read-Only) -->
-                        <div class="mb-3">
-                            <label asp-for="Balance" class="form-label fw-semibold">Balance</label>
-                            <input asp-for="Balance"
-                                   type="number"
-                                   step="0.01"
-                                   class="form-control"
-                                   disabled
-                                   readonly />
-                            <span asp-validation-for="Balance" class="text-danger small"></span>
-                        </div>
-
-                        <!-- Status -->
-                        <div class="mb-4">
-                            <label asp-for="IsClosed" class="form-label fw-semibold">Status</label>
-                            <select asp-for="IsClosed" class="form-select">
-                                <option value="false">Active</option>
-                                <option value="true">Closed</option>
-                            </select>
-                            <span asp-validation-for="IsClosed" class="text-danger small"></span>
-                        </div>
-
-                        <!-- Footer Action Buttons -->
-                        <div class="d-flex justify-content-end gap-2 border-top pt-3">
-                            <a asp-controller ="Accounts" asp-action="Details" asp-route-accountId="@Model.AccountId" class="btn btn-secondary px-4">
-                                Cancel
-                            </a>
-                            <button type="submit" class="btn btn-primary px-4">
-                                Save Changes
-                            </button>
-                        </div>
-
-                    </form>
                 </div>
 
             </div>
 
+            <form asp-controller="Accounts"
+                  asp-action="Edit"
+                  method="post"
+                  class="glass-form">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-4">
+                </div>
+
+                <!-- Hidden -->
+                <input type="hidden" asp-for="AccountId" />
+                <input type="hidden" asp-for="UserId" />
+                <input type="hidden" asp-for="UserEmail" />
+                <input type="hidden" asp-for="AccountNumber" />
+
+                <!-- Account Name -->
+                <div class="mb-4">
+
+                    <label asp-for="AccountName" class="form-label"></label>
+
+                    <input asp-for="AccountName"
+                           class="form-control" />
+
+                    <span asp-validation-for="AccountName"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <!-- Account Type -->
+                <div class="mb-4">
+
+                    <label asp-for="AccountType"
+                           class="form-label">
+                    </label>
+
+                    <select asp-for="AccountType"
+                            class="form-select account-type">
+
+                        @foreach (AccountType type in Enum.GetValues(typeof(AccountType)))
+                        {
+                            <option value="@((int)type)"
+                                    selected="@(type == Model.AccountType)">
+                                @type
+                            </option>
+                        }
+
+                    </select>
+
+                    <span asp-validation-for="AccountType"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <!-- Category -->
+                <div class="mb-4">
+
+                    <label asp-for="Category"
+                           class="form-label">
+                    </label>
+
+                    <select asp-for="Category"
+                            class="form-select category-select">
+
+                        <option value="@Model.Category">
+                            @Model.Category
+                        </option>
+
+                    </select>
+
+                    <span class="text-danger category-warning"></span>
+
+                    <span asp-validation-for="Category"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <!-- Balance -->
+                <div class="mb-4">
+
+                    <label asp-for="Balance"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="Balance"
+                           type="number"
+                           step="0.01"
+                           class="form-control"
+                           readonly
+                           disabled />
+
+                </div>
+
+                <!-- Status -->
+                <div class="mb-5">
+
+                    <label asp-for="IsClosed"
+                           class="form-label">
+                    </label>
+
+                    <select asp-for="IsClosed"
+                            class="form-select">
+
+                        <option value="false">Active</option>
+                        <option value="true">Closed</option>
+
+                    </select>
+
+                </div>
+
+                <hr class="mb-4" />
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a asp-controller="Accounts"
+                       asp-action="Details"
+                       asp-route-accountId="@Model.AccountId"
+                       class="btn btn-outline-zenith">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-edit">
+
+                        <i class="bi bi-floppy me-2"></i>
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+            </form>
+
         </div>
+
     </div>
+
 </div>
+
 
 @section Scripts {
     @{

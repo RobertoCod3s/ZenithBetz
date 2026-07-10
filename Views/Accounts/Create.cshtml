@@ -5,23 +5,10 @@
     ViewData["Title"] = "Create Account";
 }
 
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger alert-dismissible fade show">
-        <strong>@TempData["ErrorMessage"]</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
-else if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success alert-dismissible fade show">
-        <strong>@TempData["SuccessMessage"]</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
+<partial name="_Alerts" />
 
 <div class="row">
-    <div class="col-lg-6 mx-auto rounded border p-4">
+    <div class="glass-panel glass-large col-lg-6 mx-auto rounded border p-4">
 
         <h2 class="text-center mb-3">Create New Account</h2>
         <hr />
@@ -70,7 +57,7 @@ else if (TempData["SuccessMessage"] != null)
 
             <div class="row mb-3">
                 <div class="offset-sm-4 col-sm-4 d-grid">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-zenith">
                         Create Account
                     </button>
                 </div>
@@ -79,7 +66,7 @@ else if (TempData["SuccessMessage"] != null)
                     <a asp-controller="User"
                        asp-action="Details"
                        asp-route-email="@Model.UserEmail"
-                           class="btn btn-outline-primary"
+                           class="btn btn-outline-zenith"
                            role="button">
                         Cancel
                     </a>

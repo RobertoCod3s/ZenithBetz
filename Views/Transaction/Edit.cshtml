@@ -1,8 +1,10 @@
 ﻿@using Zenith.Enums
 @model TxnDto
 
+<partial name="_Alerts" />
+
 <div class="row">
-    <div class="col-md-6 border rounded p-3">
+    <div class="glass-panel glass-large col-md-6 border rounded p-3">
 
         <h4>Edit Transaction</h4>
         <hr />
@@ -56,17 +58,19 @@
             <!-- Buttons -->
             <div class="d-flex justify-content-end gap-2 border-top pt-3">
 
+                
+                <button type="submit"
+                        class="btn btn-zenith">
+                    Save Changes
+                </button>
+
                 <a asp-controller="Accounts"
                    asp-action="Details"
                    asp-route-accountId="@Model.AccountId"
-                   class="btn btn-secondary">
+                   class="btn btn-outline-zenith">
                     Cancel
                 </a>
 
-                <button type="submit"
-                        class="btn btn-primary">
-                    Save Changes
-                </button>
 
             </div>
 

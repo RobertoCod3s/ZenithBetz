@@ -29,21 +29,22 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!--Custom Zenith Styling-->
-    <link rel="stylesheet" href="~/css/variables.css" />
+    <link rel="stylesheet" href="~/css/variables.css" asp-append-version="true" />
 
-    <link rel="stylesheet" href="~/css/typography.css" />
+    <link rel="stylesheet" href="~/css/typography.css" asp-append-version="true" />
 
-    <link rel="stylesheet" href="~/css/theme.css" />
 
-    <link rel="stylesheet" href="~/css/controls.css" />
+    <link rel="stylesheet" href="~/css/controls.css" asp-append-version="true" />
 
-    <link rel="stylesheet" href="~/css/cards.css" />
 
-    <link rel="stylesheet" href="~/css/forms.css" />
+    <link rel="stylesheet" href="~/css/forms.css" asp-append-version="true" />
 
-    <link rel="stylesheet" href="~/css/tables.css" />
+    <link rel="stylesheet" href="~/css/tables.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/alert.css" asp-append-version="true" />
 
-    <link rel="stylesheet" href="~/css/modal.css" />
+    <link rel="stylesheet" href="~/css/modal.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/glass.css" asp-append-version="true" />
 
 
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -51,114 +52,232 @@
     <link rel="stylesheet" href="~/Zenith.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom shadow-sm mb-4">
-            <div class="container-fluid">
-                <a class="navbar-brand fw-bold fs-4 fancy-big" asp-area="" asp-controller="Home" asp-action="Index">
-                    <i class="bi bi-hexagon-fill text-primary me-2"></i>
+    <header class="zenith-header">
+
+        <nav class="navbar navbar-expand-lg navbar-dark zenith-navbar">
+
+            <div class="zenith-navbar-inner">
+
+                <!-- Logo -->
+
+                <a class="navbar-brand navbar-brand-zenith"
+                   asp-controller="Home"
+                   asp-action="Index">
                     Zenith
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbar">
+
                     <span class="navbar-toggler-icon"></span>
+
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="collapse navbar-collapse"
+                     id="navbar">
+
+                    <!-- Left -->
+
+                    <ul class="navbar-nav mx-auto">
+
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               class="nav-link">
+
+                                Home
+
+                            </a>
+
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="AboutUs">About Us</a>
-                        </li>
+
                         @if (isAdmin)
                         {
                             <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="User" asp-action="Index">Users</a>
+
+                                <a asp-controller="User"
+                                   asp-action="Index"
+                                   class="nav-link">
+
+                                    Users
+
+                                </a>
+
                             </li>
                         }
-                        
+
+                        <li class="nav-item">
+
+                            <a asp-controller="Home"
+                               asp-action="AboutUs"
+                               class="nav-link">
+
+                                About
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a asp-controller="Home"
+                               asp-action="Contact"
+                               class="nav-link">
+
+                                Contact
+
+                            </a>
+
+                        </li>
+
                     </ul>
 
-                   
+                    <!-- Right -->
 
-                    <ul class="navbar-nav me-2">
-                        <!-- <li>
-                            <div class="mx-3">
+                    <div class="d-flex align-items-center gap-3">
 
-                                <button class="btn btn-light shadow-sm rounded-circle"
-                                        id="theme-toggle">
+                        @if (isSignedIn)
+                        {
 
-                                    <i class="bi bi-moon-stars-fill"></i>
+                            <div class="user-chip">
+
+                                <i class="bi bi-person-circle"></i>
+
+                                <div>
+
+                                    <strong>@userInfo?.FullName</strong>
+
+                                    <small>@userInfo?.Role</small>
+
+                                </div>
+
+                            </div>
+
+                            <form asp-controller="Profile"
+                                  asp-action="Logout"
+                                  method="post">
+
+                                <button class="btn-glass">
+
+                                    Logout
 
                                 </button>
 
-                            </div>
-                        </li> -->
-                        @if (isSignedIn)
-                            {
-                                <!-- USER NAME + ROLE -->
-                                <li class="nav-item d-flex align-items-center me-2">
-                                    <div class="d-flex align-items-center">
+                            </form>
 
-                                        <div class="badge rounded-pill bg-primary-subtle text-primary-emphasis px-3 py-2 me-3">
+                        }
+                        else
+                        {
 
-                                            <i class="bi bi-person-circle me-2"></i>
+                            <a asp-controller="Profile"
+                               asp-action="Register"
+                               class="btn-glass">
 
-                                            @userInfo?.FullName
+                                Register
 
-                                            <span class="ms-2">
-                                                @userInfo?.Role
-                                            </span>
+                            </a>
 
-                                        </div>
+                            <a asp-controller="Profile"
+                               asp-action="Login"
+                               class="btn-zenith">
 
-                                    </div>
-                                </li>
+                                Login
 
-                                <!-- LOGOUT BUTTON -->
-                                <li class="nav-item">
-                                <form asp-controller="Profile" asp-action="Logout" method="post" class="d-inlineLogout">
-                                    <button type="submit" class="btn btn-outline-light">
-                                            Logout
-                                        </button>
-                                    </form>
-                                </li>
+                            </a>
 
+                        }
 
-                            }else
-                            {
-                                <li class="nav-item">
-                                    <a class="btn btn-outline-primary me-2" asp-area="" asp-controller="Profile" asp-action="Register">Register</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="btn btn-outline-primary me-2" asp-area="" asp-controller="Profile" asp-action="Login">Login</a>
-                                </li>
-                            }
-                        </ul>
-
+                    </div>
 
                 </div>
+
             </div>
+
         </nav>
+
     </header>
+
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top bg-body-tertiary py-1 mt-5">
-        <div class="container-fluid px-4">
-            &copy; 2026 - Zenith - <a asp-area="" asp-controller="Home" asp-action="AboutUs">About Us</a>
-            | Contact Us
+    <footer class="zenith-footer">
+
+        <div class="container-zenith">
+
+            <div class="footer-content">
+
+                <div>
+
+                    <h3 class="footer-logo fancy-big">
+
+                        Zenith
+
+                    </h3>
+
+                    <p>
+
+                        Industrial luxury betting.
+
+                        Built around transparency,
+                        precision and confidence.
+
+                    </p>
+
+                </div>
+
+                <div class="footer-links">
+
+                    <a asp-controller="Home"
+                       asp-action="Index">
+
+                        Home
+
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="AboutUs">
+
+                        About
+
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="Contact">
+
+                        Contact
+
+                    </a>
+
+                </div>
+
+                <div class="footer-copy">
+
+                    © 2026 Zenith
+
+                    <br>
+
+                    All Rights Reserved
+
+                </div>
+
+            </div>
+
         </div>
-       
+
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-    <script src="~/js/account.js"></script>
-    <!-- <script src="~/js/theme.js"></script> -->
+    <script src="~/js/account.js" asp-append-version="true"></script>
+    <script src="~/js/alert.js" asp-append-version="true"></script>
+    
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

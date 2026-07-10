@@ -153,6 +153,13 @@ public class BetController(IBetService betService) : Controller
         {
             return View(dto);
         }
+        if(dto.Result != Result.Pending)
+        {
+            TempData["ErrorMessage"] = "Cant edit a bet that has been resulted";
+
+            return RedirectToAction(
+                "Details", "Accounts", new { accountId = dto.AccountId });
+        }
 
         var result = await _betService.UpdateBetAsync(dto);
 

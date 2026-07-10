@@ -1,0 +1,33 @@
+﻿<div class="zenith-alert-container">
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show zenith-alert">
+            <i class="bi bi-exclamation-triangle-fill me-3"></i>
+
+            <strong>@TempData["ErrorMessage"]</strong>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+        </div>
+    }
+
+    else if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show zenith-alert">
+
+            <i class="bi bi-check-circle-fill me-3"></i>
+
+            <strong>@TempData["SuccessMessage"]</strong>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+</div>

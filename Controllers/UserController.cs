@@ -16,7 +16,7 @@ namespace Zenith.Controllers
         private readonly ApplicationDbContext _context = context;
         private readonly IUserService _userService = userService;
         private readonly IAccountService _accountService = accountService;
-        private readonly int pageSize = 4;
+        private readonly int pageSize = 5;
         public async Task<IActionResult> Index(int pageIndex, string? search)
         {
           
@@ -101,7 +101,7 @@ namespace Zenith.Controllers
                 return View(registerDto);
             }
 
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Index", "User");
 
         }
 

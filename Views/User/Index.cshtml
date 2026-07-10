@@ -1,4 +1,4 @@
-﻿    @using Zenith.Enums
+﻿@using Zenith.Enums
 @model List<UserDto>
 @{
     int pageIndex = (int)ViewData["PageIndex"]!; //The ! means we are sure we have an integer for this variable
@@ -6,6 +6,8 @@
     string search = (string)ViewData["Search"]!;
     int numSearchResults = ViewData["Search Results Length"] != null ? (int)ViewData["Search Results Length"]: 1;
 }
+
+<partial name="_Alerts" />
 
 <!--Header-->
 <div class="row align-items-center mb-4">
@@ -24,7 +26,7 @@
 
             <div class="col-sm-6 col-xl-4">
                 <div class="card border-0 shadow-sm rounded-4">
-                    <div class="card-body">
+                    <div class="glass-panel card-body">
                         <div class="d-flex justify-content-between">
                             <div>
                                 <p class="text-muted mb-1">Active Users This Month</p>
@@ -41,7 +43,7 @@
 
             <div class="col-sm-6 col-xl-4">
                 <div class="card border-0 shadow-sm rounded-4">
-                    <div class="card-body">
+                    <div class="glass-panel card-body">
                         <div class="d-flex justify-content-between">
                             <div>
                                 <p class="text-muted mb-1">Total Users</p>
@@ -60,7 +62,7 @@
 
             <div class="col-sm-6 col-xl-4">
                 <div class="card border-0 shadow-sm rounded-4">
-                    <div class="card-body">
+                    <div class="glass-panel card-body">
                         <div class="d-flex justify-content-between">
                             <div>
                                 <p class="text-muted mb-1">Admins</p>
@@ -100,7 +102,7 @@
 
             <div class="input-group shadow-sm">
 
-                <span class="input-group-text bg-white border-end-0">
+                <span class="input-group-text border-end-0">
                     <i class="bi bi-search text-muted"></i>
                 </span>
 
@@ -111,7 +113,7 @@
                        placeholder="Search by ID, surname or account..."
                        autocomplete="off" />
 
-                <button class="btn btn-primary px-4"
+                <button class="btn btn-dark px-4"
                         type="submit">
                    Search
                 </button>
@@ -138,7 +140,7 @@
     <p>Nothing found</p>
 } else{
 
-    <div class="card border-0 shadow-sm rounded-4">
+    <div class="glass-table">
 
         <div class="card-body p-0">
             <table class="table table-hover align-middle">
@@ -163,7 +165,7 @@
                 {
                 
                   
-                        <tr>
+                    <tr>
                         <td class="py-1">@index</td>
 
                         <!-- DETAILS -->
@@ -201,7 +203,7 @@
                         @if(user.Role == "admin")
                         {
                             <td class="py-1">
-                                <span class="badge bg-secondary">@user.Role</span>
+                                <span class="badge bg-gradient">@user.Role</span>
                             </td>
                         }else 
                         {
@@ -211,83 +213,26 @@
                         }
 
                         <!-- ACTION -->
-                        <td class="py-1" style="white-space:nowrap">
-                                <a class="btn btn-outline-zenith btn-sm" asp-controller="User" asp-action="Details" asp-route-email="@user.Email">
-                                    <i class="bi bi-eye"></i>
-                                Details
-                            </a>
-                            @if (user.Role != "admin")
-                            {
-                                    <a class="btn btn-danger-soft btn-sm"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#deleteModal-@user.Email">
-                                        <i class="bi bi-trash3"></i>
-                                    Delete
+
+                            <td class="py-1" style="white-space:nowrap">
+                                    <a class="btn btn-outline-zenith btn-sm" asp-controller="User" asp-action="Details" asp-route-email="@user.Email">
+                                        <i class="bi bi-eye"></i>
+                                    Details
                                 </a>
-                            }
-                            <!--Delete Pop Up Modal-->
-                            <div class="modal fade" id="deleteModal-@user.Email" tabindex="-1" >
-
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-
-                                        <div class="modal-header">
-
-                                            <h5 class="modal-title">
-                                                Confirm Delete
-                                            </h5>
-
-                                            <button type="button"
-                                                    class="btn-close"
-                                                    data-bs-dismiss="modal">
-                                            </button>
-
-                                        </div>
-
-                                        <div class="modal-body">
-
-                                            <p>
-                                                Are you sure you want to delete:
-                                            </p>
-
-                                            <strong>
-                                                @(user.Title == TitleType.None
-                                                    ? $"{user.FirstName} {user.Surname}"
-                                                    : $"{user.Title} {user.FirstName} {user.Surname}")
-                                            </strong>
-
-                                        </div>
-
-                                        <div class="modal-footer">
-
-                                            <button type="button"
-                                                    class="btn btn-secondary"
-                                                    data-bs-dismiss="modal">
-                                                Cancel
-                                            </button>
-
-                                            <form asp-controller="User"
-                                                  asp-action="Delete"
-                                                  asp-route-emailToDel="@user.Email"
-                                                  method="post">
-
-                                                @Html.AntiForgeryToken()
-
-                                                <button type="submit"
-                                                            class="btn btn-dark">
-                                                    Delete
-                                                </button>
-
-                                            </form>
-
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
+                                @if (user.Role != "admin")
+                                {
+                                        <a class="btn btn-danger-soft btn-sm"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteModal-@user.Email">
+                                            <i class="bi bi-trash3"></i>
+                                        Delete
+                                    </a>
+                                }
+                               
 
                    
-                        </td>
+                            </td>
+
                     </tr>
                     index++;
 
@@ -300,6 +245,71 @@
 
         </div>
     </div>
+
+    <!--Modal Pop Ups-->
+    @foreach (var user in Model)
+    {
+        <!--Delete Pop Up Modal-->
+        <div class="modal fade" id="deleteModal-@user.Email" tabindex="-1">
+
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">
+                            Confirm Delete
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <p>
+                            Are you sure you want to delete:
+                        </p>
+
+                        <strong>
+                            @(user.Title == TitleType.None
+                                ? $"{user.FirstName} {user.Surname}"
+                                : $"{user.Title} {user.FirstName} {user.Surname}")
+                        </strong>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-outline-zenith"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <form asp-controller="User"
+                              asp-action="Delete"
+                              asp-route-emailToDel="@user.Email"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit"
+                                    class="btn btn-zenith">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
 
     <nav>
         <ul class="pagination">
